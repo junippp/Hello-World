@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 5차 · 단일 스토리 흐름
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 7차 · 가독성·시각 디자인 리뉴얼
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
 - 인트로가 4단계 단일 흐름(흥미 → 문제 → 해결 → CTA)이고 화면에 보이는 CTA 가 하나뿐인지
 - 결과 화면이 4개 본문 블록(요약·지표·인사이트·처방전) + 1개 다음 단계 블록(츄츄로그 기능 3포인트)인지
-- 320 / 390 / 1280px 에서 가로 스크롤이 없는지 (인트로·질문·결과)
+- 320 / 390 / 1280px 에서 가로 스크롤이 없고, 보이는 문단이 모두 3줄 이하인지 (인트로·질문·결과)
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더
 - 콘솔 오류 0건
 
@@ -56,6 +56,21 @@ def answer_all(page, picks):
         assert len(opts) == 5, "Q%d 선택지 %d개" % (i + 1, len(opts))
         opts[pick].click()
         page.wait_for_timeout(300)
+
+
+def max_paragraph_lines(page, selector):
+    """현재 보이는 화면에서 문단(p) 중 가장 많은 줄 수를 반환."""
+    return page.evaluate("""(sel) => {
+        const lh = el => parseFloat(getComputedStyle(el).lineHeight) || 0;
+        let worst = 0, text = "";
+        document.querySelectorAll(sel).forEach(el => {
+            if (el.offsetParent === null) return;
+            const h = el.getBoundingClientRect().height;
+            const l = Math.round(h / lh(el));
+            if (l > worst) { worst = l; text = el.textContent.trim().slice(0, 26); }
+        });
+        return { worst: worst, text: text };
+    }""", selector)
 
 
 def run():
@@ -122,7 +137,7 @@ def run():
         solution = page.inner_text('section[aria-labelledby="story-solution"]')
         action = page.inner_text(".ending")
         check("무뎌집니다" in problem and "한 입만" in problem, "2단계 문제 인지: 입맛이 무뎌짐")
-        check("70명 이상의 성인" in solution and "10~30kg" in solution, "3단계 해결책: 70명 실적 문구")
+        check("70명+" in solution and "10~30kg+" in solution, "3단계 해결책: 70명+ / 10~30kg+ 스탯 바")
         check("츄츄클래스" in solution and "츄츄로그" in solution, "3단계 해결책: 츄츄클래스·츄츄로그")
         check("의학적 진단이 아닙니다" in action, "4단계 아래 면책 고지 1줄")
 
@@ -163,6 +178,10 @@ def run():
             intro_el_overflow = page.evaluate(
                 """() => Array.from(document.querySelectorAll('.intro__thesis, .story, .ending, #btn-start'))
                      .filter(el => el.scrollWidth > el.clientWidth + 1).length""")
+            intro_lines = max_paragraph_lines(page, "#screen-intro p, #screen-intro li p")
+            check(intro_lines["worst"] <= 3,
+                  "%dpx · 인트로 문단 최대 %d줄 (3줄 이하) %s"
+                  % (width, intro_lines["worst"], intro_lines["text"]))
             page.click("#btn-start")
             page.wait_for_selector("#screen-quiz.is-active")
             quiz_overflow = page.evaluate(
@@ -191,6 +210,10 @@ def run():
             check(intro_el_overflow == 0 and result_el_overflow == 0,
                   "%dpx · 요소 넘침 0개 (인트로 %d / 결과 %d)"
                   % (width, intro_el_overflow, result_el_overflow))
+            result_lines = max_paragraph_lines(page, "#result-body p")
+            check(result_lines["worst"] <= 3,
+                  "%dpx · 결과 문단 최대 %d줄 (3줄 이하) %s"
+                  % (width, result_lines["worst"], result_lines["text"]))
             check(opt_overflow == 0, "%dpx · 선택지 텍스트 넘침 %d개" % (width, opt_overflow))
             check(min_h >= 44, "%dpx · 선택지 최소 높이 %.1fpx (터치 44px 이상)" % (width, min_h))
             ctx.close()
