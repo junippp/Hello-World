@@ -4,6 +4,8 @@ chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless).
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
 - 320 / 390 / 1280px 에서 가로 스크롤이 없는지 (질문·결과 화면)
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더
+- 인트로 프로그램 소개(왜 츄츄클래스·3단계 흐름·하단 CTA)와
+  결과 하단 프로그램 안내 카드 3개가 렌더되고 순서대로 이어지는지
 - 콘솔 오류 0건
 
 사용법:
@@ -16,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INDEX = "file://" + os.path.join(HERE, "index.html")
+SHOTS = os.path.normpath(os.path.join(HERE, "..", "chewchew-shots"))
 
 ARCHETYPES = [
     ("A · 편식·거절", [0, 3, 0, 1, 0, 1, 3, 0, 0, 0], "고집 있는 나침반형"),
@@ -99,6 +102,9 @@ def run():
             page.goto(INDEX)
             intro_overflow = page.evaluate(
                 "() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            intro_new_overflow = page.evaluate(
+                """() => Array.from(document.querySelectorAll('.why, .stats, .stat__num, .step, .step__title, #btn-start-2'))
+                     .filter(el => el.scrollWidth > el.clientWidth + 1).length""")
             page.click("#btn-start")
             page.wait_for_selector("#screen-quiz.is-active")
             quiz_overflow = page.evaluate(
@@ -119,9 +125,15 @@ def run():
             page.wait_for_selector("#screen-result.is-active")
             result_overflow = page.evaluate(
                 "() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            result_new_overflow = page.evaluate(
+                """() => Array.from(document.querySelectorAll('#result-program, .prog__card, .prog__name, .prog__desc, .brandcta--inline'))
+                     .filter(el => el.scrollWidth > el.clientWidth + 1).length""")
             check(intro_overflow <= 0 and quiz_overflow <= 0 and result_overflow <= 0,
                   "%dpx · 가로 스크롤 없음 (인트로 %d / 질문 %d / 결과 %d)"
                   % (width, intro_overflow, quiz_overflow, result_overflow))
+            check(intro_new_overflow == 0 and result_new_overflow == 0,
+                  "%dpx · 소개 섹션 넘침 0개 (인트로 %d / 결과 %d)"
+                  % (width, intro_new_overflow, result_new_overflow))
             check(opt_overflow == 0, "%dpx · 선택지 텍스트 넘침 %d개" % (width, opt_overflow))
             check(min_h >= 44, "%dpx · 선택지 최소 높이 %.1fpx (터치 44px 이상)" % (width, min_h))
             ctx.close()
@@ -193,6 +205,98 @@ def run():
         check(page.inner_text("#result-title").strip() == "입 짧은 소식·탐색형",
               "복원된 결과 화면 유형 일치")
         ctx.close()
+
+        # ---------- 7) 앞·뒤 프로그램 소개 ----------
+        print("\n[7] 인트로·결과 하단 프로그램 소개")
+        os.makedirs(SHOTS, exist_ok=True)
+        for width in (320, 390):
+            ctx = browser.new_context(viewport={"width": width, "height": 900})
+            page = ctx.new_page()
+            console_errors = []
+            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: console_errors.append(str(e)))
+            page.goto(INDEX)
+
+            why_text = page.inner_text(".why")
+            check("왜 츄츄클래스인가요?" in why_text and "70명 이상의 성인" in why_text,
+                  "%dpx · 인트로 소개(왜 츄츄클래스) + 70명 실적 문구" % width)
+            stats = page.eval_on_selector_all(".stats .stat", "els => els.length")
+            steps = page.eval_on_selector_all(".flow .steps li", "els => els.length")
+            step_titles = page.eval_on_selector_all(
+                ".step__kicker", "els => els.map(e => e.textContent.trim())")
+            check(stats == 3, "%dpx · 실적 지표 3개" % width)
+            check(steps == 3 and step_titles == ["1분 진단", "츄츄로그 기록", "츄츄클래스 코칭"],
+                  "%dpx · 3단계 흐름 %s" % (width, step_titles))
+
+            order_ok = page.evaluate(
+                """() => {
+                     const a = document.querySelector('#btn-start').getBoundingClientRect().top;
+                     const b = document.querySelector('.why').getBoundingClientRect().top;
+                     const c = document.querySelector('#btn-start-2').getBoundingClientRect().top;
+                     return a < b && b < c;
+                   }""")
+            check(order_ok, "%dpx · 인트로 순서: 첫 CTA → 소개 → 하단 CTA" % width)
+
+            page.click("#btn-start-2")
+            page.wait_for_selector("#screen-quiz.is-active")
+            check(page.inner_text("#q-num").strip() == "Q1",
+                  "%dpx · 하단 '우리 아이 유형 찾기' → Q1 진입" % width)
+
+            # 인트로 소개 섹션 스크린샷 (만든 사람·실적 + 3단계 + 하단 CTA)
+            page.goto(INDEX)
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(1100)  # 인트로 등장 애니메이션이 끝난 뒤 촬영
+            why_box = page.locator(".why").bounding_box()
+            cta_box = page.locator("#btn-start-2").bounding_box()
+            clip = {
+                "x": 0,
+                "y": max(0, why_box["y"] - 10),
+                "width": width,
+                "height": (cta_box["y"] + cta_box["height"]) - why_box["y"] + 20,
+            }
+            shot = os.path.join(SHOTS, "intro-program-%d.png" % width)
+            page.screenshot(path=shot, full_page=True, clip=clip)
+            print("  · 저장:", shot)
+            full = os.path.join(SHOTS, "intro-full-%d.png" % width)
+            page.screenshot(path=full, full_page=True)
+            print("  · 저장:", full)
+
+            # 결과 하단 프로그램 안내
+            page.click("#btn-start")
+            for _ in range(10):
+                page.wait_for_selector("#screen-quiz.is-active")
+                page.click("#options .option")
+                page.wait_for_timeout(260)
+            page.wait_for_selector("#screen-gate.is-active")
+            page.click("#btn-preview")
+            page.wait_for_selector("#screen-result.is-active")
+
+            cards = page.eval_on_selector_all(".prog__card", "els => els.length")
+            names = page.eval_on_selector_all(".prog__name", "els => els.map(e => e.textContent.trim())")
+            states = page.eval_on_selector_all(".prog__state", "els => els.map(e => e.textContent.trim())")
+            link_href = page.get_attribute(".brandcta--inline", "href")
+            prog_order = page.evaluate(
+                """() => {
+                     const body = document.querySelector('#result-body').getBoundingClientRect().top;
+                     const prog = document.querySelector('#result-program').getBoundingClientRect().top;
+                     const link = document.querySelector('.brandcta--inline').getBoundingClientRect().top;
+                     const notice = document.querySelector('#result-notice').getBoundingClientRect().top;
+                     return body < prog && prog < link && link < notice;
+                   }""")
+            check(cards == 3, "%dpx · 프로그램 카드 3개: %s" % (width, " / ".join(names)))
+            check(names and names[0].startswith("츄츄로그") and "30일 챌린지" in names[0],
+                  "%dpx · ① 츄츄로그 · 30일 챌린지" % width)
+            check(states == ["모집 소식 알림", "출간 준비 중"],
+                  "%dpx · ②③ 대기 안내 %s" % (width, states))
+            check(link_href == "https://chewchewlog.com",
+                  "%dpx · ① chewchewlog.com 연결 (%s)" % (width, link_href))
+            check(prog_order, "%dpx · 결과 순서: 본문 → 프로그램 안내 → 츄츄로그 링크 → 알림 안내" % width)
+            check(not console_errors, "%dpx · 콘솔 오류 0건 %s" % (width, console_errors or ""))
+
+            shot2 = os.path.join(SHOTS, "result-program-%d.png" % width)
+            page.locator("#result-program").screenshot(path=shot2)
+            print("  · 저장:", shot2)
+            ctx.close()
 
         browser.close()
 

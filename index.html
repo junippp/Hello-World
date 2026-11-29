@@ -232,6 +232,8 @@ a{color:inherit}
   box-shadow:var(--shadow-soft);
   backdrop-filter:blur(2px);
 }
+.trust-label{margin:30px 0 0}
+.trust-label + .trust{margin-top:12px}
 .trust__item{
   display:flex;
   gap:13px;
@@ -256,6 +258,148 @@ a{color:inherit}
   font-size:11.5px;
   line-height:1.65;
   color:var(--ink-mute);
+  word-break:keep-all;
+}
+
+/* ---------- intro: 왜 츄츄클래스 · 3단계 흐름 ---------- */
+.topic-label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  color:var(--amber-deep);
+  margin:0;
+}
+.topic-label::before{
+  content:"";
+  flex:none;
+  width:14px;height:2px;
+  border-radius:2px;
+  background:var(--amber);
+}
+
+.why{
+  margin-top:30px;
+  background:linear-gradient(165deg,#FFFDF8 0%,#FAF5E8 100%);
+  border:1px solid var(--line);
+  border-radius:var(--radius-l);
+  padding:22px 20px 20px;
+  box-shadow:var(--shadow-soft);
+}
+.why__title{
+  font-size:clamp(17px,4.6vw,19px);
+  line-height:1.5;
+  letter-spacing:-.028em;
+  font-weight:800;
+  margin:11px 0 0;
+  word-break:keep-all;
+}
+.why__body{
+  margin:12px 0 0;
+  font-size:13.5px;
+  line-height:1.78;
+  color:var(--ink-soft);
+  word-break:keep-all;
+}
+.why__body strong{font-weight:700;color:var(--ink)}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  margin-top:17px;
+}
+.stat{
+  background:rgba(233,239,227,.78);
+  border:1px solid rgba(110,139,106,.18);
+  border-radius:12px;
+  padding:11px 4px 10px;
+  text-align:center;
+  min-width:0;
+}
+.stat__num{
+  display:block;
+  font-size:clamp(11.5px,3.7vw,14.5px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  color:var(--sage-deep);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.stat__label{
+  display:block;
+  margin-top:4px;
+  font-size:10.5px;
+  line-height:1.4;
+  color:var(--ink-mute);
+  word-break:keep-all;
+}
+.why__source{
+  margin:13px 0 0;
+  font-size:10.5px;
+  letter-spacing:.03em;
+  color:var(--ink-mute);
+}
+
+.flow{margin-top:30px}
+.flow__title{
+  font-size:clamp(15.5px,4.3vw,17px);
+  line-height:1.5;
+  letter-spacing:-.022em;
+  font-weight:800;
+  margin:10px 0 0;
+  word-break:keep-all;
+}
+.steps{
+  list-style:none;
+  margin:15px 0 0;
+  padding:0;
+  display:grid;
+  gap:9px;
+}
+.step{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  background:rgba(255,253,248,.78);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:15px 16px;
+}
+.step__num{
+  flex:none;
+  width:25px;height:25px;
+  border-radius:9px;
+  background:var(--sage-deep);
+  color:#FBF8F0;
+  font-size:11.5px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  margin-top:1px;
+}
+.step__body{min-width:0;flex:1}
+.step__kicker{
+  margin:0;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--amber-deep);
+}
+.step__title{
+  margin:3px 0 0;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:-.015em;
+  word-break:keep-all;
+}
+.step__desc{
+  margin:4px 0 0;
+  font-size:12px;
+  line-height:1.68;
+  color:var(--ink-soft);
   word-break:keep-all;
 }
 
@@ -894,6 +1038,98 @@ a{color:inherit}
 .brandcta:active{transform:scale(.985)}
 .brandcta__title{font-size:15px;font-weight:700;letter-spacing:-.01em}
 .brandcta__sub{display:block;font-size:11.5px;color:rgba(251,248,240,.72);margin-top:3px;letter-spacing:.02em}
+.brandcta--inline{
+  margin-top:15px;
+  padding:14px 16px;
+  border-radius:13px;
+  box-shadow:0 12px 24px -20px rgba(78,106,75,.85);
+}
+.brandcta--inline .brandcta__title{font-size:13.5px}
+.brandcta--inline .brandcta__sub{font-size:10.5px}
+
+/* ---------- 결과: 프로그램 안내 ---------- */
+.prog{margin-top:32px}
+.prog__title{
+  font-size:clamp(17px,4.6vw,19px);
+  line-height:1.45;
+  letter-spacing:-.028em;
+  font-weight:800;
+  margin:10px 0 0;
+  word-break:keep-all;
+}
+.prog__lead{
+  margin:10px 0 0;
+  font-size:12.5px;
+  line-height:1.7;
+  color:var(--ink-soft);
+  word-break:keep-all;
+}
+.prog__cards{display:grid;gap:11px;margin-top:15px}
+.prog__card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-m);
+  padding:17px 16px 16px;
+  box-shadow:var(--shadow-soft);
+}
+.prog__card--link{border-color:#CFDCC4}
+.prog__head{display:flex;align-items:flex-start;gap:10px}
+.prog__num{
+  flex:none;
+  width:23px;height:23px;
+  border-radius:8px;
+  background:var(--amber-tint);
+  color:var(--amber-deep);
+  font-size:11.5px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  margin-top:1px;
+}
+.prog__headtext{min-width:0}
+.prog__name{
+  margin:0;
+  font-size:14.5px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:-.018em;
+}
+.prog__meta{
+  margin:2px 0 0;
+  font-size:11px;
+  line-height:1.45;
+  color:var(--ink-mute);
+  word-break:keep-all;
+}
+.prog__desc{
+  margin:11px 0 0;
+  font-size:12.5px;
+  line-height:1.75;
+  color:var(--ink-soft);
+  word-break:keep-all;
+}
+.prog__desc strong{font-weight:700;color:var(--ink)}
+.prog__state{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-top:12px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.01em;
+  color:var(--sage-deep);
+  background:var(--sage-tint);
+  border-radius:999px;
+  padding:5px 10px;
+}
+.prog__state--wait{color:#8C5A22;background:var(--amber-tint)}
+.prog__note{
+  margin:9px 0 0;
+  font-size:11px;
+  line-height:1.6;
+  color:var(--ink-mute);
+  word-break:keep-all;
+}
 
 .notice{
   display:flex;
@@ -979,6 +1215,28 @@ a{color:inherit}
     </button>
     <button class="linkish" id="btn-resume" type="button" hidden>지난번에 본 결과 다시 보기</button>
 
+    <section class="why anim-rise" aria-labelledby="why-title">
+      <p class="topic-label anim-rise">왜 츄츄클래스인가요?</p>
+      <h2 class="why__title" id="why-title">아이의 식탁을 바꾸는 방법은,<br />어른들의 식탁에서 먼저 증명됐습니다</h2>
+      <p class="why__body">굶거나 억지로 운동하지 않고, <strong>70명 이상의 성인이 10~30kg 이상 감량</strong>에 성공한 ‘내 몸에 맞는 식사 찾기’ 노하우를 아이의 식탁으로 옮겼습니다.</p>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem">
+          <span class="stat__num">70명+</span>
+          <span class="stat__label">성인 감량 코칭</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat__num">10~30kg+</span>
+          <span class="stat__label">감량 성공 사례</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat__num">1·2차</span>
+          <span class="stat__label">츄츄클래스 진행</span>
+        </div>
+      </div>
+      <p class="why__source">아포아 스튜디오 · 츄츄클래스</p>
+    </section>
+
+    <p class="topic-label trust-label">이 테스트의 관점</p>
     <div class="trust anim-rise anim-rise--4">
       <div class="trust__item">
         <span class="trust__icon" aria-hidden="true">
@@ -1008,6 +1266,42 @@ a{color:inherit}
         </div>
       </div>
     </div>
+
+    <section class="flow" aria-labelledby="flow-title">
+      <p class="topic-label">이어지는 흐름</p>
+      <h2 class="flow__title" id="flow-title">이 테스트는 츄츄로그·츄츄클래스와<br />이렇게 이어집니다</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num" aria-hidden="true">1</span>
+          <div class="step__body">
+            <p class="step__kicker">1분 진단</p>
+            <p class="step__title">우리 아이의 입맛 파수꾼·소화·간식 성향 파악</p>
+            <p class="step__desc">지금 이 테스트예요. 10문항으로 우리 아이의 식사 지형도를 먼저 그려 봅니다.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">2</span>
+          <div class="step__body">
+            <p class="step__kicker">츄츄로그 기록</p>
+            <p class="step__title">식사와 몸 반응(변·트림·잠)을 남겨 내 아이만의 식사 지형도 찾기</p>
+            <p class="step__desc">결과에서 받은 관찰 미션을 앱에 매일 기록하면, 아이 몸이 보내는 신호가 눈에 보이기 시작해요.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">3</span>
+          <div class="step__body">
+            <p class="step__kicker">츄츄클래스 코칭</p>
+            <p class="step__title">엄마들을 위한 맞춤 줌클래스에서 우리 집 식탁 기준 완성</p>
+            <p class="step__desc">기록을 들고 오면 코칭이 훨씬 구체적이 됩니다. 한 달 뒤, 우리 집만의 식탁 기준이 남습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <button class="cta" id="btn-start-2" type="button">
+      우리 아이 유형 찾기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
 
     <p class="intro__note">이 테스트는 아이를 진단하는 검사가 아니라, 아이를 관찰하기 위한 첫 지도입니다. 성장이나 소화 문제가 걱정된다면 소아과 상담을 함께 받아 보세요.</p>
   </section>
@@ -1119,10 +1413,53 @@ a{color:inherit}
 
     <div id="result-body"></div>
 
-    <a class="brandcta" href="https://chewchewlog.com" target="_blank" rel="noopener">
-      <span class="brandcta__title">츄츄로그에서 우리 아이 기록 시작하기</span>
-      <span class="brandcta__sub">chewchewlog.com</span>
-    </a>
+    <section class="prog" id="result-program" aria-labelledby="prog-title">
+      <p class="topic-label">프로그램 안내</p>
+      <h2 class="prog__title" id="prog-title">이 결과 다음에는<br />무엇을 하나요?</h2>
+      <p class="prog__lead">진단은 한 번 보고 끝나는 게 아니에요. 오늘의 결과를 기록과 코칭으로 이어 가는 세 가지 길을 준비했습니다. 지금 단계에 맞는 곳부터 시작해 보세요.</p>
+
+      <div class="prog__cards">
+        <article class="prog__card prog__card--link">
+          <div class="prog__head">
+            <span class="prog__num" aria-hidden="true">1</span>
+            <div class="prog__headtext">
+              <p class="prog__name">츄츄로그 · 30일 챌린지</p>
+              <p class="prog__meta">식사 기록 앱 · chewchewlog.com</p>
+            </div>
+          </div>
+          <p class="prog__desc">오늘 나온 <strong>관찰 미션 3가지</strong>를 매일 츄츄로그에 기록해 보세요. 30일 챌린지를 완주하면 유료 플랜(츄츄 플러스, 월 29,000원 상당) 한 달 혜택으로 식사 패턴 분석과 메뉴 추천까지 쓸 수 있어요.</p>
+          <a class="brandcta brandcta--inline" href="https://chewchewlog.com" target="_blank" rel="noopener">
+            <span class="brandcta__title">츄츄로그에서 우리 아이 기록 시작하기</span>
+            <span class="brandcta__sub">chewchewlog.com</span>
+          </a>
+        </article>
+
+        <article class="prog__card">
+          <div class="prog__head">
+            <span class="prog__num" aria-hidden="true">2</span>
+            <div class="prog__headtext">
+              <p class="prog__name">츄츄클래스</p>
+              <p class="prog__meta">엄마들을 위한 식사 찾기 줌클래스</p>
+            </div>
+          </div>
+          <p class="prog__desc">1·2차 줌 코칭과 단톡방 밀착 Q&A로 한 달간 아이와 함께 식사 실험을 진행하고, 우리 아이만의 식사 지형도를 완성하는 프로그램이에요.</p>
+          <span class="prog__state prog__state--wait">모집 소식 알림</span>
+          <p class="prog__note">지금은 신청을 받고 있지 않아요. 이름과 연락처를 남겨 주시면 클래스가 열릴 때 가장 먼저 안내드릴게요.</p>
+        </article>
+
+        <article class="prog__card">
+          <div class="prog__head">
+            <span class="prog__num" aria-hidden="true">3</span>
+            <div class="prog__headtext">
+              <p class="prog__name">입문 전자책</p>
+              <p class="prog__meta">핵심 원리 · 유형별 실전 식탁 가이드</p>
+            </div>
+          </div>
+          <p class="prog__desc">츄츄클래스의 핵심 원리와 유형별 실전 식탁 가이드를 한 권에 담은 전자책을 준비하고 있어요. 출간되면 가장 먼저 받아보실 수 있습니다.</p>
+          <span class="prog__state">출간 준비 중</span>
+        </article>
+      </div>
+    </section>
 
     <div class="notice" id="result-notice">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
@@ -2139,6 +2476,17 @@ function renderResult(isPreview) {
    7. 이벤트 연결
    ============================================================ */
 $("#btn-start").addEventListener("click", function () {
+  state.index = 0;
+  state.answers = [];
+  state.direction = "next";
+  state.forcedKey = null;
+  state.locked = false;
+  renderQuestion("next");
+  showScreen("screen-quiz");
+});
+
+// 인트로 하단의 두 번째 CTA — 첫 화면과 같은 동작
+$("#btn-start-2").addEventListener("click", function () {
   state.index = 0;
   state.answers = [];
   state.direction = "next";
