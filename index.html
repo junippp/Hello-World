@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>우리 아이 식사 유형 진단 테스트 | 츄츄로그</title>
-<meta name="description" content="100명의 아이가 있다면 100개의 몸이 있습니다. 남의 식단표 대신 우리 아이 입맛 나침반을 찾는 1분 식사 유형 테스트." />
+<meta name="description" content="100명의 아이가 있다면 100개의 몸이 있습니다. 남의 식단표 대신 우리 아이 입맛 나침반을 찾는 10문항 식사 유형 테스트." />
 <meta name="theme-color" content="#FAF6EE" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="우리 아이 식사 유형 진단 테스트 | 츄츄로그" />
-<meta property="og:description" content="남의 식단표 대신 우리 아이 입맛 나침반을 찾는 1분 식사 유형 테스트" />
+<meta property="og:description" content="남의 식단표 대신 우리 아이 입맛 나침반을 찾는 10문항 식사 유형 테스트" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236E8B6A'/%3E%3Cpath d='M19 39c6-13 17-17 26-17 0 13-9 23-21 23-2 0-3-.1-5-.6Z' fill='%23FAF6EE'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -260,11 +260,11 @@ a{color:inherit}
 }
 
 /* ---------- quiz ---------- */
-.quizbar{
+.quiztop{
   display:flex;
   align-items:center;
   gap:12px;
-  margin-bottom:18px;
+  margin-bottom:16px;
 }
 .iconbtn{
   border:1px solid var(--line);
@@ -279,8 +279,41 @@ a{color:inherit}
 }
 .iconbtn:hover{border-color:var(--sage);color:var(--sage-deep)}
 .iconbtn svg{width:16px;height:16px}
+.quiztop__meta{flex:1;min-width:0}
+.partline{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0 0 7px;
+  font-size:11.5px;
+  line-height:1.2;
+  color:var(--ink-mute);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.partline__num{
+  flex:none;
+  font-weight:800;
+  letter-spacing:.04em;
+  color:var(--amber-deep);
+}
+.partline__name{
+  font-weight:600;
+  color:var(--ink-soft);
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.partsteps{display:flex;gap:4px;flex:none}
+.partsteps span{
+  width:14px;height:3px;
+  border-radius:999px;
+  background:var(--cream-deep);
+  transition:background .3s ease;
+}
+.partsteps span.is-on{background:var(--amber)}
+.partsteps span.is-now{background:var(--sage-deep)}
 .progress{
-  flex:1;
   height:4px;
   border-radius:999px;
   background:var(--cream-deep);
@@ -289,7 +322,7 @@ a{color:inherit}
 .progress__fill{
   display:block;
   height:100%;
-  width:16.6%;
+  width:10%;
   border-radius:999px;
   background:linear-gradient(90deg,var(--sage),#8CA982);
   transition:width .45s cubic-bezier(.22,.61,.36,1);
@@ -300,7 +333,7 @@ a{color:inherit}
   color:var(--ink-mute);
   font-variant-numeric:tabular-nums;
   flex:none;
-  min-width:38px;
+  min-width:46px;
   text-align:right;
 }
 
@@ -310,9 +343,21 @@ a{color:inherit}
   border-radius:var(--radius-l);
   padding:26px 22px 22px;
   box-shadow:var(--shadow-soft);
-  min-height:390px;
+  min-height:420px;
   display:flex;
   flex-direction:column;
+  overflow:hidden;
+}
+.qbody{display:flex;flex-direction:column;flex:1}
+.qbody.is-next{animation:qInNext .28s cubic-bezier(.22,.61,.36,1) both}
+.qbody.is-back{animation:qInBack .28s cubic-bezier(.22,.61,.36,1) both}
+@keyframes qInNext{
+  from{opacity:0;transform:translateX(18px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes qInBack{
+  from{opacity:0;transform:translateX(-18px)}
+  to{opacity:1;transform:translateX(0)}
 }
 .qnum{
   font-size:12px;
@@ -333,15 +378,16 @@ a{color:inherit}
   font-size:12.5px;
   color:var(--ink-mute);
   margin:10px 0 0;
+  word-break:keep-all;
 }
 .options{
   display:grid;
   gap:10px;
-  margin-top:24px;
+  margin-top:22px;
 }
 .option{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   gap:12px;
   width:100%;
   text-align:left;
@@ -362,6 +408,7 @@ a{color:inherit}
 .option__mark{
   flex:none;
   width:19px;height:19px;
+  margin-top:2px;
   border-radius:50%;
   border:1.5px solid #CFD6C8;
   display:grid;place-items:center;
@@ -383,17 +430,6 @@ a{color:inherit}
   background:var(--sage-deep);
 }
 .option.is-selected .option__mark::after{background:#fff}
-
-.options.enter{animation:optionIn .32s cubic-bezier(.22,.61,.36,1) both}
-.options.enter--back{animation:optionInBack .32s cubic-bezier(.22,.61,.36,1) both}
-@keyframes optionIn{
-  from{opacity:0;transform:translateX(16px)}
-  to{opacity:1;transform:translateX(0)}
-}
-@keyframes optionInBack{
-  from{opacity:0;transform:translateX(-16px)}
-  to{opacity:1;transform:translateX(0)}
-}
 
 .qfoot{
   margin-top:auto;
@@ -625,6 +661,12 @@ a{color:inherit}
   word-break:keep-all;
 }
 .block p:last-child{margin-bottom:0}
+.block__lead{
+  font-size:12.5px !important;
+  line-height:1.7 !important;
+  color:var(--ink-mute) !important;
+  margin-bottom:14px !important;
+}
 .principle{
   background:rgba(255,253,248,.75);
   border:1px solid var(--line);
@@ -633,6 +675,162 @@ a{color:inherit}
   padding:16px 18px;
 }
 .principle p{font-size:13.5px;line-height:1.8;color:var(--ink-soft)}
+
+/* 4축 지표 */
+.bars{display:grid;gap:16px}
+.bar__top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+}
+.bar__name{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.bar__value{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--sage-deep);
+  font-variant-numeric:tabular-nums;
+}
+.bar__track{
+  margin-top:7px;
+  height:8px;
+  border-radius:999px;
+  background:var(--cream-deep);
+  overflow:hidden;
+}
+.bar__fill{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--sage),#93AC87);
+  transition:width .9s cubic-bezier(.22,.61,.36,1);
+}
+.bar:nth-child(2) .bar__fill{background:linear-gradient(90deg,#7E9A78,#AFC39F)}
+.bar:nth-child(3) .bar__fill{background:linear-gradient(90deg,var(--amber),#D9A868)}
+.bar:nth-child(4) .bar__fill{background:linear-gradient(90deg,#8C7E5E,#BFB08A)}
+.bar__note{
+  margin:7px 0 0 !important;
+  font-size:12px !important;
+  line-height:1.62 !important;
+  color:var(--ink-mute) !important;
+}
+
+/* 반전 인사이트 콜아웃 */
+.callout{
+  position:relative;
+  background:linear-gradient(155deg,#FBF1DE 0%,#F7ECDA 100%);
+  border:1px solid #EBD9BA;
+  border-radius:var(--radius-m);
+  padding:18px 18px 17px;
+  box-shadow:0 16px 34px -30px rgba(166,110,47,.8);
+}
+.callout__label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.02em;
+  color:#8C5A22;
+  background:rgba(255,253,248,.85);
+  border-radius:999px;
+  padding:5px 10px;
+}
+.callout__label svg{width:12px;height:12px}
+.callout__title{
+  margin:10px 0 6px !important;
+  font-size:14.5px !important;
+  font-weight:800;
+  line-height:1.45 !important;
+  letter-spacing:-.02em;
+  color:#5A3D1C !important;
+  word-break:keep-all;
+}
+.callout__body{
+  margin:0 !important;
+  font-size:13.5px !important;
+  line-height:1.8 !important;
+  color:#6B4B24 !important;
+  word-break:keep-all;
+}
+
+/* 처방전 */
+.rx{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-m);
+  padding:18px 17px;
+}
+.rx__menu{
+  margin:0 !important;
+  font-size:15px !important;
+  font-weight:700;
+  line-height:1.65 !important;
+  letter-spacing:-.015em;
+  color:var(--sage-deep) !important;
+  word-break:keep-all;
+}
+.rx__detail{
+  margin:9px 0 0 !important;
+  font-size:12.5px !important;
+  line-height:1.72 !important;
+  color:var(--ink-soft) !important;
+  word-break:keep-all;
+}
+.rx__sub{
+  margin:16px 0 8px !important;
+  font-size:11.5px !important;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--amber-deep) !important;
+}
+.avoid{display:flex;flex-wrap:wrap;gap:6px}
+.avoid span{
+  font-size:11.5px;
+  line-height:1.3;
+  font-weight:600;
+  color:#8F4A34;
+  background:#F8E7DF;
+  border-radius:999px;
+  padding:6px 10px;
+}
+
+/* 관찰 미션 */
+.missions{display:grid;gap:9px;counter-reset:mission}
+.mission{
+  display:flex;
+  gap:12px;
+  background:rgba(255,253,248,.8);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 15px;
+}
+.mission__num{
+  flex:none;
+  width:22px;height:22px;
+  border-radius:8px;
+  background:var(--sage-tint);
+  color:var(--sage-deep);
+  font-size:11px;
+  font-weight:800;
+  display:grid;place-items:center;
+  margin-top:1px;
+}
+.mission__title{
+  margin:0 !important;
+  font-size:13.5px !important;
+  font-weight:700;
+  line-height:1.5 !important;
+  letter-spacing:-.01em;
+}
+.mission__desc{
+  margin:3px 0 0 !important;
+  font-size:12px !important;
+  line-height:1.65 !important;
+  color:var(--ink-soft) !important;
+  word-break:keep-all;
+}
 
 .map{
   list-style:none;
@@ -765,10 +963,10 @@ a{color:inherit}
   <section class="screen is-active intro" id="screen-intro" aria-labelledby="intro-title">
     <span class="eyebrow anim-rise">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
-      1분, 6문항
+      약 2분, 10문항 · 3파트
     </span>
     <h1 id="intro-title" class="anim-rise" tabindex="-1">100명의 아이가 있다면,<br /><em>100개의 몸</em>이 있습니다</h1>
-    <p class="lead anim-rise anim-rise--2">남의 식단표 대신 우리 아이 입맛 나침반을 찾는 1분 식사 유형 테스트</p>
+    <p class="lead anim-rise anim-rise--2">남의 식단표 대신 우리 아이 입맛 나침반을 찾는 식사 유형 테스트</p>
     <div class="meta anim-rise anim-rise--2">
       <span>츄츄클래스 1·2차의 이야기에서</span>
       <span class="dot-sep" aria-hidden="true"></span>
@@ -797,7 +995,7 @@ a{color:inherit}
         </span>
         <div>
           <p class="trust__title">정답 대신, 한 달의 실험</p>
-          <p class="trust__desc">츄츄클래스에서 말한 기록과 관찰을, 6문항으로 먼저 정리해 봤어요.</p>
+          <p class="trust__desc">입맛·하루 리듬·몸의 반응까지, 10문항으로 지금의 식탁을 먼저 정리해 봤어요.</p>
         </div>
       </div>
       <div class="trust__item">
@@ -816,21 +1014,30 @@ a{color:inherit}
 
   <!-- ============ 2. 질문 ============ -->
   <section class="screen" id="screen-quiz" aria-labelledby="q-title">
-    <div class="quizbar">
+    <div class="quiztop">
       <button class="iconbtn" id="btn-back" type="button" aria-label="이전 질문으로">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
       </button>
-      <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="진행률" id="progress">
-        <span class="progress__fill" id="progress-fill"></span>
+      <div class="quiztop__meta">
+        <p class="partline">
+          <span class="partline__num" id="part-label">1/3</span>
+          <span class="partline__name" id="part-name">입맛과 식사 방식</span>
+          <span class="partsteps" id="part-steps" aria-hidden="true"><span></span><span></span><span></span></span>
+        </p>
+        <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" aria-label="진행률" id="progress">
+          <span class="progress__fill" id="progress-fill"></span>
+        </div>
       </div>
-      <span class="progress__label" id="progress-label">1 / 6</span>
+      <span class="progress__label" id="progress-label">1 / 10</span>
     </div>
 
     <div class="qcard">
-      <p class="qnum" id="q-num">Q1</p>
-      <h2 class="qtitle" id="q-title" tabindex="-1">질문</h2>
-      <p class="qhint" id="q-hint">가장 가까운 답을 골라 주세요.</p>
-      <div class="options" id="options" role="group" aria-labelledby="q-title"></div>
+      <div class="qbody" id="q-body">
+        <p class="qnum" id="q-num">Q1</p>
+        <h2 class="qtitle" id="q-title" tabindex="-1">질문</h2>
+        <p class="qhint" id="q-hint">가장 가까운 답을 골라 주세요.</p>
+        <div class="options" id="options" role="group" aria-labelledby="q-title"></div>
+      </div>
       <p class="qfoot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         정답은 없어요. 요즘 우리 아이를 떠올리며 골라 주세요.
@@ -857,7 +1064,7 @@ a{color:inherit}
 
     <form class="leadform" id="lead-form" novalidate>
       <p class="leadform__head">결과를 열어 볼까요?</p>
-      <p class="leadform__sub">유형별 식사 지도와 실천 팁을 바로 보여 드리고, 츄츄클래스·전자책 소식도 가장 먼저 보내 드릴게요.</p>
+      <p class="leadform__sub">4가지 성향 지표와 유형별 식탁 처방전, 관찰 미션을 바로 보여 드리고 츄츄클래스·전자책 소식도 가장 먼저 보내 드릴게요.</p>
 
       <div class="field">
         <label for="lead-name">이름 또는 아이 애칭</label>
@@ -957,69 +1164,185 @@ a{color:inherit}
 const LEAD_WEBHOOK_URL = ""; // 예: "https://script.google.com/macros/s/AKfy.../exec"
 const LEAD_STORAGE_KEY = "chewchew-lead-test.lead.v1";
 const LEAD_PENDING_KEY = "chewchew-lead-test.pending.v1";
-const LEAD_LAST_KEY = "chewchew-lead-test.last";
+const LEAD_LAST_KEY = "chewchew-lead-test.last.v2";
 
 /* ============================================================
-   1. 질문과 점수
+   1. 3파트 · 4지표 · 10문항
    ------------------------------------------------------------
-   s: 각 선택지가 어떤 유형에 점수를 주는지
-   A 고집 있는 나침반형 · B 착한 순둥이형
-   C 따로국밥 소화력형 · D 에너지 탄수화물·간식형
+   s: 선택지가 어떤 유형에 점수를 주는지
+      A 고집 있는 나침반형 · B 착한 순둥이형
+      C 따로국밥 소화력형 · D 에너지 탄수화물·간식형
+   m: 네 가지 성향 지표에 주는 점수 (0~3)
+      guard  입맛 파수꾼 민감도
+      digest 소화·분리 필요도
+      snack  간식·탄수화물 의존도
+      agency 식탁 주도권 균형
    ============================================================ */
+const PARTS = [
+  { no: 1, name: "입맛과 식사 방식" },
+  { no: 2, name: "하루 리듬과 간식·몸 반응" },
+  { no: 3, name: "아플 때와 엄마의 고민" }
+];
+
+const METRICS = [
+  {
+    key: "guard",
+    name: "입맛 파수꾼 민감도",
+    sub: "혀라는 1차 파수꾼이 얼마나 또렷하게 작동하는지",
+    levels: [
+      { t: "낮음", d: "안 맞는 음식도 그냥 통과합니다. 무엇이든 맛있게 넘어가는 혀는 편하지만, 몸의 신호는 조용해진 상태예요." },
+      { t: "중간", d: "신호는 있지만 조금 흐려지는 중입니다. 기관 급식과 단 음식이 혀를 조금씩 덮고 있어요." },
+      { t: "높음", d: "싫은 것을 싫다고 말하는 경비 시스템이 살아 있습니다. 이건 고집이 아니라 몸을 지키는 파수꾼이에요." }
+    ]
+  },
+  {
+    key: "digest",
+    name: "소화·분리 필요도",
+    sub: "단순하게 나눠 담은 한 상이 필요한 정도",
+    levels: [
+      { t: "낮음", d: "섞여도 따로여도 소화가 편안합니다. 지금은 단순한 한 상을 억지로 만들 필요가 없어요." },
+      { t: "중간", d: "기름지거나 섞인 음식 뒤에 가끔 신호가 옵니다. 한 끼에 단백질 하나부터 시작해 보세요." },
+      { t: "높음", d: "여러 재료가 한꺼번에 들어오면 몸이 버겁습니다. 따로 담긴 상이 곧 관찰 도구가 됩니다." }
+    ]
+  },
+  {
+    key: "snack",
+    name: "간식·탄수화물 의존도",
+    sub: "과자 창고와 단맛 관리가 필요한 정도",
+    levels: [
+      { t: "낮음", d: "간식은 있어도 그만, 없어도 그만입니다. 과자 창고를 굳이 잠글 필요는 없어요." },
+      { t: "중간", d: "단맛이 조금씩 당깁니다. 밥과 디저트를 한 상에 차려 순서를 아이가 고르게 해 보세요." },
+      { t: "높음", d: "탄수화물과 단맛이 에너지원으로 굳어 있습니다. 막기보다 보이는 방식과 순서를 설계하세요." }
+    ]
+  },
+  {
+    key: "agency",
+    name: "식탁 주도권 균형",
+    sub: "아이가 눈치 보지 않고 자기 식사를 고르는 정도",
+    levels: [
+      { t: "낮음", d: "아이가 어른의 눈치를 봅니다. 무엇을 얼마나 먹을지 정하는 몫은 아이에게 넘겨 주세요." },
+      { t: "중간", d: "아이 의견이 반쯤 반영됩니다. '오늘 뭐 먹고 싶어?'를 하루 한 번 꼭 물어보세요." },
+      { t: "높음", d: "식탁의 주도권이 아이에게 있습니다. 이건 지켜 줄 힘입니다. 대신 차리는 일은 어른이 맡으세요." }
+    ]
+  }
+];
+
 const QUESTIONS = [
+  /* ---------- 파트 1 · 입맛과 식사 방식 ---------- */
   {
     id: "style",
+    part: 1,
     title: "우리 아이는 밥을 어떻게 먹나요?",
+    hint: "식판을 떠올려 보세요. 순서와 담김 방식이 힌트가 됩니다.",
     options: [
-      { t: "밥과 반찬을 따로따로, 순서대로 먹어요", s: { C: 3 } },
-      { t: "비벼 먹거나 섞인 음식을 좋아해요", s: { D: 2, B: 1 } },
-      { t: "그때그때 달라요", s: { D: 1, B: 1 } }
+      { t: "밥·국·반찬을 따로따로, 순서대로 먹어요", s: { C: 3, A: 1 }, m: { guard: 1, digest: 2 } },
+      { t: "비빔밥·김밥처럼 섞어 먹는 걸 좋아해요", s: { D: 2, B: 1 }, m: { snack: 2, agency: 1 } },
+      { t: "그날그날 달라요", s: { B: 2, D: 1 }, m: { digest: 1, snack: 1, agency: 1 } }
     ]
   },
   {
     id: "food",
+    part: 1,
     title: "손이 먼저 가는 음식은 무엇인가요?",
+    hint: "가장 자주 비워지는 그릇을 생각해 보세요.",
     options: [
-      { t: "구운 고기·달걀 같은 육류", s: { A: 2, D: 1 } },
-      { t: "생선·해산물", s: { C: 2, A: 1 } },
-      { t: "밥·빵·면 같은 탄수화물", s: { D: 2 } },
-      { t: "뭐든 잘 먹어요", s: { B: 2, C: 1 } }
+      { t: "고기·계란 같은 육류", s: { A: 3, D: 1 }, m: { guard: 2, digest: 1, agency: 2 } },
+      { t: "생선·해산물", s: { C: 2, A: 1 }, m: { guard: 2, digest: 3, agency: 1 } },
+      { t: "밥·빵·면 같은 탄수화물", s: { D: 3, B: 1 }, m: { snack: 3, agency: 1 } },
+      { t: "뭐든 잘 먹어요", s: { B: 3 }, m: {} }
     ]
   },
   {
     id: "expression",
-    title: "아이가 입맛을 표현하는 방식은요?",
+    part: 1,
+    title: "낯선 음식 앞에서 아이는 어떻게 반응하나요?",
+    hint: "처음 보는 반찬, 처음 가는 식당에서의 모습이에요.",
     options: [
-      { t: "싫은 건 입도 안 대고, 호불호가 뚜렷해요", s: { A: 3 } },
-      { t: "엄마·선생님이 주면 칭찬받으려고 잘 먹어요", s: { B: 3 } }
+      { t: "싫은 건 입도 안 대고 딱 거절해요", s: { A: 4 }, m: { guard: 3, digest: 1, agency: 3 } },
+      { t: "칭찬받으려고 억지로라도 다 먹어요", s: { B: 4 }, m: { agency: 0 } },
+      { t: "몇 번 보면 결국 먹어요", s: { C: 2, B: 1 }, m: { guard: 1, digest: 2, agency: 1 } }
+    ]
+  },
+
+  /* ---------- 파트 2 · 하루 리듬과 간식·몸 반응 ---------- */
+  {
+    id: "morning",
+    part: 2,
+    title: "아침에 눈을 뜨면 식욕이 언제 오나요?",
+    hint: "일어나자마자 먹는 것과 30분 뒤 먹는 것은 몸에 다른 일이에요.",
+    options: [
+      { t: "눈 뜨자마자 뭐라도 찾아요", s: { D: 3, B: 1 }, m: { snack: 3, agency: 2 } },
+      { t: "30분~1시간 뒤에 배고파해요", s: { B: 2, A: 1 }, m: { guard: 1, digest: 1, agency: 1 } },
+      { t: "아침엔 거의 안 먹고 기관 간식·죽으로 채워요", s: { A: 2, C: 2 }, m: { guard: 1, digest: 3, agency: 1 } }
+    ]
+  },
+  {
+    id: "amount",
+    part: 2,
+    title: "식사량은 어떤 편인가요?",
+    hint: "어제와 오늘이 달라도 정상이에요. 대체로의 모습을 골라 주세요.",
+    options: [
+      { t: "하루·성장기마다 들쭉날쭉해요", s: { B: 2 }, m: { digest: 1, snack: 1, agency: 1 } },
+      { t: "조금씩 자주 먹어요", s: { D: 3 }, m: { snack: 3, agency: 1 } },
+      { t: "늘 어른만큼 많이 먹어요", s: { B: 3, D: 1 }, m: { snack: 1 } }
+    ]
+  },
+  {
+    id: "seasoning",
+    part: 2,
+    title: "단맛과 양념, 어느 쪽이 편한가요?",
+    hint: "불고기·갈비찜처럼 달큰한 소스와, 소금만 뿌린 구이 사이예요.",
+    options: [
+      { t: "불고기·갈비찜 같은 달달한 양념을 좋아해요", s: { B: 3, D: 1 }, m: { snack: 1 } },
+      { t: "구운 고기·밥·김처럼 단순한 간을 좋아해요", s: { A: 2, C: 2 }, m: { guard: 2, digest: 2, agency: 1 } },
+      { t: "다 잘 먹어요", s: { B: 3 }, m: { digest: 1, snack: 1 } }
     ]
   },
   {
     id: "snack",
-    title: "간식과 단맛, 어느 쪽에 가까운가요?",
+    part: 2,
+    title: "간식과 군것질, 우리 아이는 어느 쪽인가요?",
+    hint: "과자·음료를 언제, 왜 찾는지 떠올려 보세요.",
     options: [
-      { t: "밥보다 과자·빵·단 음식을 자꾸 찾아요", s: { D: 3 } },
-      { t: "밥을 먹고 과일·디저트까지 한 상으로 마무리해요", s: { C: 2, D: 1 } },
-      { t: "간식에 큰 욕심은 없어요", s: { B: 2, A: 1 } }
+      { t: "밥 먹고 돌아서면 과자·음료를 찾아요", s: { D: 4 }, m: { snack: 3, agency: 2 } },
+      { t: "간식 먹으려고 억지로 밥을 삼켜요", s: { B: 3, D: 2 }, m: { snack: 3 } },
+      { t: "주면 먹지만 안 줘도 괜찮아요", s: { A: 2, C: 1 }, m: { guard: 1, digest: 1, agency: 1 } }
     ]
   },
   {
     id: "reaction",
+    part: 2,
     title: "밥을 먹고 난 뒤, 몸은 어떤 신호를 보내나요?",
+    hint: "먹은 것보다 먹고 난 뒤가 중요해요. 변·방귀·트림·피부를 떠올려 보세요.",
     options: [
-      { t: "특정 음식(채소 등)을 먹으면 변이나 속이 불편해 보여요", s: { C: 3, A: 1 } },
-      { t: "먹고 돌아서면 금방 배고파해요", s: { D: 3 } },
-      { t: "컨디션·성장기에 따라 양이 들쭉날쭉해요", s: { B: 2, A: 1 } }
+      { t: "채소 등 특정 음식 뒤에 변이나 속이 불편해요", s: { C: 4 }, m: { guard: 2, digest: 3, agency: 1 } },
+      { t: "기름진 것·고기 뒤에 트림이나 컨디션 저하가 있어요", s: { C: 3, A: 1 }, m: { guard: 1, digest: 3, agency: 1 } },
+      { t: "별 반응 없이 잘 소화해요", s: { B: 3 }, m: { guard: 0 } }
+    ]
+  },
+
+  /* ---------- 파트 3 · 아플 때와 엄마의 고민 ---------- */
+  {
+    id: "sick",
+    part: 3,
+    title: "아플 때 아이는 어떻게 먹나요?",
+    hint: "열이 나거나 속이 안 좋은 날의 식탁이에요.",
+    options: [
+      { t: "아프면 안 먹거나 죽·누룽지 같은 단순식만 찾아요", s: { C: 3, A: 1 }, m: { guard: 2, digest: 3, agency: 1 } },
+      { t: "아파도 평소처럼 먹어요", s: { B: 4 }, m: { agency: 1 } },
+      { t: "아플 때 먹였다가 더 힘들어한 적이 있어요", s: { C: 3, A: 1 }, m: { guard: 1, digest: 3 } }
     ]
   },
   {
     id: "worry",
+    part: 3,
     title: "지금 가장 큰 고민은 무엇인가요?",
+    hint: "하나만 고른다면요.",
     options: [
-      { t: "억지로 먹이는 것 같아 힘들어요", s: { A: 3 } },
-      { t: "너무 안 먹어서 걱정이에요", s: { A: 2, C: 1 } },
-      { t: "너무 잘 먹어서 나중에 살찔까 걱정이에요", s: { B: 2, D: 2 } },
-      { t: "간식 통제가 안 돼요", s: { D: 3 } }
+      { t: "편식이 심해 영양이 걱정이에요", s: { A: 4 }, m: { guard: 3, digest: 1, agency: 2 } },
+      { t: "간식·단맛을 통제할 수 없어요", s: { D: 4 }, m: { snack: 3, agency: 2 } },
+      { t: "너무 잘 먹어 체중이 걱정이에요", s: { B: 4 }, m: {} },
+      { t: "식사 시간 실랑이에 지쳤어요", s: { A: 3, B: 1 }, m: { guard: 1, digest: 1, snack: 1, agency: 2 } }
     ]
   }
 ];
@@ -1039,7 +1362,22 @@ const TYPES = {
       "그런데 이 고집은 대개 ‘몸이 먼저 보내는 신호’입니다. 100명의 아이가 있다면 100개의 몸이 있고, 그 몸에 맞지 않는 음식은 아이가 먼저 알아채는 거예요.",
       "그래서 이 유형에게 필요한 건 더 먹이는 기술이 아니라, 그 신호를 읽고 기록하는 시간입니다."
     ],
-    principle: "츄츄클래스에서 이야기한 ‘음식물 쓰레기통’ 원리로 보면, 소화가 덜 된 음식은 몸 안의 쓰레기통에 그대로 쌓입니다. 한 끼에 고기와 생선을 섞어 올리면 아이의 몸은 무엇이 문제였는지 구분하기 어려워지고, 그 부담이 다음 끼의 신호로 나타납니다. 편식처럼 보이는 것도 사실은 소화의 문제일 때가 많아요.",
+    focus: "새 음식은 한 번에 하나씩만, 나머지는 아이가 확신하는 음식으로 채워 주세요.",
+    misconception: {
+      title: "편식은 고쳐야 할 버릇이라고 생각합니다",
+      body: "입맛은 내 몸으로 들어오는 모든 음식의 1차 파수꾼이에요. 싫은 음식을 딱 거절하는 아이는 그 경비 시스템이 아직 살아 있는 아이입니다. 뭐든 잘 먹는 혀보다, 까다로운 혀가 몸에 맞는 것을 더 정확히 골라냅니다."
+    },
+    principle: "츄츄클래스에서 이야기한 ‘음식물 쓰레기통’ 원리로 보면, 소화가 덜 된 음식은 몸 안의 쓰레기통에 그대로 쌓입니다. 고기만 버린 통, 생선만 버린 통은 냄새가 덜 하지만, 온갖 것을 한데 버린 통은 부패 냄새가 훨씬 심해요. 우리 위도 똑같습니다. 한 끼에 고기와 생선을 섞어 올리면 아이의 몸은 무엇이 문제였는지 구분하기 어려워지고, 그 부담이 다음 끼의 신호로 나타납니다.",
+    prescription: {
+      menu: "밥 + 구운 소고기 + 김 + 후식 블루베리",
+      detail: "한 끼에 단백질은 하나만. 고기와 생선을 한 상에 같이 올리지 않으면 무엇이 맞았고 무엇이 부담이었는지 구분됩니다. 겉에 소금·설탕을 묻힌 가공 간식은 이 한 상에 올리지 마세요. 느끼할 땐 레몬즙을 탄 물을 예쁜 컵에 곁들이면 아이가 레스토랑 온 것처럼 좋아합니다.",
+      avoid: ["돼지갈비·떡갈비", "동그랑땡", "어묵·햄", "불고기·갈비찜 양념", "액상과당 음료"]
+    },
+    missions: [
+      { t: "변의 색과 냄새를 한 줄", d: "다음날 변은 전날 식사를 반영해요. 채소나 새 음식을 먹은 날은 특히 냄새가 달라집니다." },
+      { t: "식후 트림을 세어 보기", d: "크게 나지 않아도 작게 꺽꺽대면 소화가 잘 된 게 아니에요. 기름진 날과 아닌 날을 비교해 보세요." },
+      { t: "‘먹기 싫으면 안 먹어도 돼’ 한 번", d: "새 음식은 접시 한 켠에 조금만 두고 권하지 마세요. 아이가 스스로 손을 뻗는 날이 진짜 신호입니다." }
+    ],
     map: [
       "잘 먹는 음식은 넉넉히, 새 음식은 접시 한 켠에 아주 조금만",
       "한 끼에는 단백질 한 가지 — 고기와 생선을 함께 올리지 않기",
@@ -1060,10 +1398,25 @@ const TYPES = {
     art: "heart",
     summary: [
       "잘 먹는 아이는 대개 안심이 됩니다. 그런데 ‘엄마·선생님이 주면 잘 먹는’ 아이는 자기 몸의 신호보다 어른의 기대를 먼저 봅니다.",
-      "싫다는 말을 하면 실망시킬 것 같아서, 배가 부른데도, 속이 불편한데도 한 입을 더 먹습니다.",
+      "싫다는 말을 하면 실망시킬 것 같아서, 배가 부른데도, 속이 불편한데도 한 입을 더 먹습니다. 그러다 보면 입맛이 조금씩 ‘버려집니다’.",
       "이 유형에게 필요한 건 더 잘 먹이는 법이 아니라, ‘먹기 싫으면 안 먹어도 돼’라고 말해 주는 연습입니다."
     ],
+    focus: "아이가 ‘싫다’고 말해도 괜찮다는 걸 먼저 알려 주는 것이 이 유형의 시작입니다.",
+    misconception: {
+      title: "잘 먹으면 문제가 없다고 안심합니다",
+      body: "뭐든 잘 먹는 혀는 20대에 독이 될 수 있어요. 마르고 싶은 나이가 되면 내가 뭘 좋아하는지 모른 채 ‘다 좋아하는 사람’이 되고, 그때 살을 빼는 일이 가장 어려워집니다. 게다가 칭찬받으려 먹는 아이는 배부르고 속이 불편해도 한 입을 더 먹습니다."
+    },
     principle: "잘 먹는 아이일수록 혀와 몸이 둔해지기 쉽습니다. 달고 짠 양념(불고기·갈비찜 같은 단·복합 양념)이 반복되면 재료 본연의 맛을 알아채는 감각이 무뎌지고, 아이는 ‘무엇이 내 몸에 맞는지’ 배울 기회를 잃습니다. 칭찬이 밥상의 기준이 되면, 아이의 신호는 뒤로 밀립니다.",
+    prescription: {
+      menu: "밥 + 소금만 뿌려 구운 고기 + 김 + 사과 두 쪽",
+      detail: "무엇을 차릴지는 어른이, 무엇을 얼마나 먹을지는 아이가 정합니다. 양념을 한 단계 낮추면 혀가 재료의 맛을 다시 알아차리기 시작해요. 단 음식은 ‘늦게’ 길들일수록 좋습니다 — 건강한 조청도 단 건 똑같아요.",
+      avoid: ["불고기·갈비찜·돼지갈비", "떡갈비·동그랑땡", "초밥의 소스 밥", "야쿠르트·뽀로로 음료", "햄·소세지"]
+    },
+    missions: [
+      { t: "‘먹기 싫으면 안 먹어도 돼’ 매일 한 번", d: "식사 전에 먼저 말해 주세요. 남겨도 괜찮다는 걸 알면 아이가 자기 포만감을 말로 꺼내기 시작합니다." },
+      { t: "선생님께 ‘먹는 걸로 칭찬은 줄여 달라’", d: "칭찬받으려 먹는 아이에게는 ‘먹어서 칭찬’이 오히려 부담이에요. 기관에 한 번만 부탁해 두세요." },
+      { t: "잘 먹은 날일수록 반응 확인", d: "양이 아니라 반응을 봅니다. 잘 먹은 날 밤의 트림·피부·잠을 적어 두면 다음 끼의 힌트가 됩니다." }
+    ],
     map: [
       "무엇을 먹을지는 아이가, 무엇을 차릴지는 어른이 (역할 분담)",
       "단·복합 양념을 줄이고 재료 맛을 먼저",
@@ -1087,7 +1440,22 @@ const TYPES = {
       "섞인 음식은 여러 재료가 한꺼번에 들어와 소화가 바빠집니다. 따로 먹는 걸 고집하는 건 게으름이 아니라, 몸이 편했던 방식을 기억하고 있는 겁니다.",
       "이 유형에게는 ‘분리’가 곧 관찰 도구입니다. 따로 먹으면 무엇이 맞고 무엇이 부담인지 보입니다."
     ],
+    focus: "섞인 음식은 일단 내려놓고, 한 접시에 한 재료씩 담는 것부터 시작해 보세요.",
+    misconception: {
+      title: "비벼 먹기 거부는 고집이나 편식이라고 봅니다",
+      body: "섞인 음식은 여러 재료의 소화 효소를 한꺼번에 부르는 일이에요. 따로 담긴 상을 찾는 건 소화 부담을 줄이는 본능입니다. 실제로 섞어 먹기 힘들어하는 아이는 채소를 먹은 다음 날 변 냄새가 확 달라지기도 합니다."
+    },
     principle: "한 그릇에 재료가 섞이면 아이의 몸은 어느 재료가 부담이었는지 구분하기 어려워집니다. 츄츄클래스에서 말한 ‘분리 식사’가 취향 문제가 아니라 실험의 조건인 이유입니다. 조리 단계를 거친 음식과 미네랄이 살아 있는 좋은 소금은 소화의 부담을 조금 덜어 줍니다.",
+    prescription: {
+      menu: "밥 + 맑은 소고기무국 + 구운 생선 한 토막 + 나물 한 가지",
+      detail: "재료마다 따로 담아 주세요. 불고기·갈비찜처럼 소스에 재료가 많이 들어가는 ‘요리’보다, 굽고 삶고 데치는 ‘조리 단계에서 끝난’ 음식이 편합니다. 간은 좋은 소금으로, 내 입에 맛있으면 아이도 맛있어요.",
+      avoid: ["비빔밥·잡채·김밥", "볶음밥·유부초밥", "돼지갈비·갈비찜", "튀김·동그랑땡", "액상과당 음료"]
+    },
+    missions: [
+      { t: "한 끼에 단백질 하나만", d: "점심에 생선을 먹은 날 저녁은 고기로. 하루 안에서도 음식 지형을 너무 크게 넘나들지 마세요." },
+      { t: "채소 먹은 다음 날 변 확인", d: "색과 냄새, 모양을 한 줄 적어 보세요. 채소가 맞는 아이와 아닌 아이는 여기서 갈립니다." },
+      { t: "접시에 한 재료씩 담아 보기", d: "밥·국·단백질·채소를 각각 따로. 무엇을 얼마나 먹는지, 어떤 재료 뒤에 반응이 오는지 보입니다." }
+    ],
     map: [
       "한 접시에 한 재료 — 밥, 단백질, 채소를 따로",
       "조리 단계를 거친 음식과 좋은 소금",
@@ -1111,7 +1479,22 @@ const TYPES = {
       "활동량이 많은 아이일 수도 있고, 탄수화물이 빠르게 에너지가 되는 걸 몸이 기억한 아이일 수도 있습니다.",
       "무조건 막으면 ‘음식의 한’이 쌓입니다. 이 유형에게 필요한 건 금지가 아니라, 보이는 방식과 순서의 설계입니다."
     ],
-    principle: "츄츄클래스에서 이야기한 ‘과자 창고’ 룰 — 집에 1~2개만 두면 아이는 덜 찾습니다. 그리고 밥과 과일·디저트를 한 상에 차려 아이가 순서를 고르게 하면, 디저트를 ‘금지된 것’에서 ‘한 끼의 일부’로 옮길 수 있습니다. 단맛과 짠맛이 헷갈리는 시기에는 특히 무엇을 먼저 먹였는지가 중요합니다.",
+    focus: "막는 대신 보이게 하고, 아이가 순서를 고르게 해 보세요.",
+    misconception: {
+      title: "간식은 무조건 참아야 한다고 생각합니다",
+      body: "억누르면 ‘음식의 한’이 쌓여서 결국 더 먹어요. 그리고 ‘밥 다 먹어야 간식’이라는 조건을 걸면 밥이 의무가 되고, 아이는 맛도 모른 채 숟가락을 넘깁니다. 배부르면 언제든 놔도 된다고 했더니 매일 한 숟가락을 남기는 아이도 있습니다."
+    },
+    principle: "츄츄클래스에서 이야기한 ‘과자 창고’ 룰 — 집에 1~2개만 두면 아이는 덜 찾습니다. 너무 없으면 편의점에 가자고 하고, 너무 많으면 멈추지 못해요. 그리고 밥과 과일·디저트를 한 상에 차려 아이가 순서를 고르게 하면, 디저트를 ‘금지된 것’에서 ‘한 끼의 일부’로 옮길 수 있습니다.",
+    prescription: {
+      menu: "밥 + 닭가슴살·연어 스테이크 + 올리브와 방울토마토 + 디저트 그릇의 과일",
+      detail: "단백질을 접시 가운데 크게, 밥은 돈가스집에서 주는 한 스쿱만큼. 간식도 그릇에 예쁘게 담아 주면 ‘식사하는 느낌’이 생깁니다. 단백질과 채소를 곁들인 탄수화물은 에너지가 천천히 올라 금방 배고픈 간격이 조금씩 길어져요.",
+      avoid: ["야쿠르트·뽀로로 음료", "떡갈비·동그랑땡·어묵", "고구마맛탕", "초밥의 소스 밥", "과자 다량 보관"]
+    },
+    missions: [
+      { t: "과자 창고는 1~2개만", d: "아이가 가장 좋아하는 과자를 엄마가 먼저 알고, 그 한두 개만 한곳에 두세요. 다 먹으면 ‘내일 또 사 오자’로 넘깁니다." },
+      { t: "간식 먹은 날의 밥 양 비교", d: "같은 메뉴로 밥을 먹은 날과 간식이 많았던 날의 식사량을 적어 보세요. 패턴이 보이면 조절이 쉬워집니다." },
+      { t: "‘배부르면 숟가락 놔도 돼’", d: "밥과 디저트를 한 상에 차리고, 남겨도 된다고 말해 주세요. 억지로 먹인 밥은 만족도를 남기지 않습니다." }
+    ],
     map: [
       "집에는 1~2개만 — 보이지 않으면 덜 찾습니다",
       "식사와 디저트를 한 상에, 순서는 아이가",
@@ -1131,7 +1514,7 @@ const TYPES = {
    ============================================================ */
 const state = {
   index: 0,
-  answers: [],       // [{qid, optionIndex, label, scores}]
+  answers: [],       // [{qid, optionIndex, label, scores, metrics}]
   direction: "next",
   preview: false,
   locked: false,     // 선택 후 전환 중 중복 클릭 방지
@@ -1140,6 +1523,7 @@ const state = {
 
 const SCREENS = ["screen-intro", "screen-quiz", "screen-gate", "screen-result"];
 const PRIORITY = ["A", "C", "B", "D"]; // 동점일 때 우선순위
+const ADVANCE_MS = 220;
 
 function $(sel, root) { return (root || document).querySelector(sel); }
 function announce(text) {
@@ -1159,19 +1543,47 @@ function showScreen(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function computeType(answers) {
-  const scores = { A: 0, B: 0, C: 0, D: 0 };
-  if (state.forcedKey && TYPES[state.forcedKey]) {
-    answers.forEach(function (a) {
-      Object.keys(a.scores || {}).forEach(function (k) { scores[k] += a.scores[k]; });
-    });
-    return { key: state.forcedKey, scores: scores };
-  }
-  answers.forEach(function (a) {
-    Object.keys(a.scores || {}).forEach(function (k) {
-      scores[k] += a.scores[k];
+/* 지표 최댓값: 각 문항에서 가장 높은 선택지를 골랐을 때의 합 */
+function metricMax() {
+  const max = {};
+  METRICS.forEach(function (mm) { max[mm.key] = 0; });
+  QUESTIONS.forEach(function (q) {
+    METRICS.forEach(function (mm) {
+      let best = 0;
+      q.options.forEach(function (o) {
+        best = Math.max(best, (o.m && o.m[mm.key]) || 0);
+      });
+      max[mm.key] += best;
     });
   });
+  return max;
+}
+const METRIC_MAX = metricMax();
+
+function computeMetrics(answers) {
+  const sum = {};
+  METRICS.forEach(function (mm) { sum[mm.key] = 0; });
+  answers.forEach(function (a) {
+    METRICS.forEach(function (mm) { sum[mm.key] += (a.metrics && a.metrics[mm.key]) || 0; });
+  });
+  const out = {};
+  METRICS.forEach(function (mm) {
+    const denom = METRIC_MAX[mm.key] || 1;
+    out[mm.key] = Math.max(0, Math.min(100, Math.round((sum[mm.key] / denom) * 100)));
+  });
+  return out;
+}
+
+function computeType(answers) {
+  const scores = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(function (a) {
+    Object.keys(a.scores || {}).forEach(function (k) {
+      if (typeof scores[k] === "number") scores[k] += a.scores[k];
+    });
+  });
+  if (state.forcedKey && TYPES[state.forcedKey]) {
+    return { key: state.forcedKey, scores: scores };
+  }
   let best = PRIORITY[0];
   PRIORITY.forEach(function (k) {
     if (scores[k] > scores[best]) best = k;
@@ -1208,16 +1620,30 @@ function typeArt(name) {
 /* ============================================================
    4. 인트로 · 질문
    ============================================================ */
+function renderPart(q) {
+  const part = PARTS[q.part - 1] || PARTS[0];
+  $("#part-label").textContent = part.no + "/" + PARTS.length;
+  $("#part-name").textContent = part.name;
+  const dots = document.querySelectorAll("#part-steps span");
+  dots.forEach(function (dot, i) {
+    dot.classList.toggle("is-on", i < part.no);
+    dot.classList.toggle("is-now", i === part.no - 1);
+  });
+}
+
 function renderQuestion(animateClass) {
   const q = QUESTIONS[state.index];
   const total = QUESTIONS.length;
 
   $("#q-num").textContent = "Q" + (state.index + 1);
   $("#q-title").textContent = q.title;
+  $("#q-hint").textContent = q.hint || "가장 가까운 답을 골라 주세요.";
   $("#progress-label").textContent = (state.index + 1) + " / " + total;
   $("#progress-fill").style.width = (((state.index + 1) / total) * 100) + "%";
+  $("#progress").setAttribute("aria-valuemax", String(total));
   $("#progress").setAttribute("aria-valuenow", String(state.index + 1));
   $("#progress").setAttribute("aria-valuetext", (state.index + 1) + "번째 질문, 전체 " + total + "개");
+  renderPart(q);
 
   const box = $("#options");
   box.innerHTML = "";
@@ -1249,10 +1675,10 @@ function renderQuestion(animateClass) {
     box.appendChild(btn);
   });
 
-  box.classList.remove("enter", "enter--back");
-  // 강제 리플로우 후 애니메이션 재적용
-  void box.offsetWidth;
-  box.classList.add(state.direction === "back" ? "enter--back" : "enter");
+  const body = $("#q-body");
+  body.classList.remove("is-next", "is-back");
+  void body.offsetWidth;
+  body.classList.add(animateClass === "back" ? "is-back" : "is-next");
 
   announce((state.index + 1) + "번째 질문. " + q.title);
   focusHeading("q-title");
@@ -1267,9 +1693,11 @@ function chooseOption(optionIndex) {
 
   state.answers[state.index] = {
     qid: q.id,
+    part: q.part,
     optionIndex: optionIndex,
     label: opt.t,
-    scores: opt.s
+    scores: opt.s,
+    metrics: opt.m || {}
   };
 
   const buttons = $("#options").querySelectorAll(".option");
@@ -1284,11 +1712,11 @@ function chooseOption(optionIndex) {
     if (state.index < QUESTIONS.length - 1) {
       state.index += 1;
       state.direction = "next";
-      renderQuestion();
+      renderQuestion("next");
     } else {
       openGate();
     }
-  }, 260);
+  }, ADVANCE_MS);
 }
 
 /* ============================================================
@@ -1344,6 +1772,7 @@ function collectSource() {
 function buildPayload(fields) {
   const result = computeType(state.answers);
   const type = TYPES[result.key];
+  const metrics = computeMetrics(state.answers);
   return {
     submittedAt: new Date().toISOString(),
     name: fields.name,
@@ -1355,9 +1784,12 @@ function buildPayload(fields) {
     resultName: type.name,
     resultAlias: type.alias,
     scores: result.scores,
+    metrics: metrics,
     answers: state.answers.map(function (a, i) {
       return {
         q: i + 1,
+        part: QUESTIONS[i].part,
+        partName: PARTS[QUESTIONS[i].part - 1].name,
         question: QUESTIONS[i].title,
         answer: a.label
       };
@@ -1387,7 +1819,8 @@ function refreshResume() {
   try {
     last = JSON.parse(localStorage.getItem(LEAD_LAST_KEY) || "null");
   } catch (e) {}
-  if (last && last.resultName) {
+  const complete = last && last.resultName && Array.isArray(last.answers) && last.answers.length === QUESTIONS.length;
+  if (complete) {
     resume.hidden = false;
     resume.textContent = "지난번 결과 다시 보기 · " + last.resultName;
   } else {
@@ -1463,9 +1896,43 @@ function flushPending() {
 /* ============================================================
    6. 결과 화면
    ============================================================ */
+function metricLevel(value) {
+  if (value >= 67) return 2;
+  if (value >= 34) return 1;
+  return 0;
+}
+
+function renderMetrics(metrics) {
+  const section = document.createElement("section");
+  section.className = "block";
+  section.id = "metrics-block";
+
+  let html = "<h3>우리 아이의 식사 성향 지표</h3>" +
+    '<p class="block__lead">10문항을 네 가지 축으로 나눠 본 결과예요. 높고 낮음은 좋고 나쁨이 아니라, 지금 식탁에서 무엇을 먼저 살펴야 하는지를 알려 줍니다.</p>' +
+    '<div class="bars">';
+
+  METRICS.forEach(function (mm) {
+    const v = metrics[mm.key] || 0;
+    const lv = mm.levels[metricLevel(v)];
+    html += '<div class="bar" data-metric="' + mm.key + '">' +
+      '<div class="bar__top">' +
+        '<span class="bar__name">' + mm.name + "</span>" +
+        '<span class="bar__value">' + v + "%</span>" +
+      "</div>" +
+      '<div class="bar__track" role="img" aria-label="' + mm.name + " " + v + '퍼센트"><span class="bar__fill" data-width="' + v + '"></span></div>' +
+      '<p class="bar__note">' + lv.t + " · " + lv.d + "</p>" +
+    "</div>";
+  });
+
+  html += "</div>";
+  section.innerHTML = html;
+  return section;
+}
+
 function renderResult(isPreview) {
   const result = computeType(state.answers);
   const t = TYPES[result.key];
+  const metrics = computeMetrics(state.answers);
 
   $("#result-art").innerHTML = typeArt(t.art);
   $("#result-title").textContent = t.name;
@@ -1481,11 +1948,67 @@ function renderResult(isPreview) {
   }).join("");
   body.appendChild(intro);
 
+  body.appendChild(renderMetrics(metrics));
+
+  const top = METRICS.reduce(function (a, b) {
+    return (metrics[b.key] || 0) > (metrics[a.key] || 0) ? b : a;
+  }, METRICS[0]);
+  const low = METRICS.reduce(function (a, b) {
+    return (metrics[b.key] || 0) < (metrics[a.key] || 0) ? b : a;
+  }, METRICS[0]);
+
+  const chartNote = document.createElement("section");
+  chartNote.className = "block";
+  chartNote.innerHTML = '<div class="principle"><p>' +
+    "가장 높은 축은 <strong>" + top.name + " " + metrics[top.key] + "%</strong>, 가장 낮은 축은 <strong>" +
+    low.name + " " + metrics[low.key] + "%</strong>입니다. " + t.focus + "</p></div>";
+  body.appendChild(chartNote);
+
+  const reverse = document.createElement("section");
+  reverse.className = "block";
+  reverse.innerHTML = "<h3>반전 인사이트</h3>" +
+    '<div class="callout">' +
+      '<span class="callout__label">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>' +
+        "엄마가 가장 많이 하는 오해" +
+      "</span>" +
+      '<p class="callout__title">' + t.misconception.title + "</p>" +
+      '<p class="callout__body">' + t.misconception.body + "</p>" +
+    "</div>";
+  body.appendChild(reverse);
+
   const principle = document.createElement("section");
   principle.className = "block";
   principle.innerHTML = "<h3>왜 이런 결과가 나왔나요</h3>" +
     '<div class="principle"><p>' + t.principle + "</p></div>";
   body.appendChild(principle);
+
+  const rx = document.createElement("section");
+  rx.className = "block";
+  rx.innerHTML = "<h3>오늘 저녁 식탁 처방전</h3>" +
+    '<div class="rx">' +
+      '<p class="rx__menu">' + t.prescription.menu + "</p>" +
+      '<p class="rx__detail">' + t.prescription.detail + "</p>" +
+      '<p class="rx__sub">오늘은 피해 주세요</p>' +
+      '<div class="avoid">' + t.prescription.avoid.map(function (a) {
+        return "<span>" + a + "</span>";
+      }).join("") + "</div>" +
+    "</div>";
+  body.appendChild(rx);
+
+  const missions = document.createElement("section");
+  missions.className = "block";
+  missions.innerHTML = "<h3>이번 주 츄츄로그 관찰 미션 3가지</h3>" +
+    '<div class="missions">' + t.missions.map(function (m, i) {
+      return '<article class="mission">' +
+        '<span class="mission__num">0' + (i + 1) + "</span>" +
+        "<div>" +
+          '<p class="mission__title">' + m.t + "</p>" +
+          '<p class="mission__desc">' + m.d + "</p>" +
+        "</div>" +
+      "</article>";
+    }).join("") + "</div>";
+  body.appendChild(missions);
 
   const map = document.createElement("section");
   map.className = "block";
@@ -1522,6 +2045,14 @@ function renderResult(isPreview) {
 
   state.preview = !!isPreview;
   showScreen("screen-result");
+
+  // 바 차트를 0%에서 실제 값까지 채웁니다.
+  window.requestAnimationFrame(function () {
+    document.querySelectorAll("#metrics-block .bar__fill").forEach(function (bar) {
+      bar.style.width = (bar.dataset.width || "0") + "%";
+    });
+  });
+
   announce("결과가 나왔어요. " + t.name + ". " + t.tagline);
   focusHeading("result-title");
 }
@@ -1535,7 +2066,7 @@ $("#btn-start").addEventListener("click", function () {
   state.direction = "next";
   state.forcedKey = null;
   state.locked = false;
-  renderQuestion();
+  renderQuestion("next");
   showScreen("screen-quiz");
 });
 
@@ -1544,7 +2075,8 @@ $("#btn-back").addEventListener("click", function () {
   if (state.index > 0) {
     state.index -= 1;
     state.direction = "back";
-    renderQuestion();
+    renderQuestion("back");
+    announce("이전 질문으로 돌아왔어요. " + (state.index + 1) + "번째 질문.");
   } else {
     showScreen("screen-intro");
   }
@@ -1553,7 +2085,7 @@ $("#btn-back").addEventListener("click", function () {
 $("#btn-gate-back").addEventListener("click", function () {
   state.index = QUESTIONS.length - 1;
   state.direction = "back";
-  renderQuestion();
+  renderQuestion("back");
   showScreen("screen-quiz");
 });
 
@@ -1578,7 +2110,7 @@ $("#btn-resume").addEventListener("click", function () {
     last = JSON.parse(localStorage.getItem(LEAD_LAST_KEY) || "null");
   } catch (e) {}
   if (!last) return;
-  // 저장된 유형을 그대로 복원하고, 답변은 점수 표시용으로 함께 복원합니다.
+  // 저장된 유형을 그대로 복원하고, 답변은 점수·지표 표시용으로 함께 복원합니다.
   state.forcedKey = (last.resultKey && TYPES[last.resultKey]) ? last.resultKey : null;
   const answers = Array.isArray(last.answers) ? last.answers : [];
   state.answers = QUESTIONS.map(function (q, i) {
@@ -1590,11 +2122,14 @@ $("#btn-resume").addEventListener("click", function () {
       });
     }
     if (optionIndex < 0) optionIndex = 0;
+    const picked = q.options[optionIndex];
     return {
       qid: q.id,
+      part: q.part,
       optionIndex: optionIndex,
-      label: q.options[optionIndex].t,
-      scores: q.options[optionIndex].s
+      label: picked.t,
+      scores: picked.s,
+      metrics: picked.m || {}
     };
   });
   renderResult(false);
