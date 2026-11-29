@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 7차 · 가독성·시각 디자인 리뉴얼
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 8차 · 구간별 포인트 강조
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
 - 인트로가 4단계 단일 흐름(흥미 → 문제 → 해결 → CTA)이고 화면에 보이는 CTA 가 하나뿐인지
 - 결과 화면이 4개 본문 블록(요약·지표·인사이트·처방전) + 1개 다음 단계 블록(츄츄로그 기능 3포인트)인지
 - 320 / 390 / 1280px 에서 가로 스크롤이 없고, 보이는 문단이 모두 3줄 이하인지 (인트로·질문·결과)
+- 구간 포인트 장치: 01~05 번호 배지, 작은 질문 리드인 + 훅 제목, 흔한 오해 ✕ → 진짜 이유 ○,
+  한 줄 결론 배지, 키워드 3포인트, 다크 액션 영역/처방전 메뉴의 명암 대비(4.5:1 이상)
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더
 - 콘솔 오류 0건
 
@@ -112,8 +114,22 @@ def run():
                   "%s · 다음 단계 블록 + chewchewlog.com 링크" % label)
             check(lead == "츄츄로그는 이렇게 도와줘요",
                   "%s · 츄츄로그 소개 라벨 '%s'" % (label, lead))
-            check(points == ["식사 & 몸 반응 기록", "오늘의 츄츄 쪽지", "우리 아이 츄츄지도"],
+            check(points == ["매일 1분 기록", "AI 오늘의 츄츄 쪽지", "우리 아이 츄츄지도"],
                   "%s · 츄츄로그 기능 3포인트 %s" % (label, points))
+            verdict = page.inner_text("#summary-block .verdict")
+            check("한 줄 결론" in verdict, "%s · 한 줄 결론 배지 '%s'" % (label, verdict.strip()[:24]))
+            summary_lines = page.eval_on_selector_all("#summary-block .pane .say", "els => els.length")
+            check(summary_lines == 2, "%s · 유형 요약 2줄 (실제 %d)" % (label, summary_lines))
+            check(page.is_visible("#insight-block .myth") and page.is_visible("#insight-block .truth"),
+                  "%s · 흔한 오해 → 진짜 이유 대비 블록" % label)
+            truth_tag = page.inner_text("#insight-block .truth__tag")
+            check("진짜 이유" in truth_tag, "%s · 진짜 이유 라벨 '%s'" % (label, truth_tag))
+            check(page.is_visible("#rx-block .rx__menu"), "%s · 오늘의 한 상 메뉴 강조" % label)
+            badges = page.eval_on_selector_all(
+                "#result-body .block h3",
+                "els => els.map(e => getComputedStyle(e, '::before').content)")
+            check(len(badges) == 4 and all("counter(sec" in b for b in badges),
+                  "%s · 결과 섹션 01~04 번호 배지 (counter)" % label)
             check("츄츄로그에서 우리 아이 기록 시작하기" in cta_text,
                   "%s · CTA 문구 '%s'" % (label, cta_text.strip()))
             check(cards == 0, "%s · 프로그램 카드 0개" % label)
@@ -131,8 +147,20 @@ def run():
         page.wait_for_timeout(700)
 
         h1 = page.inner_text("#intro-title")
-        check("실랑이" in h1, "1단계 훅 제목: %s" % h1.replace("\n", " "))
-        check("100개의 몸" in page.inner_text(".intro__thesis"), "1단계 핵심 문장(100개의 몸)")
+        ask = page.inner_text(".hero__ask")
+        check("100개의 몸" in h1, "1단계 훅 제목: %s" % h1.replace("\n", " "))
+        check("실랑이" in ask, "1단계 질문 리드인: %s" % ask.strip())
+        check(page.eval_on_selector_all("#screen-intro > .hero h1", "els => els.length") == 1,
+              "크게 경쟁하는 제목은 h1 하나뿐")
+        steps = page.eval_on_selector_all("#screen-intro .step__no", "els => els.map(e => e.textContent.trim())")
+        check(steps == ["01", "02", "03", "04"], "구간 배지 01~04 %s" % steps)
+        keys = page.eval_on_selector_all("#screen-intro .points__key", "els => els.map(e => e.textContent.trim())")
+        check(len(keys) == 3, "2단계 [키워드] + 1줄 포인트 3개 %s" % keys)
+        check(page.is_visible("#screen-intro .conclusion"), "2단계 결론 포인트 박스")
+        vs = page.eval_on_selector_all("#screen-intro .vs__text", "els => els.map(e => e.textContent.trim())")
+        check(vs == ["정답 식단", "아이 신호 읽기"], "3단계 정답 식단 ✕ / 아이 신호 ○ %s" % vs)
+        roles = page.eval_on_selector_all("#screen-intro .mini__role", "els => els.map(e => e.textContent.trim())")
+        check(roles == ["함께 연습", "패턴 읽기"], "3단계 츄츄클래스·츄츄로그 역할 칩 %s" % roles)
         problem = page.inner_text('section[aria-labelledby="story-problem"]')
         solution = page.inner_text('section[aria-labelledby="story-solution"]')
         action = page.inner_text(".ending")
@@ -292,8 +320,63 @@ def run():
               "복원된 결과 화면 유형 일치")
         ctx.close()
 
-        # ---------- 7) 스크린샷 ----------
-        print("\n[7] 스크린샷")
+        # ---------- 7) 구간별 명암 대비 ----------
+        print("\n[7] 구간별 포인트 명암 대비 (4.5:1 이상)")
+
+        def contrast(page, sels):
+            return page.evaluate("""(sels) => {
+                const rgb = c => (c.match(/[\\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+                const lum = c => {
+                    const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+                    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+                };
+                const ratio = (a, b) => {
+                    const l1 = lum(a), l2 = lum(b);
+                    const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+                    return Math.round(((hi + 0.05) / (lo + 0.05)) * 10) / 10;
+                };
+                const bg = el => {
+                    let n = el;
+                    while (n) {
+                        const c = getComputedStyle(n).backgroundColor;
+                        if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c;
+                        n = n.parentElement;
+                    }
+                    return "rgb(250, 246, 238)";
+                };
+                const out = {};
+                sels.forEach(s => {
+                    const el = document.querySelector(s);
+                    out[s] = el ? ratio(getComputedStyle(el).color, bg(el)) : 0;
+                });
+                return out;
+            }""", sels)
+
+        ctx = browser.new_context(viewport={"width": 390, "height": 844})
+        page = ctx.new_page()
+        page.goto(INDEX)
+        page.wait_for_timeout(700)
+        intro_c = contrast(page, ["#intro-title", ".hero__ask", ".conclusion p", ".vs--yes .vs__text", "#btn-start", ".points__key"])
+        for sel, r in intro_c.items():
+            check(r >= 4.5, "인트로 대비 %s = %.1f:1" % (sel, r))
+        page.click("#btn-start")
+        for _ in range(10):
+            page.wait_for_selector("#screen-quiz.is-active")
+            page.click("#options .option")
+            page.wait_for_timeout(260)
+        page.wait_for_selector("#screen-gate.is-active")
+        page.click("#btn-preview")
+        page.wait_for_selector("#screen-result.is-active")
+        page.wait_for_timeout(900)
+        result_c = contrast(page, [".verdict__text", ".myth__title", ".truth__line", ".rx__menu", ".rx__kicker", ".next__point-title"])
+        for sel, r in result_c.items():
+            check(r >= 4.5, "결과 대비 %s = %.1f:1" % (sel, r))
+        check(page.eval_on_selector_all("#screen-result .step__no", "els => els.map(e => e.textContent.trim())") == ["05"],
+              "다음 단계 05 배지")
+        ctx.close()
+
+        # ---------- 8) 스크린샷 ----------
+        print("\n[8] 스크린샷")
         os.makedirs(SHOTS, exist_ok=True)
         for width in (320, 390):
             ctx = browser.new_context(viewport={"width": width, "height": 900})

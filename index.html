@@ -33,6 +33,12 @@
   --amber-tint:#F5E8D2;
   --line:#E6DECE;
   --danger:#B1563C;
+  --forest:#1F3B2C;
+  --forest-2:#2C4C37;
+  --forest-tint:#E7EEE1;
+  --terra:#B85C34;
+  --terra-deep:#9A4322;
+  --terra-tint:#F9E8DE;
   --radius-l:24px;
   --radius-m:16px;
   --shadow-soft:0 20px 45px -34px rgba(44,52,44,.45);
@@ -142,38 +148,31 @@ a{color:inherit}
   width:86px;height:86px;
   margin:-9px -3px 0 0;
 }
+.hero__ask{
+  margin:0 0 9px;
+  font-size:13.8px;
+  line-height:1.55;
+  font-weight:700;
+  letter-spacing:-.012em;
+  color:var(--terra-deep);
+  word-break:keep-all;
+}
 .hero h1{
-  font-size:clamp(27px,7.6vw,34px);
-  line-height:1.31;
-  letter-spacing:-.042em;
+  font-size:clamp(28px,7.9vw,35px);
+  line-height:1.28;
+  letter-spacing:-.045em;
   font-weight:800;
   margin:0;
+  color:var(--forest);
   word-break:keep-all;
   text-wrap:balance;
 }
-.intro__thesis{
-  margin:19px 0 0;
-  font-size:clamp(19px,5.4vw,23px);
-  line-height:1.5;
-  letter-spacing:-.032em;
-  font-weight:800;
-  color:var(--sage-deep);
-  word-break:keep-all;
-}
-.intro__thesis em{
+.hero h1 em{
   font-style:normal;
-  position:relative;
-  z-index:0;
-  white-space:nowrap;
-}
-.intro__thesis em::after{
-  content:"";
-  position:absolute;
-  left:-1px;right:-1px;bottom:2px;
-  height:10px;
-  background:rgba(198,138,70,.22);
-  border-radius:5px;
-  z-index:-1;
+  color:var(--terra-deep);
+  background:linear-gradient(180deg,transparent 58%,rgba(184,92,52,.26) 58%);
+  padding:0 2px;
+  border-radius:3px;
 }
 .intro__lead{
   margin:16px 0 0;
@@ -184,29 +183,40 @@ a{color:inherit}
 }
 .intro__lead strong{color:var(--ink);font-weight:700}
 
-/* 단계 표시 */
+/* 단계 배지 — 구간 경계를 또렷하게 */
 .step{
-  display:inline-flex;
+  display:flex;
   align-items:center;
-  gap:7px;
-  margin:0 0 11px;
-  font-size:10.5px;
-  font-weight:700;
-  letter-spacing:.07em;
-  color:var(--ink-mute);
+  gap:9px;
+  flex:1 1 auto;
+  min-width:0;
+  margin:0 0 13px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.09em;
+  color:var(--forest);
+  white-space:nowrap;
+}
+.step::after{
+  content:"";
+  flex:1 1 auto;
+  min-width:16px;
+  height:1px;
+  background:linear-gradient(90deg,rgba(31,59,44,.34),rgba(31,59,44,0));
 }
 .step__no{
   display:inline-grid;
   place-items:center;
-  min-width:23px;height:22px;
-  padding:0 7px;
-  border-radius:8px;
-  background:var(--sage-tint);
-  color:var(--sage-deep);
+  min-width:27px;height:23px;
+  padding:0 8px;
+  border-radius:7px;
+  background:var(--forest);
+  color:#FBF7EC;
   font-size:10.5px;
   font-weight:800;
-  letter-spacing:.03em;
+  letter-spacing:.04em;
   font-variant-numeric:tabular-nums;
+  box-shadow:0 7px 14px -9px rgba(31,59,44,.95);
 }
 
 /* 공통 카드 */
@@ -219,21 +229,14 @@ a{color:inherit}
   box-shadow:var(--shadow-soft);
 }
 .topic-label{
-  display:inline-flex;
+  display:flex;
   align-items:center;
-  gap:7px;
+  gap:9px;
   margin:0;
   font-size:11px;
-  font-weight:700;
-  letter-spacing:.07em;
-  color:var(--amber-deep);
-}
-.topic-label::before{
-  content:"";
-  flex:none;
-  width:14px;height:2px;
-  border-radius:2px;
-  background:var(--amber);
+  font-weight:800;
+  letter-spacing:.09em;
+  color:var(--forest);
 }
 .card h2{
   margin:0;
@@ -245,55 +248,97 @@ a{color:inherit}
   text-wrap:balance;
 }
 .card--warm{
-  background:linear-gradient(168deg,#FDF6E8 0%,#FAEFDD 100%);
-  border-color:#EEDCBB;
+  background:linear-gradient(168deg,#FCF3E1 0%,#F8E9D2 100%);
+  border-color:#E5CEA4;
 }
-.card--warm h2{color:#4A3519}
+.card--warm h2{color:var(--forest)}
+.card--warm .step{color:var(--forest)}
+.card--warm .step::after{background:linear-gradient(90deg,rgba(31,59,44,.3),rgba(31,59,44,0))}
 
 .points{
   display:grid;
-  gap:11px;
-  margin:18px 0 0;
+  gap:8px;
+  margin:16px 0 0;
   padding:0;
   list-style:none;
 }
 .points li{
   display:flex;
   align-items:flex-start;
-  gap:11px;
+  gap:10px;
+  padding:11px 12px 11px 11px;
+  background:rgba(255,253,248,.9);
+  border:1px solid #EBD5AE;
+  border-radius:12px;
 }
 .points__no{
   flex:none;
-  width:22px;height:22px;
+  width:20px;height:20px;
   margin-top:1px;
-  border-radius:50%;
-  background:rgba(255,253,248,.92);
-  border:1px solid #E7D3AE;
-  color:var(--amber-deep);
+  border-radius:6px;
+  background:var(--terra);
+  border:0;
+  color:#FFF6EE;
   font-size:10.5px;
   font-weight:800;
   display:grid;place-items:center;
   font-variant-numeric:tabular-nums;
 }
-.points p{
-  margin:0;
-  font-size:14.5px;
-  line-height:1.66;
-  color:#4E4535;
+.points__key{
+  margin:0 !important;
+  font-size:13.5px !important;
+  line-height:1.35 !important;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--forest);
   word-break:keep-all;
 }
-.points strong{color:#7A4911;font-weight:700}
+.points__desc{
+  margin:2px 0 0 !important;
+  font-size:12.5px !important;
+  line-height:1.55 !important;
+  color:#6E5C3D !important;
+  word-break:keep-all;
+}
 
 .card__punch{
-  margin:18px 0 0 !important;
-  padding-top:16px;
+  margin:16px 0 0 !important;
+  padding-top:13px;
   border-top:1px dashed #E3CDA3;
-  font-size:14px !important;
-  line-height:1.6 !important;
+  font-size:13.5px !important;
+  line-height:1.55 !important;
   font-weight:700;
   color:#7A4911 !important;
   word-break:keep-all;
 }
+.conclusion{
+  margin:12px 0 0;
+  padding:13px 14px 14px;
+  border-radius:14px;
+  background-color:var(--forest);
+  background-image:linear-gradient(160deg,#264734 0%,#1B3527 100%);
+  box-shadow:0 18px 32px -24px rgba(31,59,44,.9);
+}
+.conclusion__label{
+  display:inline-block;
+  margin:0 0 5px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(251,247,236,.16);
+  color:#F3DDB4;
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.conclusion p{
+  margin:0 !important;
+  font-size:13.8px !important;
+  line-height:1.6 !important;
+  font-weight:700;
+  color:#FCF8EF !important;
+  word-break:keep-all;
+}
+.conclusion strong{color:#F6D6A4;font-weight:800}
 .card__note{
   margin:11px 0 0 !important;
   font-size:12.5px !important;
@@ -313,13 +358,73 @@ a{color:inherit}
 }
 .solution h2{
   margin:0;
-  font-size:clamp(19px,5vw,22px);
-  line-height:1.42;
-  letter-spacing:-.032em;
+  font-size:clamp(20px,5.3vw,23px);
+  line-height:1.4;
+  letter-spacing:-.034em;
   font-weight:800;
+  color:var(--forest);
   word-break:keep-all;
   text-wrap:balance;
 }
+.hl-t{
+  color:var(--terra-deep);
+  background:linear-gradient(180deg,transparent 58%,rgba(184,92,52,.24) 58%);
+  padding:0 2px;
+  border-radius:3px;
+}
+.versus{
+  display:grid;
+  gap:7px;
+  margin:16px 0 0;
+}
+.vs{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 13px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+.vs__mark{
+  flex:none;
+  width:24px;height:24px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:12px;
+  font-weight:800;
+  line-height:1;
+}
+.vs__text{
+  font-size:14.5px;
+  font-weight:800;
+  letter-spacing:-.022em;
+  color:var(--ink);
+}
+.vs__note{
+  margin-left:auto;
+  font-size:11px;
+  font-weight:600;
+  color:var(--ink-mute);
+  white-space:nowrap;
+}
+.vs--no{background:#FBF1EA;border-color:#EDD3C2}
+.vs--no .vs__mark{background:#F4DDCF;color:var(--terra-deep)}
+.vs--no .vs__text{
+  color:#8E5039;
+  text-decoration:line-through;
+  text-decoration-color:rgba(142,80,57,.42);
+  text-decoration-thickness:1.5px;
+}
+.vs--no .vs__note{color:#AF8570}
+.vs--yes{
+  background:var(--forest);
+  border-color:var(--forest);
+  box-shadow:0 16px 28px -22px rgba(31,59,44,.95);
+}
+.vs--yes .vs__mark{background:#FBF7EC;color:var(--forest)}
+.vs--yes .vs__text{color:#FCF8EF}
+.vs--yes .vs__note{color:rgba(252,248,239,.7)}
 .solution__lead strong{color:var(--ink);font-weight:700}
 
 .stats{
@@ -327,10 +432,10 @@ a{color:inherit}
   align-items:stretch;
   margin:18px 0 0;
   padding:13px 6px;
-  background:var(--paper);
-  border:1px solid var(--line);
+  background:linear-gradient(180deg,#F1F7EA,#FFFDF8);
+  border:1px solid #DBE5CF;
   border-radius:16px;
-  box-shadow:0 16px 32px -30px rgba(44,52,44,.55);
+  box-shadow:0 18px 32px -28px rgba(31,59,44,.7);
 }
 .stat{
   flex:1;
@@ -342,19 +447,19 @@ a{color:inherit}
   padding:0 4px;
 }
 .stat__num{
-  font-size:clamp(16px,4.6vw,19px);
+  font-size:clamp(19px,5.4vw,23px);
   line-height:1.2;
   font-weight:800;
-  letter-spacing:-.035em;
-  color:var(--sage-deep);
+  letter-spacing:-.04em;
+  color:var(--forest);
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
 .stat__label{
-  font-size:10px;
-  font-weight:600;
+  font-size:10.5px;
+  font-weight:700;
   letter-spacing:.01em;
-  color:var(--ink-mute);
+  color:var(--ink-soft);
   white-space:nowrap;
 }
 .stats__div{
@@ -390,13 +495,27 @@ a{color:inherit}
 .mini:nth-child(2) .mini__ico{background:var(--amber-tint);color:var(--amber-deep)}
 .mini__ico svg{width:17px;height:17px}
 .mini__name{
+  display:flex;
+  align-items:center;
+  gap:7px;
   margin:0 !important;
-  font-size:13.5px !important;
+  font-size:14px !important;
   font-weight:800;
-  letter-spacing:-.015em;
-  color:var(--ink) !important;
+  letter-spacing:-.02em;
+  color:var(--forest) !important;
   line-height:1.4 !important;
 }
+.mini__role{
+  flex:none;
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--terra-tint);
+  color:var(--terra-deep);
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:.02em;
+}
+.mini:nth-child(2) .mini__role{background:var(--forest-tint);color:var(--forest)}
 .mini__desc{
   margin:3px 0 0 !important;
   font-size:12.5px !important;
@@ -407,38 +526,61 @@ a{color:inherit}
 
 /* 4단계 — 단일 CTA */
 .ending{
-  margin-top:36px;
-  padding:24px 20px 20px;
-  background:linear-gradient(172deg,#F3F7ED 0%,#FBF7EE 62%,#FAF6EE 100%);
-  border:1px solid #E2E6D6;
+  margin-top:38px;
+  padding:26px 20px 20px;
+  background-color:#1D3827;
+  background-image:radial-gradient(130% 100% at 50% -10%, #2E5039 0%, #1D3827 58%, #172C1E 100%);
+  border:1px solid #14291C;
   border-radius:var(--radius-l);
   text-align:center;
-  box-shadow:var(--shadow-soft);
+  box-shadow:0 30px 50px -32px rgba(20,40,28,.85);
 }
 .ending h2{
   margin:0;
-  font-size:clamp(19px,5.2vw,23px);
-  line-height:1.42;
-  letter-spacing:-.032em;
+  font-size:clamp(20px,5.5vw,24px);
+  line-height:1.4;
+  letter-spacing:-.034em;
   font-weight:800;
+  color:#FCF8EF;
   word-break:keep-all;
   text-wrap:balance;
+}
+.ending .step{color:#EADFC6}
+.ending .step::after{background:linear-gradient(90deg,rgba(252,248,239,.3),rgba(252,248,239,0))}
+.ending .step__no{
+  background:var(--terra);
+  color:#FFF6EE;
+  box-shadow:0 7px 14px -9px rgba(0,0,0,.75);
 }
 .ending__lead{
   margin:11px auto 0;
   max-width:31ch;
   font-size:13.5px;
   line-height:1.7;
-  color:var(--ink-soft);
+  color:rgba(252,248,239,.82);
   word-break:keep-all;
 }
 .ending__meta{
-  margin:9px 0 0;
+  display:inline-block;
+  margin:12px 0 0;
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(252,248,239,.13);
   font-size:11px;
-  font-weight:700;
-  letter-spacing:.06em;
-  color:var(--sage);
+  font-weight:800;
+  letter-spacing:.05em;
+  color:#F1E1C1;
 }
+.ending .cta{
+  background:#FCF8EF;
+  color:var(--forest);
+  box-shadow:0 20px 34px -22px rgba(0,0,0,.6);
+}
+.ending .cta:hover{background:#FFFFFF}
+.ending .cta svg{color:var(--terra-deep)}
+.ending .linkish--mute{color:rgba(252,248,239,.62);text-decoration:none}
+.ending .linkish--mute:hover{color:rgba(252,248,239,.92)}
+.ending .intro__note{color:rgba(252,248,239,.58)}
 
 .cta{
   width:100%;
@@ -828,8 +970,8 @@ a{color:inherit}
 .result-hero{
   position:relative;
   border-radius:var(--radius-l);
-  background:linear-gradient(158deg,#F8F1E2 0%,#F1F4EA 100%);
-  border:1px solid #E7DFCE;
+  background:linear-gradient(158deg,#F8F1E2 0%,#EDF3E6 100%);
+  border:1px solid #E0D8C4;
   padding:22px 20px 20px;
   box-shadow:var(--shadow-soft);
   overflow:hidden;
@@ -854,14 +996,22 @@ a{color:inherit}
 .chip{
   display:inline-flex;
   align-items:center;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.04em;
-  color:var(--amber-deep);
-  background:rgba(255,253,248,.85);
-  border:1px solid #EADCC0;
+  gap:6px;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.08em;
+  color:var(--forest);
+  background:#FCF8EF;
+  border:1px solid #D9E2CE;
   border-radius:999px;
   padding:6px 11px;
+}
+.chip::before{
+  content:"";
+  flex:none;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--terra);
 }
 .result-hero__art{
   display:block;
@@ -874,11 +1024,12 @@ a{color:inherit}
 .result-hero h2{
   position:relative;
   z-index:1;
-  font-size:clamp(24px,6.6vw,28px);
-  line-height:1.32;
-  letter-spacing:-.038em;
+  font-size:clamp(25px,6.8vw,29px);
+  line-height:1.3;
+  letter-spacing:-.04em;
   font-weight:800;
   margin:13px 0 0;
+  color:var(--forest);
   word-break:keep-all;
 }
 .result-hero__tag{
@@ -892,23 +1043,35 @@ a{color:inherit}
 }
 
 /* 섹션 라벨 + 카드 */
-.block{margin-top:30px}
+#result-body{counter-reset:sec}
+#result-body .block{counter-increment:sec}
+.block{margin-top:28px}
 .block h3{
   display:flex;
   align-items:center;
   gap:8px;
   margin:0 0 11px;
-  font-size:11.5px;
+  padding-bottom:9px;
+  border-bottom:1px solid rgba(31,59,44,.15);
+  font-size:12px;
   font-weight:800;
-  letter-spacing:.06em;
-  color:var(--ink-mute);
+  letter-spacing:.03em;
+  color:var(--forest);
 }
 .block h3::before{
-  content:"";
+  content:counter(sec,decimal-leading-zero);
   flex:none;
-  width:3px;height:13px;
-  border-radius:2px;
-  background:var(--amber);
+  display:inline-grid;
+  place-items:center;
+  min-width:27px;height:21px;
+  padding:0 7px;
+  border-radius:6px;
+  background:var(--forest);
+  color:#FBF7EC;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.04em;
+  font-variant-numeric:tabular-nums;
 }
 
 .pane{
@@ -937,12 +1100,39 @@ a{color:inherit}
 .pane__p:last-child{margin-bottom:0 !important}
 .pane__p strong{color:var(--ink);font-weight:700}
 
+.verdict{
+  margin:0 0 9px;
+  padding:13px 15px 14px;
+  border-radius:14px;
+  background-color:var(--forest);
+  background-image:linear-gradient(160deg,#264734 0%,#1B3527 100%);
+  box-shadow:0 18px 30px -26px rgba(31,59,44,.92);
+}
+.verdict__label{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin:0 0 5px;
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:.14em;
+  color:#F3DDB4;
+}
+.verdict__text{
+  margin:0 !important;
+  font-size:clamp(14px,3.9vw,15.5px) !important;
+  line-height:1.5 !important;
+  font-weight:800;
+  letter-spacing:-.025em;
+  color:#FCF8EF !important;
+  word-break:keep-all;
+}
 .say{
   position:relative;
   margin:0 0 12px;
   padding-left:12px;
-  font-size:14px;
-  line-height:1.72;
+  font-size:13.8px;
+  line-height:1.7;
   color:#414B3C;
   word-break:keep-all;
 }
@@ -957,20 +1147,20 @@ a{color:inherit}
   background:var(--sage-tint);
 }
 .say strong{color:var(--ink);font-weight:700}
-.say--lead{font-weight:700;color:var(--ink)}
-.say--lead::before{background:var(--sage)}
-
-.pane__closing{
-  margin:15px 0 0 !important;
-  padding:11px 13px;
-  border-radius:12px;
-  background:var(--sage-tint);
-  font-size:13px !important;
-  line-height:1.6 !important;
-  font-weight:700;
-  color:var(--sage-deep) !important;
-  word-break:keep-all;
+.say--lead{
+  font-size:14.5px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--forest);
 }
+.say--lead::before{background:var(--terra);width:3px}
+.say--need{
+  margin:9px 0 0;
+  font-weight:600;
+  color:var(--ink-soft);
+}
+
+
 
 /* 4축 지표 */
 .bars{display:grid;gap:17px}
@@ -1052,52 +1242,71 @@ a{color:inherit}
 .principle p:last-child{margin-bottom:0 !important}
 .principle strong{color:var(--sage-deep);font-weight:800}
 
-/* 반전 인사이트 콜아웃 */
-.callout{
-  position:relative;
-  background:linear-gradient(158deg,#FCF3E1 0%,#F8EDDA 100%);
-  border:1px solid #EBD9BA;
-  border-radius:var(--radius-m);
-  padding:17px 16px 15px;
-  box-shadow:0 18px 38px -34px rgba(166,110,47,.85);
+/* 반전 인사이트 — 흔한 오해(X) → 진짜 이유(O) */
+.card--warm .card__note{color:#8C7A5C !important}
+.card__note strong{color:var(--ink-soft);font-weight:700}
+.insight{display:grid;gap:0}
+.myth{
+  padding:13px 15px 14px;
+  background:#FBF0E8;
+  border:1px solid #ECD2C1;
+  border-bottom:0;
+  border-radius:14px 14px 0 0;
 }
-.callout__label{
+.myth__tag,
+.truth__tag{
   display:inline-flex;
   align-items:center;
   gap:6px;
-  font-size:10.5px;
-  font-weight:800;
-  letter-spacing:.02em;
-  color:#8C5A22;
-  background:rgba(255,253,248,.9);
+  padding:4px 9px;
   border-radius:999px;
-  padding:5px 10px;
-}
-.callout__label svg{width:12px;height:12px}
-.card--warm .step{color:#8B7452}
-.card--warm .card__note{color:#8C7A5C !important}
-.card__note strong{color:var(--ink-soft);font-weight:700}
-.callout__title{
-  margin:11px 0 9px !important;
-  font-size:14.5px !important;
+  font-size:10px;
   font-weight:800;
-  line-height:1.5 !important;
-  letter-spacing:-.02em;
-  color:#543818 !important;
+  letter-spacing:.07em;
+}
+.myth__tag{background:#F4DCCE;color:var(--terra-deep)}
+.truth__tag{background:rgba(252,248,239,.15);color:#F6D9AE}
+.mark{font-size:11px;font-weight:800;line-height:1}
+.myth__title{
+  margin:9px 0 0 !important;
+  font-size:14.5px !important;
+  line-height:1.48 !important;
+  font-weight:800;
+  letter-spacing:-.022em;
+  color:#8E4A2C !important;
+  text-decoration:line-through;
+  text-decoration-color:rgba(142,74,44,.42);
+  text-decoration-thickness:1.5px;
   word-break:keep-all;
 }
-.callout__body{
-  margin:0 0 9px !important;
+.truth{
+  overflow:hidden;
+  border:1.5px solid var(--forest);
+  border-radius:0 0 14px 14px;
+  background:var(--paper);
+}
+.truth__head{background:var(--forest);padding:13px 15px 14px}
+.truth__line{
+  margin:8px 0 0 !important;
   font-size:13.5px !important;
-  line-height:1.72 !important;
-  color:#6A4C25 !important;
+  line-height:1.6 !important;
+  font-weight:700;
+  color:#FCF8EF !important;
   word-break:keep-all;
 }
-.callout__body:last-of-type{margin-bottom:0 !important}
+.truth__body{padding:14px 15px 15px}
+.truth__p{
+  margin:0 0 9px !important;
+  font-size:13px !important;
+  line-height:1.72 !important;
+  color:#4C5A46 !important;
+  word-break:keep-all;
+}
+.truth__p:last-of-type{margin-bottom:0 !important}
 .callout__cont{
-  margin:14px 0 0 !important;
-  padding-top:13px;
-  border-top:1px dashed rgba(140,90,34,.28);
+  margin:13px 0 0 !important;
+  padding-top:12px;
+  border-top:1px dashed rgba(31,59,44,.22);
 }
 .callout__cont-head{
   display:flex;
@@ -1107,16 +1316,16 @@ a{color:inherit}
   font-size:10.5px !important;
   font-weight:800;
   letter-spacing:.03em;
-  color:#8C5A22 !important;
+  color:var(--forest) !important;
 }
 .callout__cont-head svg{width:12px;height:12px;flex:none}
 .callout__line{
   position:relative;
-  margin:0 0 8px !important;
+  margin:0 0 7px !important;
   padding-left:10px;
   font-size:12.5px !important;
-  line-height:1.72 !important;
-  color:#71512A !important;
+  line-height:1.7 !important;
+  color:#5C6859 !important;
   word-break:keep-all;
 }
 .callout__line:last-child{margin-bottom:0 !important}
@@ -1126,37 +1335,43 @@ a{color:inherit}
   left:0;top:.55em;
   width:3px;height:3px;
   border-radius:50%;
-  background:rgba(140,90,34,.45);
+  background:rgba(31,59,44,.4);
 }
 
 /* 처방전 */
 .rx{
   background:var(--paper);
-  border:1px solid var(--line);
+  border:1px solid #E4E9DA;
   border-radius:var(--radius-m);
-  padding:16px 15px;
-  box-shadow:0 16px 36px -34px rgba(44,52,44,.6);
+  padding:14px;
+  box-shadow:0 16px 36px -34px rgba(31,59,44,.7);
 }
 .rx__menu-wrap{
-  padding:13px 14px;
+  padding:15px 16px 16px;
   border-radius:13px;
-  background:linear-gradient(150deg,#F5F8EE,#FAF6EC);
-  border:1px solid #E4E9D8;
+  background-color:#1D3827;
+  background-image:radial-gradient(120% 110% at 0% 0%, #2E5039 0%, #1D3827 72%);
+  border:0;
+  box-shadow:0 18px 30px -24px rgba(20,40,28,.9);
 }
 .rx__kicker{
-  margin:0 0 5px !important;
-  font-size:10px !important;
+  display:inline-block;
+  margin:0 0 7px !important;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--terra-deep);
+  color:#FFF6EE;
+  font-size:9.5px !important;
   font-weight:800;
-  letter-spacing:.08em;
-  color:var(--sage);
+  letter-spacing:.1em;
 }
 .rx__menu{
   margin:0 !important;
-  font-size:15px !important;
+  font-size:clamp(19px,5vw,22px) !important;
   font-weight:800;
-  line-height:1.5 !important;
-  letter-spacing:-.02em;
-  color:var(--sage-deep) !important;
+  line-height:1.36 !important;
+  letter-spacing:-.03em;
+  color:#FCF8EF !important;
   word-break:keep-all;
 }
 .rx__detail{
@@ -1174,23 +1389,23 @@ a{color:inherit}
   font-size:10.5px !important;
   font-weight:800;
   letter-spacing:.05em;
-  color:var(--amber-deep) !important;
+  color:var(--forest) !important;
 }
 .rx__sub::before{
   content:"";
-  width:10px;height:2px;
+  width:12px;height:2px;
   border-radius:2px;
-  background:var(--amber);
+  background:var(--terra);
   flex:none;
 }
 .avoid{display:flex;flex-wrap:wrap;gap:6px}
 .avoid span{
   font-size:11.5px;
   line-height:1.3;
-  font-weight:600;
-  color:#8F4A34;
-  background:#F8E7DF;
-  border:1px solid #F0DACE;
+  font-weight:700;
+  color:#9A4322;
+  background:#FAEDE5;
+  border:1px solid #EDD1C0;
   border-radius:999px;
   padding:6px 10px;
 }
@@ -1204,31 +1419,32 @@ a{color:inherit}
 .missions{display:grid;gap:8px;counter-reset:mission}
 .mission{
   display:flex;
-  gap:11px;
-  background:rgba(255,253,248,.85);
-  border:1px solid var(--line);
+  gap:10px;
+  background:var(--paper);
+  border:1px solid #E4E9DA;
   border-radius:13px;
-  padding:13px 14px;
+  padding:12px 13px;
 }
 .mission__num{
   flex:none;
-  width:22px;height:22px;
-  border-radius:8px;
-  background:var(--sage-tint);
-  color:var(--sage-deep);
-  font-size:10.5px;
+  width:24px;height:24px;
+  border-radius:7px;
+  background:var(--forest);
+  color:#FCF8EF;
+  font-size:10px;
   font-weight:800;
   display:grid;place-items:center;
   margin-top:1px;
   font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;
 }
 .mission__title{
   margin:0 !important;
-  font-size:13.5px !important;
-  font-weight:700;
-  line-height:1.48 !important;
-  letter-spacing:-.01em;
-  color:var(--ink) !important;
+  font-size:13.8px !important;
+  font-weight:800;
+  line-height:1.42 !important;
+  letter-spacing:-.02em;
+  color:var(--forest) !important;
   word-break:keep-all;
 }
 .mission__desc{
@@ -1267,14 +1483,15 @@ a{color:inherit}
 /* ---------- 결과: 다음 단계 ---------- */
 .next{
   margin-top:32px;
-  background:linear-gradient(160deg,#FFFDF8 0%,#F4F7EE 100%);
-  border:1px solid var(--line);
+  background:linear-gradient(160deg,#FFFDF8 0%,#EFF6E8 100%);
+  border:1px solid #DBE5CF;
   border-radius:var(--radius-l);
   padding:22px 20px 20px;
   box-shadow:var(--shadow-soft);
 }
 .next__title{
   margin:11px 0 0;
+  color:var(--forest);
   font-size:clamp(17px,4.8vw,20px);
   line-height:1.45;
   letter-spacing:-.028em;
@@ -1307,8 +1524,8 @@ a{color:inherit}
   align-items:flex-start;
   gap:11px;
   padding:12px 13px;
-  background:rgba(255,253,248,.9);
-  border:1px solid var(--line);
+  background:var(--paper);
+  border:1px solid #E3E9D8;
   border-radius:13px;
 }
 .next__points li > div{
@@ -1329,13 +1546,20 @@ a{color:inherit}
 .next__points li:nth-child(3) .next__point-ico{background:#EDEBDF;color:#6E6347}
 .next__point-ico svg{width:15px;height:15px}
 .next__point-title{
-  font-size:13px;
-  font-weight:700;
-  line-height:1.45;
-  letter-spacing:-.01em;
-  color:var(--sage-deep);
+  font-size:14px;
+  font-weight:800;
+  line-height:1.42;
+  letter-spacing:-.02em;
+  color:var(--forest);
+}
+.next__point-meta{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  color:var(--terra-deep);
 }
 .next__point-desc{
+  margin-top:2px;
   font-size:12px;
   line-height:1.62;
   color:var(--ink-soft);
@@ -1440,8 +1664,8 @@ a{color:inherit}
           </svg>
         </span>
       </div>
-      <h1 id="intro-title" class="anim-rise" tabindex="-1">오늘도 아이와 밥상에서<br />실랑이하다 지치셨나요?</h1>
-      <p class="intro__thesis anim-rise anim-rise--2"><em>100명의 아이가 있다면,<br />100개의 몸</em>이 있습니다</p>
+      <p class="hero__ask anim-rise">오늘도 아이와 밥상에서 실랑이하다 지치셨나요?</p>
+      <h1 id="intro-title" class="anim-rise" tabindex="-1">100명의 아이가 있다면,<br /><em>100개의 몸</em>이 있습니다</h1>
     </div>
     <p class="intro__lead anim-rise anim-rise--2">같은 음식도 아이마다 다르게 작용합니다. 남의 식단표는 우리 식탁에서 자꾸 어긋나죠.</p>
 
@@ -1452,25 +1676,50 @@ a{color:inherit}
       <ul class="points">
         <li>
           <span class="points__no" aria-hidden="true">1</span>
-          <p>안 먹는 음식도 <strong>‘한 입만’</strong>이라며 억지로 먹입니다.</p>
+          <div>
+            <p class="points__key">억지로 먹이기</p>
+            <p class="points__desc">안 먹는 음식도 ‘한 입만’이라며 밀어 넣습니다.</p>
+          </div>
         </li>
         <li>
           <span class="points__no" aria-hidden="true">2</span>
-          <p>간식은 무조건 막고, 남기면 다시 숟가락을 들이밉니다.</p>
+          <div>
+            <p class="points__key">간식은 무조건 막고</p>
+            <p class="points__desc">남기면 다시 숟가락을 들이밉니다.</p>
+          </div>
         </li>
         <li>
           <span class="points__no" aria-hidden="true">3</span>
-          <p>그럴수록 혀는 ‘내 몸에 맞는 것’을 알아채는 힘을 잃습니다.</p>
+          <div>
+            <p class="points__key">혀가 신호를 잃음</p>
+            <p class="points__desc">‘내 몸에 맞는 것’을 알아채는 힘을 잃습니다.</p>
+          </div>
         </li>
       </ul>
       <p class="card__punch">음식에 대한 반발만 커지고, 밥상은 매일 실랑이가 됩니다.</p>
-      <p class="card__note">엄마가 잘못한 게 아니라, 아이 몸의 신호를 읽는 지도가 없었을 뿐입니다.</p>
+      <div class="conclusion">
+        <span class="conclusion__label">결론</span>
+        <p>엄마가 잘못한 게 아니라, 아이 몸의 신호를 읽는 <strong>지도가 없었을 뿐</strong>입니다.</p>
+      </div>
     </section>
 
     <!-- 3단계 · 해결책 소개 -->
     <section class="story solution anim-rise anim-rise--4" aria-labelledby="story-solution">
       <p class="step"><span class="step__no">03</span> 그래서, 이렇게 봅니다</p>
-      <h2 id="story-solution">정답 식단 대신, 우리 아이 몸의 신호를 읽는 법</h2>
+      <h2 id="story-solution">정답 식단 대신,<br /><span class="hl-t">아이 신호</span>를 읽는 법</h2>
+
+      <div class="versus">
+        <div class="vs vs--no">
+          <span class="vs__mark" aria-hidden="true">✕</span>
+          <span class="vs__text">정답 식단</span>
+          <span class="vs__note">남의 식단표</span>
+        </div>
+        <div class="vs vs--yes">
+          <span class="vs__mark" aria-hidden="true">○</span>
+          <span class="vs__text">아이 신호 읽기</span>
+          <span class="vs__note">우리 아이 몸</span>
+        </div>
+      </div>
 
       <div class="stats">
         <div class="stat">
@@ -1492,7 +1741,7 @@ a{color:inherit}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5 21 7.5v9l-6-3"/></svg>
           </span>
           <div>
-            <p class="mini__name">츄츄클래스</p>
+            <p class="mini__name">츄츄클래스 <span class="mini__role">함께 연습</span></p>
             <p class="mini__desc">기록을 어떻게 읽고 남길지, 줌클래스에서 함께 연습합니다.</p>
           </div>
         </article>
@@ -1501,7 +1750,7 @@ a{color:inherit}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v16H6.5A1.5 1.5 0 0 1 5 18.5v-13Z"/><path d="M8.5 4v16"/><path d="M11.5 9h4M11.5 12.5h4"/></svg>
           </span>
           <div>
-            <p class="mini__name">츄츄로그</p>
+            <p class="mini__name">츄츄로그 <span class="mini__role">패턴 읽기</span></p>
             <p class="mini__desc">아이의 식사·몸 반응을 남기면, 쌓인 기록에서 패턴을 읽어 주는 앱입니다.</p>
           </div>
         </article>
@@ -1632,7 +1881,7 @@ a{color:inherit}
     <div id="result-body"></div>
 
     <section class="next" id="result-next" aria-labelledby="next-title">
-      <p class="topic-label">다음 단계</p>
+      <p class="topic-label"><span class="step__no">05</span> 다음 단계</p>
       <h2 class="next__title" id="next-title">오늘의 관찰 미션을<br />기록으로 남겨 보세요</h2>
       <p class="next__body">위의 미션 3가지는 이 유형을 확인하는 첫 단서예요. 츄츄로그에 매일 한 줄씩 남기면, 우리 아이 몸이 보내는 신호가 눈에 보이기 시작합니다.</p>
       <p class="next__lead">츄츄로그는 이렇게 도와줘요</p>
@@ -1642,7 +1891,8 @@ a{color:inherit}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4z"/><path d="M8 3v3M16 3v3M8 11h4M8 14.5h7"/></svg>
           </span>
           <div>
-            <span class="next__point-title">식사 &amp; 몸 반응 기록</span>
+            <span class="next__point-title">매일 1분 기록</span>
+            <span class="next__point-meta">식사 &amp; 몸 반응 기록</span>
             <span class="next__point-desc">아침·점심·저녁·간식과 변·트림 같은 반응을 매일 가볍게 남깁니다.</span>
           </div>
         </li>
@@ -1651,7 +1901,7 @@ a{color:inherit}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-11Z"/><path d="m5 7 7 5 7-5"/></svg>
           </span>
           <div>
-            <span class="next__point-title">오늘의 츄츄 쪽지</span>
+            <span class="next__point-title">AI 오늘의 츄츄 쪽지</span>
             <span class="next__point-desc">쌓인 기록을 바탕으로 AI 츄츄가 놓치기 쉬운 식사 패턴을 짚어 줍니다.</span>
           </div>
         </li>
@@ -2544,17 +2794,16 @@ function renderResult(isPreview) {
   const intro = document.createElement("section");
   intro.className = "block";
   intro.id = "summary-block";
-  let sayHtml = "";
-  let first = true;
-  t.summary.forEach(function (p) {
-    sentences(p).forEach(function (s) {
-      sayHtml += '<p class="say' + (first ? " say--lead" : "") + '">' + s + "</p>";
-      first = false;
-    });
-  });
+  const summaryLead = sentences(t.summary[0])[0] || t.summary[0];
+  const summaryNeed = sentences(t.summary[t.summary.length - 1]).slice(-1)[0] || "";
+  const leadHtml = '<p class="say say--lead">' + summaryLead + "</p>";
   intro.innerHTML = "<h3>이런 아이예요</h3>" +
-    '<div class="pane">' + sayHtml +
-      '<p class="pane__closing">' + t.closing + "</p>" +
+    '<div class="verdict">' +
+      '<span class="verdict__label">한 줄 결론</span>' +
+      '<p class="verdict__text">' + t.closing + "</p>" +
+    "</div>" +
+    '<div class="pane">' + leadHtml +
+      '<p class="say say--need">' + summaryNeed + "</p>" +
     "</div>";
   body.appendChild(intro);
 
@@ -2565,20 +2814,29 @@ function renderResult(isPreview) {
   const insight = document.createElement("section");
   insight.className = "block";
   insight.id = "insight-block";
+  const mythSentences = sentences(t.misconception.body);
+  const truthLine = mythSentences.shift() || "";
   insight.innerHTML = "<h3>핵심 인사이트</h3>" +
-    '<div class="callout">' +
-      '<span class="callout__label">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 17.5h4.8M10.5 20.5h3"/><path d="M12 3.2a5.8 5.8 0 0 0-3.4 10.5c.5.4.8 1 .8 1.6v.7h5.2v-.7c0-.6.3-1.2.8-1.6A5.8 5.8 0 0 0 12 3.2Z"/></svg>' +
-        "엄마가 가장 많이 하는 오해" +
-      "</span>" +
-      '<p class="callout__title">' + t.misconception.title + "</p>" +
-      lines(t.misconception.body, "callout__body") +
-      '<div class="callout__cont">' +
-        '<p class="callout__cont-head">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>' +
-          "왜 이런 결과가 나왔나요" +
-        "</p>" +
-        lines(t.principle, "callout__line") +
+    '<div class="insight">' +
+      '<div class="myth">' +
+        '<span class="myth__tag"><span class="mark" aria-hidden="true">✕</span>흔한 오해</span>' +
+        '<p class="myth__title">' + t.misconception.title + "</p>" +
+      "</div>" +
+      '<div class="truth">' +
+        '<div class="truth__head">' +
+          '<span class="truth__tag"><span class="mark" aria-hidden="true">○</span>진짜 이유</span>' +
+          '<p class="truth__line">' + truthLine + "</p>" +
+        "</div>" +
+        '<div class="truth__body">' +
+          lines(mythSentences.join(" "), "truth__p") +
+          '<div class="callout__cont">' +
+            '<p class="callout__cont-head">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>' +
+              "왜 이런 결과가 나왔나요" +
+            "</p>" +
+            lines(t.principle, "callout__line") +
+          "</div>" +
+        "</div>" +
       "</div>" +
     "</div>";
   body.appendChild(insight);
