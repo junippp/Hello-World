@@ -168,6 +168,32 @@ def run():
         check(widths_ok, "지표 바 폭이 트랙 안에 있음")
         ctx.close()
 
+        # ---------- 6) 저장 · 재방문 복원 (5유형) ----------
+        print("\n[6] localStorage 저장 · 재방문 복원")
+        ctx = browser.new_context(viewport={"width": 390, "height": 844})
+        page = ctx.new_page()
+        page.goto(INDEX)
+        answer_all(page, [3, 1, 3, 2, 1, 1, 4, 3, 4, 3])
+        page.fill("#lead-name", "테스트")
+        page.fill("#lead-contact", "test@example.com")
+        page.check("#lead-consent")
+        page.click("#btn-submit")
+        page.wait_for_selector("#screen-result.is-active", timeout=5000)
+        saved = page.evaluate(
+            "() => JSON.parse(localStorage.getItem('chewchew-lead-test.last.v3') || 'null')")
+        check(saved and saved["resultKey"] == "E", "제출 결과가 .last.v3 에 E 유형으로 저장")
+        check(saved and "E" in saved["scores"], "저장된 scores 에 E 키 포함: %s" % (saved or {}).get("scores"))
+        page.reload()
+        resume_visible = page.is_visible("#btn-resume")
+        resume_text = page.inner_text("#btn-resume") if resume_visible else ""
+        check(resume_visible and "입 짧은 소식·탐색형" in resume_text,
+              "재방문 시 '지난번 결과 다시 보기 · 입 짧은 소식·탐색형' 노출")
+        page.click("#btn-resume")
+        page.wait_for_selector("#screen-result.is-active")
+        check(page.inner_text("#result-title").strip() == "입 짧은 소식·탐색형",
+              "복원된 결과 화면 유형 일치")
+        ctx.close()
+
         browser.close()
 
     print("\n" + ("실패 %d건: %s" % (len(FAILS), FAILS) if FAILS else "모든 브라우저 검증 통과 ✓"))
