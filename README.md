@@ -347,7 +347,8 @@ python3 chewchew-lead-test/browser_test.py      # 실제 브라우저 동작 (pl
 | 결과 다음 단계 | `매일 1분 기록` / `AI 오늘의 츄츄 쪽지` / `우리 아이 츄츄지도` 키워드 12:1 |
 | 대비 검사 | 인트로 6쌍 + 결과 6쌍 **모두 4.5:1 이상**(자동 검사 추가) |
 | 레이아웃 | 320 · 390 · 1280px 가로 스크롤 0, 요소 넘침 0, 문단 3줄 이하, 콘솔 오류 0건 |
-| 스크린샷 | `chewchew-shots/intro-full-390.png` · `chewchew-shots/result-full-390.png` (320px 쌍둥이 포함) |
+| 스크린샷 | 전체: `chewchew-shots/intro-full-390.png` · `chewchew-shots/result-full-390.png` (320px 쌍둥이 포함) |
+| 구간 캡처 | 인트로 `intro-01-hero-390.png` · `intro-02-problem-390.png` · `intro-03-solution-390.png` · `intro-04-cta-390.png`, 결과 `result-01-summary-390.png` · `result-02-metrics-390.png` · `result-03-insight-390.png` · `result-04-rx-390.png` · `result-05-next-390.png` (모두 `chewchew-shots/`) |
 
 ### 실제 동작 확인 기록 (2026-11-29 7차 · 가독성·시각 디자인 리뉴얼, Chromium headless 159.0.8154.6)
 
