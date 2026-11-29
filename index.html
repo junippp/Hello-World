@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>우리 아이 식사 유형 진단 테스트 | 츄츄로그</title>
+<meta name="description" content="100명의 아이가 있다면 100개의 몸이 있습니다. 남의 식단표 대신 우리 아이 입맛 나침반을 찾는 1분 식사 유형 테스트." />
+<meta name="theme-color" content="#FAF6EE" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="우리 아이 식사 유형 진단 테스트 | 츄츄로그" />
+<meta property="og:description" content="남의 식단표 대신 우리 아이 입맛 나침반을 찾는 1분 식사 유형 테스트" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236E8B6A'/%3E%3Cpath d='M19 39c6-13 17-17 26-17 0 13-9 23-21 23-2 0-3-.1-5-.6Z' fill='%23FAF6EE'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+/* ============================================================
+   츄츄로그 · 우리 아이 식사 유형 진단 테스트
+   단일 파일(index.html) — HTML / CSS / JS 포함
+   ============================================================ */
+
+:root{
+  --cream:#FAF6EE;
+  --cream-deep:#F2EBDC;
+  --paper:#FFFDF8;
+  --ink:#2C342C;
+  --ink-soft:#5C6859;
+  --ink-mute:#77816F;
+  --sage:#6E8B6A;
+  --sage-deep:#4E6A4B;
+  --sage-tint:#E9EFE3;
+  --amber:#C68A46;
+  --amber-deep:#A66E2F;
+  --amber-tint:#F5E8D2;
+  --line:#E6DECE;
+  --danger:#B1563C;
+  --radius-l:24px;
+  --radius-m:16px;
+  --shadow-soft:0 20px 45px -34px rgba(44,52,44,.45);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic",sans-serif;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:-20% -20% auto -20%;
+  height:70vh;
+  background:
+    radial-gradient(50% 55% at 18% 18%, rgba(110,139,106,.16), transparent 70%),
+    radial-gradient(45% 50% at 82% 8%, rgba(198,138,70,.14), transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sage-deep);outline-offset:3px;border-radius:6px}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  padding:22px 20px calc(40px + env(safe-area-inset-bottom));
+}
+
+/* ---------- brand ---------- */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--sage-deep);
+  margin-bottom:26px;
+}
+.brand__mark{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--sage);
+  display:grid;place-items:center;
+  flex:none;
+}
+.brand__mark svg{width:15px;height:15px;display:block}
+.brand__sub{
+  margin-left:auto;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--ink-mute);
+  white-space:nowrap;
+}
+.sr-only{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0;
+}
+
+/* ---------- screens ---------- */
+.screen{display:none}
+.screen.is-active{display:block}
+.screen.is-active .anim-rise{animation:rise .5s cubic-bezier(.22,.61,.36,1) both}
+.screen.is-active .anim-rise--2{animation-delay:.06s}
+.screen.is-active .anim-rise--3{animation-delay:.12s}
+.screen.is-active .anim-rise--4{animation-delay:.18s}
+@keyframes rise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- intro ---------- */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:var(--amber-deep);
+  background:var(--amber-tint);
+  border-radius:999px;
+  padding:6px 11px;
+}
+.intro h1{
+  font-size:clamp(27px,7.6vw,34px);
+  line-height:1.34;
+  letter-spacing:-.035em;
+  font-weight:800;
+  margin:18px 0 0;
+  word-break:keep-all;
+}
+.intro h1 em{
+  font-style:normal;
+  position:relative;
+  z-index:0;
+  white-space:nowrap;
+}
+.intro h1 em::after{
+  content:"";
+  position:absolute;
+  left:-1px;right:-1px;bottom:-1px;
+  height:10px;
+  background:rgba(198,138,70,.18);
+  border-radius:4px;
+  z-index:-1;
+}
+.intro .lead{
+  margin:14px 0 0;
+  font-size:15.5px;
+  line-height:1.72;
+  color:var(--ink-soft);
+  word-break:keep-all;
+}
+.intro .meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:16px;
+  font-size:12.5px;
+  color:var(--ink-mute);
+}
+.intro .meta span{display:inline-flex;align-items:center;gap:6px}
+.dot-sep{width:3px;height:3px;border-radius:50%;background:var(--ink-mute);opacity:.55}
+
+.cta{
+  width:100%;
+  border:0;
+  border-radius:16px;
+  background:var(--sage-deep);
+  color:#FBF8F0;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  padding:17px 20px;
+  margin-top:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  box-shadow:0 16px 30px -20px rgba(78,106,75,.75);
+  transition:transform .18s ease, background .18s ease;
+}
+.cta:hover{background:#46603f}
+.cta:active{transform:scale(.985)}
+.cta svg{width:16px;height:16px}
+.cta[disabled]{opacity:.7;cursor:default}
+
+.linkish{
+  display:block;
+  width:100%;
+  border:0;
+  background:none;
+  color:var(--ink-soft);
+  font-size:13px;
+  margin-top:14px;
+  padding:8px;
+  text-align:center;
+  cursor:pointer;
+  text-decoration:underline;
+  text-decoration-color:rgba(92,104,89,.35);
+  text-underline-offset:3px;
+}
+.linkish:hover{color:var(--ink)}
+.linkish--mute{font-size:12px;color:var(--ink-mute);text-decoration:none;margin-top:4px}
+.linkish--mute:hover{color:var(--ink-soft);text-decoration:underline}
+
+/* trust */
+.trust{
+  margin-top:30px;
+  background:rgba(255,253,248,.72);
+  border:1px solid var(--line);
+  border-radius:var(--radius-l);
+  padding:8px 20px;
+  box-shadow:var(--shadow-soft);
+  backdrop-filter:blur(2px);
+}
+.trust__item{
+  display:flex;
+  gap:13px;
+  padding:17px 0;
+  border-bottom:1px dashed var(--line);
+}
+.trust__item:last-child{border-bottom:0}
+.trust__icon{
+  flex:none;
+  width:34px;height:34px;
+  border-radius:11px;
+  background:var(--sage-tint);
+  display:grid;place-items:center;
+  color:var(--sage-deep);
+}
+.trust__icon svg{width:18px;height:18px}
+.trust__title{font-size:13.5px;font-weight:700;margin:0 0 3px;letter-spacing:-.01em}
+.trust__desc{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-soft);word-break:keep-all}
+
+.intro__note{
+  margin-top:18px;
+  font-size:11.5px;
+  line-height:1.65;
+  color:var(--ink-mute);
+  word-break:keep-all;
+}
+
+/* ---------- quiz ---------- */
+.quizbar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+.iconbtn{
+  border:1px solid var(--line);
+  background:var(--paper);
+  width:38px;height:38px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  cursor:pointer;
+  color:var(--ink-soft);
+  flex:none;
+  transition:border-color .15s ease,color .15s ease;
+}
+.iconbtn:hover{border-color:var(--sage);color:var(--sage-deep)}
+.iconbtn svg{width:16px;height:16px}
+.progress{
+  flex:1;
+  height:4px;
+  border-radius:999px;
+  background:var(--cream-deep);
+  overflow:hidden;
+}
+.progress__fill{
+  display:block;
+  height:100%;
+  width:16.6%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--sage),#8CA982);
+  transition:width .45s cubic-bezier(.22,.61,.36,1);
+}
+.progress__label{
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-mute);
+  font-variant-numeric:tabular-nums;
+  flex:none;
+  min-width:38px;
+  text-align:right;
+}
+
+.qcard{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-l);
+  padding:26px 22px 22px;
+  box-shadow:var(--shadow-soft);
+  min-height:390px;
+  display:flex;
+  flex-direction:column;
+}
+.qnum{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--amber-deep);
+  margin:0 0 10px;
+}
+.qtitle{
+  font-size:21px;
+  line-height:1.45;
+  font-weight:700;
+  letter-spacing:-.025em;
+  margin:0;
+  word-break:keep-all;
+}
+.qhint{
+  font-size:12.5px;
+  color:var(--ink-mute);
+  margin:10px 0 0;
+}
+.options{
+  display:grid;
+  gap:10px;
+  margin-top:24px;
+}
+.option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:left;
+  font-family:inherit;
+  font-size:14.5px;
+  line-height:1.5;
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px 16px;
+  cursor:pointer;
+  transition:border-color .16s ease, background .16s ease, transform .16s ease;
+  word-break:keep-all;
+}
+.option:hover{border-color:#BFCDB7;background:#fff}
+.option:active{transform:scale(.992)}
+.option__mark{
+  flex:none;
+  width:19px;height:19px;
+  border-radius:50%;
+  border:1.5px solid #CFD6C8;
+  display:grid;place-items:center;
+  transition:border-color .16s ease, background .16s ease;
+}
+.option__mark::after{
+  content:"";
+  width:7px;height:7px;
+  border-radius:50%;
+  background:transparent;
+  transition:background .16s ease;
+}
+.option.is-selected{
+  border-color:var(--sage);
+  background:var(--sage-tint);
+}
+.option.is-selected .option__mark{
+  border-color:var(--sage-deep);
+  background:var(--sage-deep);
+}
+.option.is-selected .option__mark::after{background:#fff}
+
+.options.enter{animation:optionIn .32s cubic-bezier(.22,.61,.36,1) both}
+.options.enter--back{animation:optionInBack .32s cubic-bezier(.22,.61,.36,1) both}
+@keyframes optionIn{
+  from{opacity:0;transform:translateX(16px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes optionInBack{
+  from{opacity:0;transform:translateX(-16px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+.qfoot{
+  margin-top:auto;
+  padding-top:20px;
+  font-size:11.5px;
+  color:var(--ink-mute);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.qfoot svg{width:13px;height:13px;flex:none}
+
+/* ---------- gate ---------- */
+.teaser{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--radius-l);
+  background:linear-gradient(150deg,#FBF3E3 0%,#F6EFE0 45%,#EDF2E6 100%);
+  border:1px solid #E8DEC9;
+  padding:24px 22px;
+  box-shadow:var(--shadow-soft);
+}
+.teaser::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:140px;height:140px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(198,138,70,.16),transparent 65%);
+}
+.teaser__label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--amber-deep);
+}
+.teaser__label svg{width:13px;height:13px}
+.teaser h2{
+  font-size:19.5px;
+  line-height:1.45;
+  letter-spacing:-.025em;
+  font-weight:700;
+  margin:10px 0 0;
+  word-break:keep-all;
+}
+.teaser__type{
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px dashed rgba(166,110,47,.35);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+.teaser__name{
+  font-size:clamp(19px,5.4vw,22px);
+  line-height:1.3;
+  font-weight:800;
+  letter-spacing:-.03em;
+  color:var(--sage-deep);
+  filter:blur(6px);
+  opacity:.75;
+  user-select:none;
+  pointer-events:none;
+}
+.teaser__lock{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--ink-soft);
+  background:rgba(255,253,248,.8);
+  border-radius:999px;
+  padding:6px 10px;
+  flex:none;
+}
+.teaser__lock svg{width:12px;height:12px}
+
+.leadform{
+  margin-top:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-l);
+  padding:22px;
+  box-shadow:var(--shadow-soft);
+}
+.leadform__head{font-size:14px;font-weight:700;margin:0}
+.leadform__sub{margin:5px 0 18px;font-size:12px;line-height:1.6;color:var(--ink-mute);word-break:keep-all}
+.field{margin-bottom:14px}
+.field label{
+  display:block;
+  font-size:12.5px;
+  font-weight:600;
+  margin-bottom:7px;
+  color:var(--ink-soft);
+}
+.field label .opt{font-weight:500;color:var(--ink-mute)}
+.fieldhint{margin:-2px 0 7px;font-size:11.5px;color:var(--ink-mute)}
+.input, .select{
+  width:100%;
+  height:50px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  padding:0 14px;
+  font-family:inherit;
+  font-size:16px;
+  color:var(--ink);
+  transition:border-color .16s ease, box-shadow .16s ease;
+}
+.input::placeholder{color:#B3BBAE}
+.input:focus,.select:focus{
+  outline:none;
+  border-color:var(--sage);
+  box-shadow:0 0 0 3px rgba(110,139,106,.14);
+}
+.select{
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235C6859' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:38px;
+  color:var(--ink);
+}
+.input.is-invalid,.select.is-invalid{border-color:var(--danger)}
+.err{
+  display:none;
+  margin-top:6px;
+  font-size:11.5px;
+  color:var(--danger);
+}
+.err.is-on{display:block}
+
+.consent{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin:18px 0 4px;
+  font-size:12px;
+  line-height:1.55;
+  color:var(--ink-soft);
+  word-break:keep-all;
+}
+.consent input{
+  flex:none;
+  width:18px;height:18px;
+  margin:1px 0 0;
+  accent-color:var(--sage-deep);
+}
+.consent strong{font-weight:600;color:var(--ink)}
+
+/* ---------- result ---------- */
+.result-hero{
+  position:relative;
+  border-radius:var(--radius-l);
+  background:linear-gradient(160deg,#F7F0E1 0%,#F1F4EA 100%);
+  border:1px solid #E7DFCE;
+  padding:24px 22px;
+  box-shadow:var(--shadow-soft);
+  overflow:hidden;
+}
+.result-hero__top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:var(--amber-deep);
+  background:var(--amber-tint);
+  border-radius:999px;
+  padding:6px 11px;
+}
+.result-hero__art{
+  display:block;
+  flex:none;
+  width:66px;height:66px;
+  color:var(--sage-deep);
+  opacity:.9;
+}
+.result-hero h2{
+  font-size:clamp(23px,6.4vw,27px);
+  line-height:1.35;
+  letter-spacing:-.035em;
+  font-weight:800;
+  margin:14px 0 0;
+  word-break:keep-all;
+}
+.result-hero__tag{
+  margin:8px 0 0;
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink-soft);
+  word-break:keep-all;
+}
+
+.block{margin-top:26px}
+.block h3{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  margin:0 0 10px;
+}
+.block h3::before{
+  content:"";
+  width:14px;height:2px;
+  border-radius:2px;
+  background:var(--amber);
+  flex:none;
+}
+.block p{
+  margin:0 0 10px;
+  font-size:14.5px;
+  line-height:1.78;
+  color:#46523F;
+  word-break:keep-all;
+}
+.block p:last-child{margin-bottom:0}
+.principle{
+  background:rgba(255,253,248,.75);
+  border:1px solid var(--line);
+  border-left:3px solid var(--sage);
+  border-radius:0 14px 14px 0;
+  padding:16px 18px;
+}
+.principle p{font-size:13.5px;line-height:1.8;color:var(--ink-soft)}
+
+.map{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:8px;
+}
+.map li{
+  position:relative;
+  padding-left:22px;
+  font-size:13.5px;
+  line-height:1.65;
+  color:#46523F;
+  word-break:keep-all;
+}
+.map li::before{
+  content:"";
+  position:absolute;
+  left:6px;top:8px;
+  width:6px;height:6px;
+  border-radius:2px;
+  background:var(--sage);
+  transform:rotate(45deg);
+}
+
+.tips{display:grid;gap:10px}
+.tip{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-m);
+  padding:16px 17px;
+}
+.tip__num{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:var(--amber-deep);
+}
+.tip__title{
+  font-size:14px;
+  font-weight:700;
+  margin:5px 0 4px;
+  letter-spacing:-.015em;
+}
+.tip__desc{margin:0;font-size:13px;line-height:1.7;color:var(--ink-soft);word-break:keep-all}
+
+.brandcta{
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  background:var(--sage-deep);
+  color:#FBF8F0;
+  border-radius:16px;
+  padding:17px 20px;
+  margin-top:26px;
+  box-shadow:0 16px 30px -22px rgba(78,106,75,.8);
+  transition:background .18s ease, transform .18s ease;
+}
+.brandcta:hover{background:#46603f}
+.brandcta:active{transform:scale(.985)}
+.brandcta__title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.brandcta__sub{display:block;font-size:11.5px;color:rgba(251,248,240,.72);margin-top:3px;letter-spacing:.02em}
+
+.notice{
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  margin-top:14px;
+  background:var(--sage-tint);
+  border-radius:14px;
+  padding:14px 16px;
+}
+.notice svg{width:17px;height:17px;flex:none;color:var(--sage-deep);margin-top:2px}
+.notice__title{font-size:12.5px;font-weight:700;color:var(--sage-deep);margin:0}
+.notice__desc{margin:3px 0 0;font-size:11.5px;line-height:1.6;color:#54644F;word-break:keep-all}
+
+.result-actions{
+  margin-top:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.ghostbtn{
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink-soft);
+  border-radius:12px;
+  padding:11px 18px;
+  font-size:13px;
+  cursor:pointer;
+  transition:border-color .16s ease,color .16s ease;
+}
+.ghostbtn:hover{border-color:var(--sage);color:var(--sage-deep)}
+
+.foot{
+  margin-top:26px;
+  font-size:11px;
+  line-height:1.7;
+  color:var(--ink-mute);
+  word-break:keep-all;
+  text-align:center;
+}
+.foot strong{font-weight:600;color:var(--ink-soft)}
+
+@media (min-width:560px){
+  .wrap{padding-top:34px}
+  .qcard{padding:32px 28px 26px}
+  .leadform{padding:26px}
+  .result-hero{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 15c3.2-6.6 9-8.6 14-8.5.2 6.6-4.2 12-11 12-1.2 0-2.1-.4-3-1.1Z" fill="#FAF6EE"/><path d="M6.5 17.5 15 9" stroke="#6E8B6A" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </span>
+    츄츄로그
+    <span class="brand__sub">츄츄클래스 × chewchewlog</span>
+  </header>
+
+  <!-- ============ 1. 인트로 ============ -->
+  <section class="screen is-active intro" id="screen-intro" aria-labelledby="intro-title">
+    <span class="eyebrow anim-rise">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+      1분, 6문항
+    </span>
+    <h1 id="intro-title" class="anim-rise" tabindex="-1">100명의 아이가 있다면,<br /><em>100개의 몸</em>이 있습니다</h1>
+    <p class="lead anim-rise anim-rise--2">남의 식단표 대신 우리 아이 입맛 나침반을 찾는 1분 식사 유형 테스트</p>
+    <div class="meta anim-rise anim-rise--2">
+      <span>츄츄클래스 1·2차의 이야기에서</span>
+      <span class="dot-sep" aria-hidden="true"></span>
+      <span>무료</span>
+    </div>
+
+    <button class="cta anim-rise anim-rise--3" id="btn-start" type="button">
+      우리 아이 유형 찾기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <button class="linkish" id="btn-resume" type="button" hidden>지난번에 본 결과 다시 보기</button>
+
+    <div class="trust anim-rise anim-rise--4">
+      <div class="trust__item">
+        <span class="trust__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg>
+        </span>
+        <div>
+          <p class="trust__title">같은 음식도, 아이마다 다른 몸</p>
+          <p class="trust__desc">어떤 아이에겐 잘 맞고, 어떤 아이에겐 부담이 됩니다. 그래서 정답 식단은 없습니다.</p>
+        </div>
+      </div>
+      <div class="trust__item">
+        <span class="trust__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 19V9l6-4 6 4v10"/><path d="M10 19v-5h4v5"/></svg>
+        </span>
+        <div>
+          <p class="trust__title">정답 대신, 한 달의 실험</p>
+          <p class="trust__desc">츄츄클래스에서 말한 기록과 관찰을, 6문항으로 먼저 정리해 봤어요.</p>
+        </div>
+      </div>
+      <div class="trust__item">
+        <span class="trust__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>
+        </span>
+        <div>
+          <p class="trust__title">기록이 쌓이면 보이는 지도</p>
+          <p class="trust__desc">츄츄로그에 식사를 남기면, 우리 아이만의 식사 지형도가 그려집니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="intro__note">이 테스트는 아이를 진단하는 검사가 아니라, 아이를 관찰하기 위한 첫 지도입니다. 성장이나 소화 문제가 걱정된다면 소아과 상담을 함께 받아 보세요.</p>
+  </section>
+
+  <!-- ============ 2. 질문 ============ -->
+  <section class="screen" id="screen-quiz" aria-labelledby="q-title">
+    <div class="quizbar">
+      <button class="iconbtn" id="btn-back" type="button" aria-label="이전 질문으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="진행률" id="progress">
+        <span class="progress__fill" id="progress-fill"></span>
+      </div>
+      <span class="progress__label" id="progress-label">1 / 6</span>
+    </div>
+
+    <div class="qcard">
+      <p class="qnum" id="q-num">Q1</p>
+      <h2 class="qtitle" id="q-title" tabindex="-1">질문</h2>
+      <p class="qhint" id="q-hint">가장 가까운 답을 골라 주세요.</p>
+      <div class="options" id="options" role="group" aria-labelledby="q-title"></div>
+      <p class="qfoot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        정답은 없어요. 요즘 우리 아이를 떠올리며 골라 주세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 3. 리드 게이트 ============ -->
+  <section class="screen" id="screen-gate" aria-labelledby="gate-title">
+    <div class="teaser">
+      <span class="teaser__label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+        식사 지형도 분석 완료
+      </span>
+      <h2 id="gate-title" tabindex="-1">우리 아이의 식사 지형도<br />분석이 완료되었어요!</h2>
+      <div class="teaser__type">
+        <span class="teaser__name" id="teaser-type" aria-hidden="true">고집 있는 나침반형</span>
+        <span class="teaser__lock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          한 단계 남았어요
+        </span>
+      </div>
+    </div>
+
+    <form class="leadform" id="lead-form" novalidate>
+      <p class="leadform__head">결과를 열어 볼까요?</p>
+      <p class="leadform__sub">유형별 식사 지도와 실천 팁을 바로 보여 드리고, 츄츄클래스·전자책 소식도 가장 먼저 보내 드릴게요.</p>
+
+      <div class="field">
+        <label for="lead-name">이름 또는 아이 애칭</label>
+        <input class="input" id="lead-name" name="name" type="text" inputmode="text" autocomplete="name" placeholder="예) 서윤이, 콩이" maxlength="30" />
+        <p class="err" id="err-name">이름이나 애칭을 적어 주세요.</p>
+      </div>
+
+      <div class="field">
+        <label for="lead-contact">이메일 또는 휴대폰 번호</label>
+        <p class="fieldhint">카톡·문자로 소식을 받을 번호도 좋아요.</p>
+        <input class="input" id="lead-contact" name="contact" type="text" autocomplete="email" placeholder="hello@example.com" maxlength="60" />
+        <p class="err" id="err-contact">이메일 주소나 휴대폰 번호를 정확히 적어 주세요.</p>
+      </div>
+
+      <div class="field">
+        <label for="lead-age">아이 연령대 <span class="opt">(선택)</span></label>
+        <select class="select" id="lead-age" name="age">
+          <option value="">선택하지 않음</option>
+          <option value="0-2">0~2세 (영아)</option>
+          <option value="3-5">3~5세 (미취학)</option>
+          <option value="6-8">6~8세 (초등 저학년)</option>
+          <option value="9-12">9~12세 (초등 고학년)</option>
+          <option value="13+">13세 이상</option>
+        </select>
+      </div>
+
+      <label class="consent" for="lead-consent">
+        <input type="checkbox" id="lead-consent" />
+        <span><strong>(필수)</strong> 결과 안내와 츄츄클래스·전자책 소식 수신에 동의합니다. 입력한 이름과 연락처는 안내 발송 목적으로만 사용되고, 제3자에게 제공되지 않아요.</span>
+      </label>
+      <p class="err" id="err-consent">동의해 주셔야 알림 신청이 완료돼요.</p>
+
+      <button class="cta" id="btn-submit" type="submit">
+        결과 확인하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="linkish" id="btn-preview" type="button">입력 없이 결과만 미리 보기</button>
+      <button class="linkish linkish--mute" id="btn-gate-back" type="button">답변을 다시 고르고 싶어요</button>
+    </form>
+  </section>
+
+  <!-- ============ 4. 결과 ============ -->
+  <section class="screen" id="screen-result" aria-labelledby="result-title">
+    <div class="result-hero">
+      <div class="result-hero__top">
+        <span class="chip">우리 아이 식사 유형</span>
+        <span class="result-hero__art" id="result-art" aria-hidden="true"></span>
+      </div>
+      <h2 id="result-title" tabindex="-1">유형 이름</h2>
+      <p class="result-hero__tag" id="result-tagline">한 줄 설명</p>
+    </div>
+
+    <div id="result-body"></div>
+
+    <a class="brandcta" href="https://chewchewlog.com" target="_blank" rel="noopener">
+      <span class="brandcta__title">츄츄로그에서 우리 아이 기록 시작하기</span>
+      <span class="brandcta__sub">chewchewlog.com</span>
+    </a>
+
+    <div class="notice" id="result-notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+      <div>
+        <p class="notice__title" id="notice-title">츄츄클래스·전자책 알림 신청이 완료되었어요</p>
+        <p class="notice__desc" id="notice-desc">입력하신 연락처로 클래스 오픈과 전자책 소식을 가장 먼저 보내 드릴게요.</p>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="ghostbtn" id="btn-retest" type="button">다시 테스트하기</button>
+    </div>
+
+    <p class="foot"><strong>츄츄클래스 × 츄츄로그</strong><br />이 결과는 의학적 진단이 아닙니다. 아이의 식사는 기록과 관찰로 확인해 주세요.</p>
+  </section>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+</div>
+
+<script>
+/* ============================================================
+   0. 연동 설정 (여기만 바꾸면 됩니다)
+   ------------------------------------------------------------
+   LEAD_WEBHOOK_URL
+     - 비워 두면: 리드가 브라우저 localStorage 에만 저장되고
+       제출 직후 바로 결과 화면이 열립니다. (지금 그대로도 테스트 가능)
+     - 값을 넣으면: 같은 리드를 POST 로 전송합니다.
+       · Google Apps Script 웹앱 URL  (README 의 doPost 예시 참고)
+       · Formspree 엔드포인트         (https://formspree.io/f/xxxxxxx)
+       · 자체 서버 API                (POST /api/leads)
+     - 전송은 결과 화면을 막지 않습니다. 실패하면 브라우저에
+       쌓아 두었다가 다음 방문 때 다시 보냅니다.
+   LEAD_STORAGE_KEY
+     - 같은 브라우저에서 '지난 결과 다시 보기'를 가능하게 하는 키.
+   LEAD_LAST_KEY
+     - 마지막으로 본 결과 한 건(재방문 시 복원용).
+   ============================================================ */
+const LEAD_WEBHOOK_URL = ""; // 예: "https://script.google.com/macros/s/AKfy.../exec"
+const LEAD_STORAGE_KEY = "chewchew-lead-test.lead.v1";
+const LEAD_PENDING_KEY = "chewchew-lead-test.pending.v1";
+const LEAD_LAST_KEY = "chewchew-lead-test.last";
+
+/* ============================================================
+   1. 질문과 점수
+   ------------------------------------------------------------
+   s: 각 선택지가 어떤 유형에 점수를 주는지
+   A 고집 있는 나침반형 · B 착한 순둥이형
+   C 따로국밥 소화력형 · D 에너지 탄수화물·간식형
+   ============================================================ */
+const QUESTIONS = [
+  {
+    id: "style",
+    title: "우리 아이는 밥을 어떻게 먹나요?",
+    options: [
+      { t: "밥과 반찬을 따로따로, 순서대로 먹어요", s: { C: 3 } },
+      { t: "비벼 먹거나 섞인 음식을 좋아해요", s: { D: 2, B: 1 } },
+      { t: "그때그때 달라요", s: { D: 1, B: 1 } }
+    ]
+  },
+  {
+    id: "food",
+    title: "손이 먼저 가는 음식은 무엇인가요?",
+    options: [
+      { t: "구운 고기·달걀 같은 육류", s: { A: 2, D: 1 } },
+      { t: "생선·해산물", s: { C: 2, A: 1 } },
+      { t: "밥·빵·면 같은 탄수화물", s: { D: 2 } },
+      { t: "뭐든 잘 먹어요", s: { B: 2, C: 1 } }
+    ]
+  },
+  {
+    id: "expression",
+    title: "아이가 입맛을 표현하는 방식은요?",
+    options: [
+      { t: "싫은 건 입도 안 대고, 호불호가 뚜렷해요", s: { A: 3 } },
+      { t: "엄마·선생님이 주면 칭찬받으려고 잘 먹어요", s: { B: 3 } }
+    ]
+  },
+  {
+    id: "snack",
+    title: "간식과 단맛, 어느 쪽에 가까운가요?",
+    options: [
+      { t: "밥보다 과자·빵·단 음식을 자꾸 찾아요", s: { D: 3 } },
+      { t: "밥을 먹고 과일·디저트까지 한 상으로 마무리해요", s: { C: 2, D: 1 } },
+      { t: "간식에 큰 욕심은 없어요", s: { B: 2, A: 1 } }
+    ]
+  },
+  {
+    id: "reaction",
+    title: "밥을 먹고 난 뒤, 몸은 어떤 신호를 보내나요?",
+    options: [
+      { t: "특정 음식(채소 등)을 먹으면 변이나 속이 불편해 보여요", s: { C: 3, A: 1 } },
+      { t: "먹고 돌아서면 금방 배고파해요", s: { D: 3 } },
+      { t: "컨디션·성장기에 따라 양이 들쭉날쭉해요", s: { B: 2, A: 1 } }
+    ]
+  },
+  {
+    id: "worry",
+    title: "지금 가장 큰 고민은 무엇인가요?",
+    options: [
+      { t: "억지로 먹이는 것 같아 힘들어요", s: { A: 3 } },
+      { t: "너무 안 먹어서 걱정이에요", s: { A: 2, C: 1 } },
+      { t: "너무 잘 먹어서 나중에 살찔까 걱정이에요", s: { B: 2, D: 2 } },
+      { t: "간식 통제가 안 돼요", s: { D: 3 } }
+    ]
+  }
+];
+
+/* ============================================================
+   2. 결과 유형 (츄츄클래스 1·2차의 개념과 비유 반영)
+   ============================================================ */
+const TYPES = {
+  A: {
+    key: "A",
+    name: "고집 있는 나침반형",
+    alias: "입맛 파수꾼형",
+    tagline: "편식이 아니라, 몸의 1차 파수꾼이 잘 작동하는 아이",
+    art: "compass",
+    summary: [
+      "싫은 음식은 입도 대지 않고, 좋아하는 음식은 끝까지 먹습니다. 이 단호함이 밥상에서 전쟁처럼 느껴질 때가 있죠.",
+      "그런데 이 고집은 대개 ‘몸이 먼저 보내는 신호’입니다. 100명의 아이가 있다면 100개의 몸이 있고, 그 몸에 맞지 않는 음식은 아이가 먼저 알아채는 거예요.",
+      "그래서 이 유형에게 필요한 건 더 먹이는 기술이 아니라, 그 신호를 읽고 기록하는 시간입니다."
+    ],
+    principle: "츄츄클래스에서 이야기한 ‘음식물 쓰레기통’ 원리로 보면, 소화가 덜 된 음식은 몸 안의 쓰레기통에 그대로 쌓입니다. 한 끼에 고기와 생선을 섞어 올리면 아이의 몸은 무엇이 문제였는지 구분하기 어려워지고, 그 부담이 다음 끼의 신호로 나타납니다. 편식처럼 보이는 것도 사실은 소화의 문제일 때가 많아요.",
+    map: [
+      "잘 먹는 음식은 넉넉히, 새 음식은 접시 한 켠에 아주 조금만",
+      "한 끼에는 단백질 한 가지 — 고기와 생선을 함께 올리지 않기",
+      "먹인 것보다 먹고 난 뒤의 변·트림·잠을 먼저 보기"
+    ],
+    tips: [
+      { t: "한 끼에 단백질은 하나만", d: "고기와 생선을 한 상에 같이 올리지 마세요. 무엇이 맞았고 무엇이 부담이었는지 구분할 수 있게 됩니다." },
+      { t: "‘한 입만’ 대신 반응 기록", d: "억지로 한 입 먹이는 대신, 오늘 무엇을 먹고 나서 변·트림·잠이 어땠는지 한 줄 남겨 보세요. 한 달이면 패턴이 보입니다." },
+      { t: "새 음식은 옆자리에", d: "새 음식은 접시 한 켠에 조금만 올려 두고 권하지 마세요. 아이가 스스로 손을 뻗는 날이 진짜 신호입니다." }
+    ],
+    closing: "고집은 지울 것이 아니라, 읽어야 할 신호입니다."
+  },
+  B: {
+    key: "B",
+    name: "착한 순둥이형",
+    alias: "입맛 보호 주의형",
+    tagline: "칭찬받고 싶어서, 안 맞는 것도 꾹 참고 먹는 아이",
+    art: "heart",
+    summary: [
+      "잘 먹는 아이는 대개 안심이 됩니다. 그런데 ‘엄마·선생님이 주면 잘 먹는’ 아이는 자기 몸의 신호보다 어른의 기대를 먼저 봅니다.",
+      "싫다는 말을 하면 실망시킬 것 같아서, 배가 부른데도, 속이 불편한데도 한 입을 더 먹습니다.",
+      "이 유형에게 필요한 건 더 잘 먹이는 법이 아니라, ‘먹기 싫으면 안 먹어도 돼’라고 말해 주는 연습입니다."
+    ],
+    principle: "잘 먹는 아이일수록 혀와 몸이 둔해지기 쉽습니다. 달고 짠 양념(불고기·갈비찜 같은 단·복합 양념)이 반복되면 재료 본연의 맛을 알아채는 감각이 무뎌지고, 아이는 ‘무엇이 내 몸에 맞는지’ 배울 기회를 잃습니다. 칭찬이 밥상의 기준이 되면, 아이의 신호는 뒤로 밀립니다.",
+    map: [
+      "무엇을 먹을지는 아이가, 무엇을 차릴지는 어른이 (역할 분담)",
+      "단·복합 양념을 줄이고 재료 맛을 먼저",
+      "양보다 반응 — 잘 먹는 날일수록 관찰"
+    ],
+    tips: [
+      { t: "역할을 나눠 주세요", d: "‘먹기 싫으면 안 먹어도 돼’라고 먼저 말해 주세요. 무엇을 차릴지는 어른이, 무엇을 얼마나 먹을지는 아이가 정합니다." },
+      { t: "양념을 한 단계 낮추기", d: "불고기·갈비찜 같은 달고 짠 양념을 줄이고 구이·찜·무침으로. 혀가 재료의 맛을 다시 알아차리기 시작합니다." },
+      { t: "‘맛있어?’ 대신 ‘배불러?’", d: "칭찬 대신 몸의 감각을 물어보세요. 아이가 자기 포만감을 말로 꺼내는 연습이 됩니다." }
+    ],
+    closing: "잘 먹는 아이도, 자기 몸의 말을 배워야 합니다."
+  },
+  C: {
+    key: "C",
+    name: "따로국밥 소화력형",
+    alias: "분리 식사형",
+    tagline: "섞인 한 그릇보다, 따로 담긴 한 상이 편한 아이",
+    art: "bowl",
+    summary: [
+      "비빔밥·잡채·김밥처럼 여러 재료가 섞인 음식보다, 밥·국·반찬이 따로 담긴 상을 편해합니다.",
+      "섞인 음식은 여러 재료가 한꺼번에 들어와 소화가 바빠집니다. 따로 먹는 걸 고집하는 건 게으름이 아니라, 몸이 편했던 방식을 기억하고 있는 겁니다.",
+      "이 유형에게는 ‘분리’가 곧 관찰 도구입니다. 따로 먹으면 무엇이 맞고 무엇이 부담인지 보입니다."
+    ],
+    principle: "한 그릇에 재료가 섞이면 아이의 몸은 어느 재료가 부담이었는지 구분하기 어려워집니다. 츄츄클래스에서 말한 ‘분리 식사’가 취향 문제가 아니라 실험의 조건인 이유입니다. 조리 단계를 거친 음식과 미네랄이 살아 있는 좋은 소금은 소화의 부담을 조금 덜어 줍니다.",
+    map: [
+      "한 접시에 한 재료 — 밥, 단백질, 채소를 따로",
+      "조리 단계를 거친 음식과 좋은 소금",
+      "섞는 건 아이가 원할 때, 그다음에"
+    ],
+    tips: [
+      { t: "한 접시에 한 가지", d: "밥·단백질·채소를 각각 따로 담아 주세요. 아이가 무엇을 얼마나 먹는지, 어떤 재료 뒤에 반응이 오는지 보입니다." },
+      { t: "조리 단계와 좋은 소금", d: "오래 익히고 삭힌 음식, 미네랄이 남아 있는 소금으로 간을 하면 소화 부담이 조금 가벼워집니다." },
+      { t: "섞는 건 마지막에", d: "비빔밥이나 김밥은 아이가 원할 때 섞게 두세요. 처음부터 섞어 주면 관찰할 수 있는 정보가 사라집니다." }
+    ],
+    closing: "따로 담긴 한 상은, 아이 몸의 지도입니다."
+  },
+  D: {
+    key: "D",
+    name: "에너지 탄수화물·간식형",
+    alias: "활동 많은 입맛형",
+    tagline: "활동량 많은 몸, 에너지를 빨리 찾는 입맛",
+    art: "bolt",
+    summary: [
+      "밥보다 빵·과자·면에 손이 먼저 가고, 먹고 돌아서면 또 배고파합니다.",
+      "활동량이 많은 아이일 수도 있고, 탄수화물이 빠르게 에너지가 되는 걸 몸이 기억한 아이일 수도 있습니다.",
+      "무조건 막으면 ‘음식의 한’이 쌓입니다. 이 유형에게 필요한 건 금지가 아니라, 보이는 방식과 순서의 설계입니다."
+    ],
+    principle: "츄츄클래스에서 이야기한 ‘과자 창고’ 룰 — 집에 1~2개만 두면 아이는 덜 찾습니다. 그리고 밥과 과일·디저트를 한 상에 차려 아이가 순서를 고르게 하면, 디저트를 ‘금지된 것’에서 ‘한 끼의 일부’로 옮길 수 있습니다. 단맛과 짠맛이 헷갈리는 시기에는 특히 무엇을 먼저 먹였는지가 중요합니다.",
+    map: [
+      "집에는 1~2개만 — 보이지 않으면 덜 찾습니다",
+      "식사와 디저트를 한 상에, 순서는 아이가",
+      "빵·면에는 단백질·채소를 곁들이기"
+    ],
+    tips: [
+      { t: "‘과자 창고’ 룰", d: "집에 과자를 1~2개만 두세요. 안 보이면 아이도 덜 찾습니다. 대신 굶기지는 마세요 — 금지는 ‘음식의 한’으로 남습니다." },
+      { t: "식사+디저트를 한 상에", d: "밥과 과일·디저트를 함께 차리고 순서를 아이가 고르게 하세요. 디저트가 특별한 보상이 아니게 됩니다." },
+      { t: "탄수화물엔 짝을", d: "빵·면·밥만 주지 말고 달걀·고기·채소를 곁들이세요. 에너지가 천천히 오르면 금방 배고파하는 간격이 조금씩 길어집니다." }
+    ],
+    closing: "막는 대신, 보이게 하고 고르게 하세요."
+  }
+};
+
+/* ============================================================
+   3. 상태 / 유틸
+   ============================================================ */
+const state = {
+  index: 0,
+  answers: [],       // [{qid, optionIndex, label, scores}]
+  direction: "next",
+  preview: false,
+  locked: false,     // 선택 후 전환 중 중복 클릭 방지
+  forcedKey: null    // '지난 결과 다시 보기'에서 저장된 유형을 그대로 복원
+};
+
+const SCREENS = ["screen-intro", "screen-quiz", "screen-gate", "screen-result"];
+const PRIORITY = ["A", "C", "B", "D"]; // 동점일 때 우선순위
+
+function $(sel, root) { return (root || document).querySelector(sel); }
+function announce(text) {
+  const live = document.getElementById("live");
+  if (live) live.textContent = text;
+}
+function focusHeading(id) {
+  const el = document.getElementById(id);
+  if (el && el.focus) el.focus({ preventScroll: true });
+}
+function showScreen(id) {
+  SCREENS.forEach(function (sid) {
+    const el = document.getElementById(sid);
+    if (!el) return;
+    el.classList.toggle("is-active", sid === id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function computeType(answers) {
+  const scores = { A: 0, B: 0, C: 0, D: 0 };
+  if (state.forcedKey && TYPES[state.forcedKey]) {
+    answers.forEach(function (a) {
+      Object.keys(a.scores || {}).forEach(function (k) { scores[k] += a.scores[k]; });
+    });
+    return { key: state.forcedKey, scores: scores };
+  }
+  answers.forEach(function (a) {
+    Object.keys(a.scores || {}).forEach(function (k) {
+      scores[k] += a.scores[k];
+    });
+  });
+  let best = PRIORITY[0];
+  PRIORITY.forEach(function (k) {
+    if (scores[k] > scores[best]) best = k;
+  });
+  return { key: best, scores: scores };
+}
+
+function typeArt(name) {
+  const common = 'viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+  if (name === "compass") {
+    return '<svg ' + common + ' width="66" height="66" role="presentation">' +
+      '<circle cx="32" cy="32" r="21" stroke-width="1.5" opacity=".45"/>' +
+      '<circle cx="32" cy="32" r="15" stroke-width="1" opacity=".2"/>' +
+      '<path d="M41 23 35.5 35.5 23 41l5.5-12.5L41 23Z" stroke-width="1.7"/>' +
+      '<circle cx="32" cy="32" r="2" fill="#C68A46" stroke="none"/></svg>';
+  }
+  if (name === "heart") {
+    return '<svg ' + common + ' width="66" height="66" role="presentation">' +
+      '<path d="M32 46s-14-8.6-14-18a8 8 0 0 1 14-5.2A8 8 0 0 1 46 28c0 9.4-14 18-14 18Z" stroke-width="1.7"/>' +
+      '<path d="M25 33h5l2-4 3 8 2-4h3" stroke-width="1.4" opacity=".55"/></svg>';
+  }
+  if (name === "bowl") {
+    return '<svg ' + common + ' width="66" height="66" role="presentation">' +
+      '<path d="M13 31h38c0 10.5-8.5 19-19 19s-19-8.5-19-19Z" stroke-width="1.7"/>' +
+      '<path d="M9 31h46" stroke-width="1.4" opacity=".55"/>' +
+      '<path d="M24 24v-5M32 22v-7M40 24v-5" stroke-width="1.4" opacity=".5"/>' +
+      '<circle cx="32" cy="44" r="2" fill="#C68A46" stroke="none"/></svg>';
+  }
+  return '<svg ' + common + ' width="66" height="66" role="presentation">' +
+    '<path d="M35 9 21 35h9l-1 20 16-27h-10L35 9Z" stroke-width="1.7"/>' +
+    '<circle cx="32" cy="52" r="2.4" fill="#C68A46" stroke="none"/></svg>';
+}
+
+/* ============================================================
+   4. 인트로 · 질문
+   ============================================================ */
+function renderQuestion(animateClass) {
+  const q = QUESTIONS[state.index];
+  const total = QUESTIONS.length;
+
+  $("#q-num").textContent = "Q" + (state.index + 1);
+  $("#q-title").textContent = q.title;
+  $("#progress-label").textContent = (state.index + 1) + " / " + total;
+  $("#progress-fill").style.width = (((state.index + 1) / total) * 100) + "%";
+  $("#progress").setAttribute("aria-valuenow", String(state.index + 1));
+  $("#progress").setAttribute("aria-valuetext", (state.index + 1) + "번째 질문, 전체 " + total + "개");
+
+  const box = $("#options");
+  box.innerHTML = "";
+  q.options.forEach(function (opt, i) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option";
+    btn.dataset.index = String(i);
+
+    const mark = document.createElement("span");
+    mark.className = "option__mark";
+    mark.setAttribute("aria-hidden", "true");
+
+    const label = document.createElement("span");
+    label.textContent = opt.t;
+
+    btn.appendChild(mark);
+    btn.appendChild(label);
+
+    const saved = state.answers[state.index];
+    if (saved && saved.optionIndex === i) {
+      btn.classList.add("is-selected");
+      btn.setAttribute("aria-pressed", "true");
+    } else {
+      btn.setAttribute("aria-pressed", "false");
+    }
+
+    btn.addEventListener("click", function () { chooseOption(i); });
+    box.appendChild(btn);
+  });
+
+  box.classList.remove("enter", "enter--back");
+  // 강제 리플로우 후 애니메이션 재적용
+  void box.offsetWidth;
+  box.classList.add(state.direction === "back" ? "enter--back" : "enter");
+
+  announce((state.index + 1) + "번째 질문. " + q.title);
+  focusHeading("q-title");
+}
+
+function chooseOption(optionIndex) {
+  if (state.locked) return;
+  state.locked = true;
+
+  const q = QUESTIONS[state.index];
+  const opt = q.options[optionIndex];
+
+  state.answers[state.index] = {
+    qid: q.id,
+    optionIndex: optionIndex,
+    label: opt.t,
+    scores: opt.s
+  };
+
+  const buttons = $("#options").querySelectorAll(".option");
+  buttons.forEach(function (b) {
+    const isOn = Number(b.dataset.index) === optionIndex;
+    b.classList.toggle("is-selected", isOn);
+    b.setAttribute("aria-pressed", isOn ? "true" : "false");
+  });
+
+  window.setTimeout(function () {
+    state.locked = false;
+    if (state.index < QUESTIONS.length - 1) {
+      state.index += 1;
+      state.direction = "next";
+      renderQuestion();
+    } else {
+      openGate();
+    }
+  }, 260);
+}
+
+/* ============================================================
+   5. 게이트(리드 수집)
+   ============================================================ */
+function openGate() {
+  const result = computeType(state.answers);
+  $("#teaser-type").textContent = TYPES[result.key].name;
+  clearErrors();
+  announce("분석이 완료되었어요. 결과를 열기 위해 이름과 연락처를 입력해 주세요.");
+  showScreen("screen-gate");
+  focusHeading("gate-title");
+}
+
+function clearErrors() {
+  ["err-name", "err-contact", "err-consent"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("is-on");
+  });
+  ["lead-name", "lead-contact"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("is-invalid");
+  });
+}
+
+function showError(fieldId, errId) {
+  const f = document.getElementById(fieldId);
+  const e = document.getElementById(errId);
+  if (f) f.classList.add("is-invalid");
+  if (e) e.classList.add("is-on");
+}
+
+function isEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v);
+}
+function isPhone(v) {
+  const digits = v.replace(/[^0-9]/g, "");
+  return digits.length >= 9 && digits.length <= 15 && /^[0-9+\-\s().]+$/.test(v);
+}
+
+function collectSource() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    referrer: document.referrer || "",
+    path: window.location.pathname,
+    utm_source: params.get("utm_source") || "",
+    utm_medium: params.get("utm_medium") || "",
+    utm_campaign: params.get("utm_campaign") || "",
+    utm_content: params.get("utm_content") || ""
+  };
+}
+
+function buildPayload(fields) {
+  const result = computeType(state.answers);
+  const type = TYPES[result.key];
+  return {
+    submittedAt: new Date().toISOString(),
+    name: fields.name,
+    contact: fields.contact,
+    contactType: isEmail(fields.contact) ? "email" : "phone",
+    ageBand: fields.ageBand || null,
+    consentNotice: true,
+    resultKey: result.key,
+    resultName: type.name,
+    resultAlias: type.alias,
+    scores: result.scores,
+    answers: state.answers.map(function (a, i) {
+      return {
+        q: i + 1,
+        question: QUESTIONS[i].title,
+        answer: a.label
+      };
+    }),
+    source: collectSource(),
+    page: "chewchew-lead-test"
+  };
+}
+
+function saveLead(payload) {
+  try {
+    const all = JSON.parse(localStorage.getItem(LEAD_STORAGE_KEY) || "[]");
+    const next = Array.isArray(all) ? all : [];
+    next.push(payload);
+    localStorage.setItem(LEAD_STORAGE_KEY, JSON.stringify(next.slice(-20)));
+    localStorage.setItem(LEAD_LAST_KEY, JSON.stringify(payload));
+  } catch (e) {
+    // 저장 공간이 없거나 시크릿 모드여도 결과 화면은 계속 진행합니다.
+  }
+  refreshResume();
+}
+
+function refreshResume() {
+  const resume = $("#btn-resume");
+  if (!resume) return;
+  let last = null;
+  try {
+    last = JSON.parse(localStorage.getItem(LEAD_LAST_KEY) || "null");
+  } catch (e) {}
+  if (last && last.resultName) {
+    resume.hidden = false;
+    resume.textContent = "지난번 결과 다시 보기 · " + last.resultName;
+  } else {
+    resume.hidden = true;
+  }
+}
+
+function queuePending(payload) {
+  try {
+    const list = JSON.parse(localStorage.getItem(LEAD_PENDING_KEY) || "[]");
+    const next = Array.isArray(list) ? list : [];
+    next.push(payload);
+    localStorage.setItem(LEAD_PENDING_KEY, JSON.stringify(next.slice(-20)));
+  } catch (e) {}
+}
+
+function leadHeaders() {
+  // Google Apps Script 는 preflight 를 지원하지 않아 text/plain 이 안전하고,
+  // Formspree 같은 서비스는 application/json 을 받습니다.
+  const isFormspree = LEAD_WEBHOOK_URL.indexOf("formspree.io") > -1;
+  return isFormspree
+    ? { "Content-Type": "application/json", "Accept": "application/json" }
+    : { "Content-Type": "text/plain;charset=utf-8" };
+}
+
+function postLead(payload) {
+  if (!LEAD_WEBHOOK_URL) return Promise.resolve({ ok: false, skipped: true });
+  return fetch(LEAD_WEBHOOK_URL, {
+    method: "POST",
+    mode: "cors",
+    headers: leadHeaders(),
+    body: JSON.stringify(payload)
+  }).then(function (res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return { ok: true };
+  }).catch(function (err) {
+    queuePending(payload);
+    return { ok: false, error: String(err) };
+  });
+}
+
+function flushPending() {
+  if (!LEAD_WEBHOOK_URL) return;
+  let list = [];
+  try {
+    list = JSON.parse(localStorage.getItem(LEAD_PENDING_KEY) || "[]");
+  } catch (e) { return; }
+  if (!Array.isArray(list) || !list.length) return;
+
+  const remaining = [];
+  let chain = Promise.resolve();
+  list.forEach(function (payload) {
+    chain = chain.then(function () {
+      return fetch(LEAD_WEBHOOK_URL, {
+        method: "POST",
+        mode: "cors",
+        headers: leadHeaders(),
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) remaining.push(payload);
+      }).catch(function () {
+        remaining.push(payload);
+      });
+    });
+  });
+  chain.then(function () {
+    try {
+      localStorage.setItem(LEAD_PENDING_KEY, JSON.stringify(remaining));
+    } catch (e) {}
+  });
+}
+
+/* ============================================================
+   6. 결과 화면
+   ============================================================ */
+function renderResult(isPreview) {
+  const result = computeType(state.answers);
+  const t = TYPES[result.key];
+
+  $("#result-art").innerHTML = typeArt(t.art);
+  $("#result-title").textContent = t.name;
+  $("#result-tagline").textContent = t.tagline;
+
+  const body = $("#result-body");
+  body.innerHTML = "";
+
+  const intro = document.createElement("section");
+  intro.className = "block";
+  intro.innerHTML = "<h3>이런 아이예요</h3>" + t.summary.map(function (p) {
+    return "<p>" + p + "</p>";
+  }).join("");
+  body.appendChild(intro);
+
+  const principle = document.createElement("section");
+  principle.className = "block";
+  principle.innerHTML = "<h3>왜 이런 결과가 나왔나요</h3>" +
+    '<div class="principle"><p>' + t.principle + "</p></div>";
+  body.appendChild(principle);
+
+  const map = document.createElement("section");
+  map.className = "block";
+  map.innerHTML = "<h3>이 유형의 식사 지도</h3><ul class=\"map\">" +
+    t.map.map(function (m) { return "<li>" + m + "</li>"; }).join("") + "</ul>";
+  body.appendChild(map);
+
+  const tips = document.createElement("section");
+  tips.className = "block";
+  tips.innerHTML = "<h3>오늘부터 해볼 3가지</h3><div class=\"tips\">" +
+    t.tips.map(function (tip, i) {
+      return '<article class="tip">' +
+        '<p class="tip__num">0' + (i + 1) + "</p>" +
+        '<p class="tip__title">' + tip.t + "</p>" +
+        '<p class="tip__desc">' + tip.d + "</p>" +
+        "</article>";
+    }).join("") + "</div>";
+  body.appendChild(tips);
+
+  const closing = document.createElement("section");
+  closing.className = "block";
+  closing.innerHTML = '<p style="font-size:14px;color:#4E6A4B;font-weight:600">' + t.closing + "</p>";
+  body.appendChild(closing);
+
+  const noticeTitle = $("#notice-title");
+  const noticeDesc = $("#notice-desc");
+  if (isPreview) {
+    noticeTitle.textContent = "지금은 미리보기로 보고 있어요";
+    noticeDesc.textContent = "알림 신청을 원하시면 다시 테스트한 뒤 연락처를 남겨 주세요. 츄츄클래스·전자책 소식을 가장 먼저 보내 드릴게요.";
+  } else {
+    noticeTitle.textContent = "츄츄클래스·전자책 알림 신청이 완료되었어요";
+    noticeDesc.textContent = "입력하신 연락처로 클래스 오픈과 전자책 소식을 가장 먼저 보내 드릴게요.";
+  }
+
+  state.preview = !!isPreview;
+  showScreen("screen-result");
+  announce("결과가 나왔어요. " + t.name + ". " + t.tagline);
+  focusHeading("result-title");
+}
+
+/* ============================================================
+   7. 이벤트 연결
+   ============================================================ */
+$("#btn-start").addEventListener("click", function () {
+  state.index = 0;
+  state.answers = [];
+  state.direction = "next";
+  state.forcedKey = null;
+  state.locked = false;
+  renderQuestion();
+  showScreen("screen-quiz");
+});
+
+$("#btn-back").addEventListener("click", function () {
+  if (state.locked) return;
+  if (state.index > 0) {
+    state.index -= 1;
+    state.direction = "back";
+    renderQuestion();
+  } else {
+    showScreen("screen-intro");
+  }
+});
+
+$("#btn-gate-back").addEventListener("click", function () {
+  state.index = QUESTIONS.length - 1;
+  state.direction = "back";
+  renderQuestion();
+  showScreen("screen-quiz");
+});
+
+$("#btn-preview").addEventListener("click", function () {
+  renderResult(true);
+});
+
+$("#btn-retest").addEventListener("click", function () {
+  state.index = 0;
+  state.answers = [];
+  state.direction = "next";
+  state.forcedKey = null;
+  state.locked = false;
+  $("#lead-form").reset();
+  clearErrors();
+  showScreen("screen-intro");
+});
+
+$("#btn-resume").addEventListener("click", function () {
+  let last = null;
+  try {
+    last = JSON.parse(localStorage.getItem(LEAD_LAST_KEY) || "null");
+  } catch (e) {}
+  if (!last) return;
+  // 저장된 유형을 그대로 복원하고, 답변은 점수 표시용으로 함께 복원합니다.
+  state.forcedKey = (last.resultKey && TYPES[last.resultKey]) ? last.resultKey : null;
+  const answers = Array.isArray(last.answers) ? last.answers : [];
+  state.answers = QUESTIONS.map(function (q, i) {
+    const found = answers[i];
+    let optionIndex = -1;
+    if (found) {
+      q.options.forEach(function (o, oi) {
+        if (o.t === found.answer) optionIndex = oi;
+      });
+    }
+    if (optionIndex < 0) optionIndex = 0;
+    return {
+      qid: q.id,
+      optionIndex: optionIndex,
+      label: q.options[optionIndex].t,
+      scores: q.options[optionIndex].s
+    };
+  });
+  renderResult(false);
+});
+
+$("#lead-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  clearErrors();
+
+  const nameEl = $("#lead-name");
+  const contactEl = $("#lead-contact");
+  const ageEl = $("#lead-age");
+  const consentEl = $("#lead-consent");
+
+  const name = nameEl.value.trim();
+  const contact = contactEl.value.trim();
+
+  let ok = true;
+  if (!name) {
+    showError("lead-name", "err-name");
+    ok = false;
+  }
+  if (!contact || (!isEmail(contact) && !isPhone(contact))) {
+    showError("lead-contact", "err-contact");
+    ok = false;
+  }
+  if (!consentEl.checked) {
+    $("#err-consent").classList.add("is-on");
+    ok = false;
+  }
+  if (!ok) {
+    const first = document.querySelector(".input.is-invalid") || consentEl;
+    if (first && first.focus) first.focus();
+    return;
+  }
+
+  const payload = buildPayload({ name: name, contact: contact, ageBand: ageEl.value });
+
+  saveLead(payload);
+
+  // 결과 화면은 바로 열고, 웹훅 전송은 뒤에서 처리합니다.
+  postLead(payload);
+
+  const btn = $("#btn-submit");
+  btn.disabled = true;
+  const original = btn.innerHTML;
+  btn.textContent = "결과를 준비하고 있어요";
+
+  window.setTimeout(function () {
+    btn.disabled = false;
+    btn.innerHTML = original;
+    renderResult(false);
+  }, 320);
+});
+
+/* ============================================================
+   8. 시작 시 상태 복원
+   ============================================================ */
+(function init() {
+  flushPending();
+  refreshResume();
+})();
+</script>
+</body>
+</html>
