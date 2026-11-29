@@ -2034,7 +2034,10 @@ function renderResult(isPreview) {
 
   const chartNote = document.createElement("section");
   chartNote.className = "block";
-  chartNote.innerHTML = '<div class="principle"><p>' +
+  const chartLead = (metrics[top.key] < 34)
+    ? "네 축이 모두 낮게 나왔어요 — 지금은 두드러진 성향보다 식사 리듬을 먼저 보면 좋습니다. "
+    : "";
+  chartNote.innerHTML = '<div class="principle"><p>' + chartLead +
     "가장 높은 축은 <strong>" + top.name + " " + metrics[top.key] + "%</strong>, 가장 낮은 축은 <strong>" +
     low.name + " " + metrics[low.key] + "%</strong>입니다. " + t.focus + "</p></div>";
   body.appendChild(chartNote);
