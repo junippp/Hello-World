@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 8차 · 구간별 포인트 강조
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 9차 · 카피 절반 압축
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
 - 인트로가 4단계 단일 흐름(흥미 → 문제 → 해결 → CTA)이고 화면에 보이는 CTA 가 하나뿐인지
 - 결과 화면이 4개 본문 블록(요약·지표·인사이트·처방전) + 1개 다음 단계 블록(츄츄로그 기능 3포인트)인지
 - 320 / 390 / 1280px 에서 가로 스크롤이 없고, 보이는 문단이 모두 3줄 이하인지 (인트로·질문·결과)
 - 구간 포인트 장치: 01~05 번호 배지, 작은 질문 리드인 + 훅 제목, 흔한 오해 ✕ → 진짜 이유 ○,
   한 줄 결론 배지, 키워드 3포인트, 다크 액션 영역/처방전 메뉴의 명암 대비(4.5:1 이상)
+- 카피 예산: 인트로 화면 텍스트 300자 이하, 결과 화면 텍스트 800자 이하,
+  지표 해설·미션·기능 설명은 각각 한 줄(짧은 문장)
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더
 - 콘솔 오류 0건
 
@@ -119,7 +121,21 @@ def run():
             verdict = page.inner_text("#summary-block .verdict")
             check("한 줄 결론" in verdict, "%s · 한 줄 결론 배지 '%s'" % (label, verdict.strip()[:24]))
             summary_lines = page.eval_on_selector_all("#summary-block .pane .say", "els => els.length")
-            check(summary_lines == 2, "%s · 유형 요약 2줄 (실제 %d)" % (label, summary_lines))
+            check(1 <= summary_lines <= 2, "%s · 유형 요약 1~2줄 (실제 %d)" % (label, summary_lines))
+            trait_len = page.eval_on_selector_all(
+                "#summary-block .pane .say", "els => Math.max(...els.map(e => e.textContent.trim().length))")
+            check(trait_len <= 40, "%s · 핵심 특징 한 줄 %d자 (40자 이하)" % (label, trait_len))
+            notes = page.eval_on_selector_all("#metrics-block .bar__note", "els => els.map(e => e.textContent.trim())")
+            check(len(notes) == 4 and max(len(n) for n in notes) <= 18,
+                  "%s · 지표 해설 4줄·최대 %d자" % (label, max(len(n) for n in notes) if notes else 0))
+            rx_lines = page.eval_on_selector_all("#rx-block .rx__detail", "els => els.length")
+            check(rx_lines == 2, "%s · 처방 원칙 2줄 (실제 %d)" % (label, rx_lines))
+            mission_desc = page.eval_on_selector_all(
+                ".mission__desc", "els => els.map(e => e.textContent.trim().length)")
+            check(len(mission_desc) == 3 and max(mission_desc) <= 18,
+                  "%s · 미션 설명 3줄·최대 %d자" % (label, max(mission_desc) if mission_desc else 0))
+            result_chars = len("".join(page.inner_text("#screen-result").split()))
+            check(result_chars <= 800, "%s · 결과 화면 텍스트 %d자 (800자 이하)" % (label, result_chars))
             check(page.is_visible("#insight-block .myth") and page.is_visible("#insight-block .truth"),
                   "%s · 흔한 오해 → 진짜 이유 대비 블록" % label)
             truth_tag = page.inner_text("#insight-block .truth__tag")
@@ -160,7 +176,11 @@ def run():
         vs = page.eval_on_selector_all("#screen-intro .vs__text", "els => els.map(e => e.textContent.trim())")
         check(vs == ["정답 식단", "아이 신호 읽기"], "3단계 정답 식단 ✕ / 아이 신호 ○ %s" % vs)
         roles = page.eval_on_selector_all("#screen-intro .mini__role", "els => els.map(e => e.textContent.trim())")
-        check(roles == ["함께 연습", "패턴 읽기"], "3단계 츄츄클래스·츄츄로그 역할 칩 %s" % roles)
+        check(roles == ["줌에서 함께 연습", "기록으로 패턴 읽기"], "3단계 츄츄클래스·츄츄로그 역할 칩 %s" % roles)
+        meta = page.inner_text(".ending__meta").strip()
+        check("10문항" in meta and "1분" in meta and "무료" in meta, "4단계 안내 칩: %s" % meta)
+        intro_chars = len("".join(page.inner_text("#screen-intro").split()))
+        check(intro_chars <= 300, "인트로 화면 텍스트 %d자 (300자 이하)" % intro_chars)
         problem = page.inner_text('section[aria-labelledby="story-problem"]')
         solution = page.inner_text('section[aria-labelledby="story-solution"]')
         action = page.inner_text(".ending")
@@ -324,7 +344,7 @@ def run():
         print("\n[7] 구간별 포인트 명암 대비 (4.5:1 이상)")
 
         def contrast(page, sels):
-            return page.evaluate("""(sels) => {
+            return page.evaluate(r"""(sels) => {
                 const rgb = c => (c.match(/[\\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
                 const lum = c => {
                     const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
