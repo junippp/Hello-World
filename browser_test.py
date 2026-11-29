@@ -3,7 +3,7 @@
 chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 5차 · 단일 스토리 흐름
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
 - 인트로가 4단계 단일 흐름(흥미 → 문제 → 해결 → CTA)이고 화면에 보이는 CTA 가 하나뿐인지
-- 결과 화면이 4개 본문 블록(요약·지표·인사이트·처방전) + 1개 다음 단계 블록인지
+- 결과 화면이 4개 본문 블록(요약·지표·인사이트·처방전) + 1개 다음 단계 블록(츄츄로그 기능 3포인트)인지
 - 320 / 390 / 1280px 에서 가로 스크롤이 없는지 (인트로·질문·결과)
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더
 - 콘솔 오류 0건
@@ -82,14 +82,25 @@ def run():
                 "#result-body .block h3", "els => els.map(e => e.textContent.trim())")
             next_visible = page.is_visible("#result-next")
             link = page.get_attribute("#result-next .brandcta", "href")
-            cards = page.eval_on_selector_all(".prog__card", "els => els.length")
+            cta_text = page.inner_text("#result-next .brandcta__title")
+            points = page.eval_on_selector_all(
+                "#result-next .next__points li .next__point-title",
+                "els => els.map(e => e.textContent.trim())")
+            lead = page.inner_text("#result-next .next__lead")
+            cards = page.eval_on_selector_all(".prog__card, #result-next .next__card", "els => els.length")
             check(title == expect, "%s → '%s' (기대 '%s')" % (label, title, expect))
             check(bars == 4, "%s · 지표 바 4개" % label)
             check(missions == 3, "%s · 관찰 미션 3개" % label)
             check(h3s == ["이런 아이예요", "우리 아이의 식사 성향 지표", "핵심 인사이트", "오늘 저녁 식탁 처방전"],
                   "%s · 결과 블록 4개 %s" % (label, h3s))
-            check(next_visible and link == "https://chewchewlog.com",
+            check(next_visible and link == "https://chewchewlog.com/",
                   "%s · 다음 단계 블록 + chewchewlog.com 링크" % label)
+            check(lead == "츄츄로그는 이렇게 도와줘요",
+                  "%s · 츄츄로그 소개 라벨 '%s'" % (label, lead))
+            check(points == ["식사 & 몸 반응 기록", "오늘의 츄츄 쪽지", "우리 아이 츄츄지도"],
+                  "%s · 츄츄로그 기능 3포인트 %s" % (label, points))
+            check("츄츄로그에서 우리 아이 기록 시작하기" in cta_text,
+                  "%s · CTA 문구 '%s'" % (label, cta_text.strip()))
             check(cards == 0, "%s · 프로그램 카드 0개" % label)
             check(not console_errors, "%s · 콘솔 오류 0건 %s" % (label, console_errors or ""))
             ctx.close()
