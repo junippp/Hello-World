@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 16차 · 14차 흐름 복원 + 1초 스캔 강조
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 17차 · 전단지 요소 제거 + 차분한 브랜드 톤
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
-- 인트로: 번호 배지 0개, 풀블리드 밴드 4개(크림 → 짙은 올리브 → 크림 → 버터),
-  표지(큰 츄츄 캐릭터·식판 일러스트 + 프리뷰 칩 + 두 줄 헤드라인) → 문제 3장면(아이콘) + 전환 문장 →
-  츄츄로그 앱 미리보기 + 카드 2장 + 큰 숫자 2개 → 단일 CTA + 안내 1줄
-  · 네 단계의 핵심 구절(몸이 신호를 / 1차 파수꾼 / 100개의 몸 / 70명+·10~30kg+)에만
-    버터 형광펜 표식이 칠해지는지 (1초 스캔)
-  · 인트로 세로 길이 1,520~1,620px(390px 기준), CTA가 두 번 스크롤 안에 도달
-- 결과: 번호 라벨 0개, 6밴드(표지 → 지표 → 오해/이유 → 한 상 → 미션 → 다음 단계)
+- 인트로: 하나의 크림 바탕 + 흰 카드 + 헤어라인 (풀블리드 색 밴드 0, 형광펜 0, 스탯 박스 0)
+  · 표지(로고 바 + 츄츄 캐릭터·식판 일러스트 + 두 줄 헤드라인 + 담백한 서브 1줄) →
+    문제 3장면(라인 아이콘) + 전환 문장 → 실적 1줄 + 츄츄로그 앱 미리보기 + 카드 2장 →
+    단일 CTA + 안내 1줄
+  · 글자 뒤 형광펜·밑줄 칠 0개, Jua 는 로고에만, 본문/헤드라인 줄간격 기준 충족
+- 결과: 번호 라벨 0개, 크림 바탕 위 흰 카드(표지 → 지표 → 오해/이유 → 한 상 → 미션 → 다음 단계)
   · 유형별 고유 일러스트 5종, 식판 미리보기(칸 수 = 메뉴 재료 수, 이름·아이콘)
   · 지표 4개·퍼센트, 오해·진짜 이유, 한 상 + 피할 음식 4~5, 미션 3, 츄츄로그 기능 3포인트
   · E 유형의 소아과 안내만 하단 면책에 표시
@@ -47,8 +46,8 @@ ARCHETYPES = [
 ]
 
 INTRO_MAX_CHARS = 600
-INTRO_HEIGHT_MIN = 1520
-INTRO_HEIGHT_MAX = 1620
+INTRO_HEIGHT_MIN = 2250
+INTRO_HEIGHT_MAX = 2650
 RESULT_MAX_CHARS = 900
 MAX_PARA_LINES = 5
 
@@ -189,8 +188,8 @@ def run():
             check(blocks == ["metrics-block", "insight-block", "rx-block", "missions-block"],
                   "%s · 결과 본문 블록 순서 %s" % (label, blocks))
             check(badges == 0, "%s · 결과 번호 배지/라벨 0개 (실제 %d개)" % (label, badges))
-            check(bands == ["band--olive band--round-bottom", "band--paper band--rule", "band--sage band--round-top", "band--olive band--round-bottom", "band--paper band--rule", "band--apricot band--round-top"],
-                  "%s · 결과 밴드 %s" % (label, bands))
+            check(bands == ["", "", "", "", "", "band--rule"],
+                  "%s · 결과 구역은 크림 바탕 + 헤어라인만 %s" % (label, bands))
             check(bars == 4 and len(values) == 4 and all(v.endswith("%") for v in values),
                   "%s · 성향 지표 4개 %s" % (label, values))
             check("좋고 나쁨이 아닙니다" in hint, "%s · 지표 안내 문장" % label)
@@ -223,7 +222,7 @@ def run():
         check(unique_arts == 5, "5유형 일러스트가 모두 다름 (%d/5 고유)" % unique_arts)
 
         # ---------- 2) 인트로 ----------
-        print("\n[2] 인트로 — 풀블리드 밴드 · 단일 CTA")
+        print("\n[2] 인트로 — 하나의 크림 바탕 · 흰 카드 · 단일 CTA")
         ctx = browser.new_context(viewport={"width": 390, "height": 844})
         page = ctx.new_page()
         errors = []
@@ -234,31 +233,34 @@ def run():
 
         h1 = page.inner_text("#intro-title")
         lead = page.inner_text(".hero__lead")
-        ask = page.inner_text(".hero__ask")
         bands = band_classes(page, "screen-intro")
         badges = page.eval_on_selector_all("#screen-intro .step__no", "els => els.length")
         scenes = page.eval_on_selector_all(".scenes li", "els => els.length")
         keys = page.eval_on_selector_all(".scenes__key", "els => els.map(e => e.textContent.trim())")
         punch = page.inner_text(".punch").strip()
-        figures = page.eval_on_selector_all(".figure__num", "els => els.map(e => e.textContent.trim())")
-        cards = page.eval_on_selector_all(".card", "els => els.length")
+        figures = page.eval_on_selector_all(".figure__num", "els => els.length")
+        chips = page.eval_on_selector_all(".pchip, .hero__chips", "els => els.length")
+        cards = page.eval_on_selector_all(".duo .card", "els => els.length")
         roles = page.eval_on_selector_all(".card__role", "els => els.map(e => e.textContent.trim())")
         names = page.eval_on_selector_all(".card h3", "els => els.map(e => e.textContent.trim())")
         fine = page.inner_text(".fineprint")
-        note = page.inner_text(".hero__ask")
+        lede = page.inner_text("#story-solution .lede")
 
         check("오늘도 밥상 앞에서" in h1 and "실랑이하다 하루가 끝났나요" in h1,
               "표지 헤드라인: %s" % h1.replace("\n", " "))
-        check("잠든 아이 얼굴 보며 또 미안해지는 밤" in lead, "공감 서브카피")
-        check("몸이 신호를 보내고 있는 거라면요" in ask, "공감 질문: %s" % ask.strip()[:30])
+        check("잠든 아이 얼굴 보며 또 미안해지는 밤" in lead and "몸이 신호를 보내고 있는" in lead,
+              "표지 서브 한 줄: %s" % lead.strip()[:38])
         check(badges == 0, "인트로 번호 배지 0개 (실제 %d개)" % badges)
-        check(bands == ["band--paper", "band--olive band--round-top band--round-bottom", "band--paper", "band--butter band--round-top"],
-              "밴드 교차 %s" % bands)
+        check(bands == ["", "band--rule", "band--rule", "band--rule"],
+              "색 밴드 없이 크림 바탕 + 헤어라인만 %s" % bands)
+        check(figures == 0 and chips == 0,
+              "스탯 박스·프리뷰 칩 0개 (스탯 %d / 칩 %d)" % (figures, chips))
         check(scenes == 3, "문제 장면 %d개 (3개)" % scenes)
         check(len(keys) == 3 and "옆집 아이 식단표" in keys[-1], "문제 장면 제목 %s" % keys)
         check("편식은 고쳐야 할 버릇이 아닙니다" in punch and "1차 파수꾼" in punch,
               "전환 문장")
-        check(figures == ["70명+", "10~30kg+"], "큰 숫자 %s" % figures)
+        check("70명 이상" in lede and "10~30kg" in lede,
+              "실적이 본문에 담백하게: %s" % lede.strip()[:40])
         check(cards == 2 and names == ["츄츄로그", "츄츄클래스"]
               and "원리를 배우는 줌클래스" in roles and "패턴을 찾아주는 기록 앱" in roles,
               "흰 카드 2장 %s / %s" % (names, roles))
@@ -266,9 +268,6 @@ def run():
                                       "e => { const b = e.getBoundingClientRect(); return [b.width, b.height]; }")
         check(stage[0] >= 300 and stage[1] >= 160,
               "표지 큰 일러스트 %.0fx%.0f (300x160 이상)" % (stage[0], stage[1]))
-        chips = page.inner_text(".hero__chips")
-        check("1분" in chips and "맞춤 한 상" in chips and "처방전" in chips,
-              "프리뷰 칩: %s" % chips.replace("\n", " "))
         scene_icons = page.eval_on_selector_all(".scene__ic svg", "els => els.length")
         check(scene_icons == 3, "문제 장면 아이콘 %d개 (3개)" % scene_icons)
         bubble = page.inner_text(".bubble")
@@ -285,26 +284,59 @@ def run():
         intro_chars = len("".join(page.inner_text("#screen-intro").split()))
         check(intro_chars <= INTRO_MAX_CHARS, "인트로 텍스트 %d자 (%d자 이하)" % (intro_chars, INTRO_MAX_CHARS))
 
-        # 1초 스캔 — 네 단계의 핵심 구절에만 버터 형광펜이 칠해졌는지
-        marks = page.evaluate("""() => {
-          const picks = [['표지 몸의 신호', '.hero__ask strong'],
-                         ['문제 파수꾼', '.punch strong'],
-                         ['해결 100개의 몸', '.mark-head'],
-                         ['해결 큰 숫자', '.figure__num']];
-          return picks.map(([label, sel]) => {
+        # 전단지 장치 0 — 글자 뒤에 칠한 배경/그라데이션이 하나도 없어야 합니다
+        paint = page.evaluate("""() => {
+          const sels = [['헤드라인 핵심 구절', '.display__soft'], ['전환 문장 강조', '.punch strong'],
+                        ['서브 카피', '.hero__lead'], ['카드 라벨', '.card__role'],
+                        ['카드 제목', '.card h3'], ['CTA', '#btn-start']];
+          return sels.map(([label, sel]) => {
             const el = document.querySelector(sel);
-            if (!el) return {label: label, painted: false, info: '\uc5c6\uc74c'};
+            if (!el) return {label, painted: true, info: '\uc5c6\uc74c'};
             const cs = getComputedStyle(el);
-            const bg = cs.backgroundImage || '';
-            const color = cs.backgroundColor || '';
-            return {label: label,
-                    painted: (bg !== '' && bg !== 'none' && bg.indexOf('rgb') >= 0)
-                             || color.indexOf('rgba(0, 0, 0, 0)') < 0 && color !== '',
-                    info: cs.fontWeight + ' / ' + cs.color + ' / ' + (bg !== 'none' ? bg.slice(0, 32) : color)};
+            const bgImg = cs.backgroundImage || 'none';
+            const bgCol = cs.backgroundColor || '';
+            const clear = bgImg === 'none' && (bgCol === 'rgba(0, 0, 0, 0)' || bgCol === 'transparent'
+                                               || (sel === '#btn-start'));
+            return {label, painted: !clear, info: bgImg.slice(0, 20) + ' / ' + bgCol};
           });
         }""")
-        for m in marks:
-            check(m["painted"], "1초 스캔 표식 — %s (%s)" % (m["label"], m["info"]))
+        for m in paint:
+            check(not m["painted"], "형광펜·밑줄 칠 없음 — %s (%s)" % (m["label"], m["info"]))
+
+        # 톤 — 크림 바탕, 흰 카드, 로고에만 Jua, 넉넉한 줄간격
+        tone = page.evaluate("""() => {
+          const cs = s => getComputedStyle(document.querySelector(s));
+          const ratio = el => parseFloat(el.lineHeight) / parseFloat(el.fontSize);
+          return {
+            bodyBg: cs('body').backgroundColor,
+            card: (() => { const c = cs('.duo .card'); return {bg: c.backgroundColor, radius: c.borderRadius,
+                        border: c.borderTopWidth + ' ' + c.borderTopColor}; })(),
+            logoFont: cs('.brandmark__name').fontFamily,
+            headFont: cs('.display').fontFamily,
+            sceneFont: cs('.scenes__key').fontFamily,
+            bodyRatio: ratio(cs('.hero__lead')),
+            descRatio: ratio(cs('.scenes__desc')),
+            headRatio: ratio(cs('.display')),
+            h2Ratio: ratio(cs('.headline')),
+            headTrack: cs('.display').letterSpacing,
+            headSize: parseFloat(cs('.display').fontSize),
+            weights: [cs('.display').fontWeight, cs('.headline').fontWeight, cs('.scenes__key').fontWeight]
+          };
+        }""")
+        check(tone["bodyBg"] == "rgb(251, 247, 239)", "페이지 바탕 크림 #FBF7EF (%s)" % tone["bodyBg"])
+        check(tone["card"]["bg"] == "rgb(255, 255, 255)" and tone["card"]["radius"].startswith("20px"),
+              "흰 카드 + 20px 모서리 (%s / %s)" % (tone["card"]["bg"], tone["card"]["radius"]))
+        check(tone["card"]["border"].startswith("1px"), "카드 헤어라인 1px (%s)" % tone["card"]["border"])
+        check("Jua" in tone["logoFont"], "로고는 Jua (%s)" % tone["logoFont"][:28])
+        check("Jua" not in tone["headFont"] and "Jua" not in tone["sceneFont"],
+              "헤드라인·본문은 Noto Sans KR (%s)" % tone["headFont"][:28])
+        check(1.65 <= tone["bodyRatio"] <= 1.80, "본문 줄간격 %.2f (1.65~1.80)" % tone["bodyRatio"])
+        check(1.65 <= tone["descRatio"] <= 1.80, "설명 줄간격 %.2f (1.65~1.80)" % tone["descRatio"])
+        check(1.35 <= tone["headRatio"] <= 1.42, "헤드라인 줄간격 %.2f (1.35~1.42)" % tone["headRatio"])
+        check(1.35 <= tone["h2Ratio"] <= 1.42, "섹션 헤드라인 줄간격 %.2f (1.35~1.42)" % tone["h2Ratio"])
+        track_em = float(tone["headTrack"].replace("px", "")) / tone["headSize"]
+        check(-0.03 <= track_em <= -0.01, "헤드라인 자간 %.3fem (-0.02em 안팎)" % track_em)
+        check(all(int(w) >= 600 for w in tone["weights"]), "헤드라인 굵기 %s (600 이상)" % tone["weights"])
 
         order_ok = page.evaluate("""() => {
              const top = s => document.querySelector(s).getBoundingClientRect().top + window.scrollY;
@@ -321,6 +353,7 @@ def run():
         check(page.inner_text("#q-num").strip() == "Q1", "CTA → Q1 진입")
         ctx.close()
 
+
         # ---------- 3) 레이아웃 3종 ----------
         print("\n[3] 레이아웃 320 / 390 / 1280px")
         for width in (320, 390, 1280):
@@ -336,9 +369,9 @@ def run():
                       "390px 인트로 세로 길이 %.0fpx (%d~%dpx)" % (intro_h, INTRO_HEIGHT_MIN, INTRO_HEIGHT_MAX))
                 cta_top = page.evaluate(
                     "() => { const el = document.querySelector('#btn-start'); return el.getBoundingClientRect().top + window.scrollY; }")
-                check(cta_top <= 1800, "CTA 위치 %.0fpx (두 번 스크롤 안)" % cta_top)
+                check(cta_top <= 2400, "CTA 위치 %.0fpx (세 번 스크롤 안)" % cta_top)
             intro_el_overflow = page.evaluate(
-                """() => Array.from(document.querySelectorAll('.hero__lead, .hero__ask, .scenes__desc, .figure__num, .card p, #btn-start'))
+                """() => Array.from(document.querySelectorAll('.hero__lead, .scenes__desc, .lede, .card p, #btn-start'))
                      .filter(el => el.scrollWidth > el.clientWidth + 1).length""")
             intro_lines = max_paragraph_lines(page, "#screen-intro p")
             check(intro_lines["worst"] <= MAX_PARA_LINES,
@@ -458,11 +491,10 @@ def run():
         page = ctx.new_page()
         page.goto(INDEX)
         page.wait_for_timeout(700)
-        intro_c = contrast(page, ["#intro-title", ".display__soft", ".eyebrow", ".hero__lead",
-                                  ".hero__ask", ".hero__ask strong", ".scenes__key", ".scenes__desc", ".punch",
-                                  ".punch strong", ".mark-head",
-                                  ".figure__num", ".figure__label", ".card__role", ".card p",
-                                  ".card h3", "#btn-start", ".fineprint", ".brandmark__name",
+        intro_c = contrast(page, ["#intro-title", ".display__soft", ".eyebrow", ".hero__lead", ".lede",
+                                  ".scenes__key", ".scenes__desc", ".punch", ".punch strong",
+                                  ".card__role", ".card p", ".card h3", ".bubble__say", ".tagmap__label",
+                                  ".tag", "#btn-start", ".fineprint", ".brandmark__name",
                                   ".masthead__sub"])
         for sel, r in intro_c.items():
             check(r >= 4.5, "인트로 대비 %s = %.1f:1" % (sel, r))

@@ -22,36 +22,30 @@
 
 /* ============================================================
    츄츄클래스 × 츄츄로그 · 우리 아이 식사 유형 테스트
-   14차 — 비주얼 우선 개편 (바쁜 엄마 · 3초 스캔)
-   · 츄츄로그 디자인 시스템 그대로: 크림 #FBF7EF · 올리브 #7E9160
-     짙은 올리브 #4F5F3A · 버터 #FAE6AD · 세이지 #D5E6D6 · 살구 #F9E3CF
-   · 글꼴 Jua(제목) + Noto Sans KR(본문) — 앱과 같은 글꼴
-   · 구조: 인트로 4밴드(표지 · 문제 · 해결 · CTA) · 결과 6밴드
-   · 원칙: 글은 한 줄, 그림은 크게. 인트로는 1,500~1,800px 안에 끝납니다.
+   17차 — 전단지 요소 제거 · 차분한 브랜드 톤
+   · 하나의 크림 캔버스(#FBF7EF) + 흰 카드(#FFFFFF) + 헤어라인(#ECE5D8)
+   · 색 밴드 교차·형광펜·스탯 박스·홍보 칩 없음
+   · Jua 는 상단 로고에만, 나머지 글자는 Noto Sans KR(400·500·600·700)
+   · 본문 줄간격 1.7~1.75 · 헤드라인 1.35~1.42 · 자간 -0.02em
    ============================================================ */
 
 :root{
   --cream:#FBF7EF;
   --paper:#FFFFFF;
-  --cream-2:#F4EEDF;
-  --ink:#2E2A3A;
-  --ink-2:#5F5A6A;
-  --olive:#7E9160;
+  --cream-2:#F6F1E6;
+  --ink:#23212A;
+  --ink-2:#5E5B66;
+  --olive:#8A9C6C;
   --olive-deep:#4F5F3A;
-  --olive-band:#4F5F3A;
-  --butter:#FAE6AD;
-  --sage:#D5E6D6;
-  --apricot:#F9E3CF;
-  --chip:#E7EDDA;
-  --mint:#6FBC9F;
-  --gold:#F2B84B;
-  --pink:#EE8E93;
-  --danger:#C2433A;
+  --olive-dark:#43522F;
   --line:#ECE5D8;
-  --line-soft:#F1EADB;
-  --track:#EFE8D8;
-  --measure:660px;
-  --font-display:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --line-soft:#F1EBDE;
+  --track:#EFE9DC;
+  --chip:#F3EEE2;
+  --danger:#C2433A;
+  --measure:680px;
+  --radius-card:20px;
+  --font-logo:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --font-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -62,9 +56,12 @@ html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   font-family:var(--font-body);
+  font-size:16px;
+  font-weight:400;
   color:var(--ink);
   background:var(--cream);
-  line-height:1.7;
+  line-height:1.72;
+  letter-spacing:-0.008em;
   -webkit-font-smoothing:antialiased;
   min-height:100vh;
   overflow-x:hidden;
@@ -81,28 +78,21 @@ a{color:inherit}
 .screen.is-active .rise--2{animation-delay:.08s}
 .screen.is-active .rise--3{animation-delay:.16s}
 .screen.is-active .rise--4{animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
-/* ---------- 밴드 ---------- */
-.band{width:100%}
-.band--round-top{border-radius:32px 32px 0 0}
-.band--round-bottom{border-radius:0 0 32px 32px}
-.band--paper{background:var(--cream);color:var(--ink)}
-.band--olive{background:var(--olive-band);color:var(--cream)}
-.band--butter{background:var(--butter);color:var(--ink)}
-.band--sage{background:var(--sage);color:var(--ink)}
-.band--apricot{background:var(--apricot);color:var(--ink)}
+/* ---------- 캔버스와 구역 ---------- */
+.band{
+  width:100%;
+  background:transparent;
+  color:var(--ink);
+}
 .band--rule{border-top:1px solid var(--line)}
 .band__inner{
   max-width:var(--measure);
   margin:0 auto;
-  padding:clamp(24px,6.4vw,48px) 20px;
+  padding:clamp(46px,9vw,80px) 22px;
 }
-.band__inner--tight{padding-top:clamp(24px,6vw,40px);padding-bottom:clamp(24px,6vw,40px)}
-/* 인트로 4단계는 밴드 위아래 여백을 조여 네 단계가 끊기지 않고 하단 CTA까지 이어지게 합니다 */
-#story-problem > .band__inner,
-#story-solution > .band__inner,
-#story-action > .band__inner{padding-top:clamp(12px,3.2vw,26px);padding-bottom:clamp(12px,3.2vw,26px)}
+.band__inner--tight{padding-top:clamp(44px,8vw,68px);padding-bottom:clamp(44px,8vw,68px)}
 
 /* ---------- 타이포 ---------- */
 .display,
@@ -118,326 +108,310 @@ a{color:inherit}
 .pullquote,
 .punch,
 .scenes__key{
-  font-family:var(--font-display);
-  font-weight:400;
-  letter-spacing:-.012em;
+  font-family:var(--font-body);
+  font-weight:700;
+  letter-spacing:-0.02em;
   text-wrap:balance;
   word-break:keep-all;
 }
 .display{
-  font-size:clamp(26px,7.3vw,40px);
-  line-height:1.26;
+  font-size:clamp(27px,7.1vw,41px);
+  line-height:1.38;
   margin:0;
 }
 .headline{
-  font-size:clamp(21px,5.7vw,30px);
-  line-height:1.32;
+  font-size:clamp(22px,5.6vw,29px);
+  line-height:1.4;
   margin:0;
 }
-.headline--sm{font-size:clamp(19px,5vw,24px)}
+.headline--sm{font-size:clamp(19px,4.9vw,23px);line-height:1.42}
+.eyebrow + .headline,
+.eyebrow + .display,
+.eyebrow + .next__title{margin-top:14px}
+/* 구역 라벨 앞의 짧은 선 — 편집 디자인식으로 위계를 잡습니다 */
+.band--rule .band__inner > .eyebrow{display:flex;align-items:center;gap:10px}
+.band--rule .band__inner > .eyebrow::before{
+  content:"";
+  flex:none;
+  width:18px;height:1px;
+  background:currentColor;
+  opacity:.45;
+}
 .eyebrow{
   margin:0;
-  font-size:11px;
-  font-weight:700;
+  font-size:11.5px;
+  font-weight:600;
   letter-spacing:.1em;
   color:var(--olive-deep);
 }
-.eyebrow--gap{margin-top:26px}
-.band--olive .eyebrow{color:var(--butter)}
+.eyebrow--gap{margin-top:34px}
 .lede{
-  margin:12px 0 0;
-  font-size:14.5px;
-  line-height:1.78;
+  margin:14px 0 0;
+  font-size:15.5px;
+  font-weight:400;
+  line-height:1.75;
+  letter-spacing:-0.005em;
   color:var(--ink-2);
   word-break:keep-all;
 }
-.lede--tight{margin-top:6px;font-size:13.5px;line-height:1.65}
-.lede--tight b{font-weight:700;color:var(--ink)}
-.band--olive .lede{color:var(--cream-2)}
+.lede--tight{margin-top:12px;font-size:14.5px;line-height:1.72}
+.lede b{font-weight:600;color:var(--ink)}
 
 /* ---------- 인트로 · 표지 ---------- */
-.hero .band__inner{padding-top:0;padding-bottom:clamp(15px,4vw,24px)}
+.hero .band__inner{
+  padding-top:clamp(16px,3.6vw,26px);
+  padding-bottom:clamp(52px,10vw,80px);
+}
 .masthead{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  padding:9px 0 8px;
+  padding:10px 0 14px;
   border-bottom:1px solid var(--line);
 }
 .brandmark{display:inline-flex;align-items:flex-end;gap:5px;min-width:0}
 .brandmark svg{display:block;flex:none}
 .brandmark__name{
-  margin-left:5px;
-  font-family:var(--font-display);
+  margin-left:6px;
+  font-family:var(--font-logo);
+  font-weight:400;
   font-size:18px;
+  letter-spacing:0;
   line-height:1.1;
   color:var(--ink);
 }
 .masthead__sub{
   flex:none;
-  font-size:9px;
+  font-size:9.5px;
+  font-weight:500;
   letter-spacing:.16em;
   color:var(--ink-2);
   text-transform:uppercase;
 }
-.hero .eyebrow{margin-top:11px}
-
-/* 큰 그림 — 츄츄 캐릭터 + 따뜻한 식판 */
+.hero__label{margin:clamp(30px,7vw,44px) 0 0;text-align:left}
 .hero__stage{
   position:relative;
-  margin:6px auto 0;
-  max-width:400px;
-  padding:6px 4px 0;
-  border-radius:26px;
-  background:radial-gradient(120% 100% at 30% 0%,#F1F6E9 0%,#FBF7EF 58%,#F8EFDD 100%);
-  overflow:hidden;
+  margin:clamp(18px,4.2vw,30px) auto 0;
+  max-width:396px;
+  padding:0;
+  background:none;
+  overflow:visible;
 }
 .hero__stage svg{display:block;width:100%;height:auto}
-.hero__chips{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:5px;
-  margin:6px 0 0;
-}
-.pchip{
-  display:inline-flex;
-  align-items:center;
-  gap:3px;
-  padding:4px 10px 5px;
-  border-radius:999px;
-  background:var(--paper);
-  border:1px solid var(--line);
-  font-size:11.5px;
-  font-weight:500;
-  color:var(--ink-2);
-  line-height:1.3;
-  white-space:nowrap;
-}
-.pchip b{font-weight:700;color:var(--olive-deep)}
-.pchip--butter{background:var(--butter);border-color:#EFD68F;color:#4A3C15}
-.pchip--butter b{color:#4A3C15}
-.pchip__arrow{font-size:11px;color:var(--olive-deep);font-weight:700}
-.hero h1{margin-top:11px}
+.hero h1{margin-top:14px}
 .display__soft{color:var(--olive-deep)}
 .hero__lead{
-  margin:8px 0 0;
-  font-size:13.5px;
-  line-height:1.6;
+  margin:18px 0 0;
+  font-size:15.5px;
+  line-height:1.78;
   color:var(--ink-2);
   word-break:keep-all;
-}
-.hero__ask{
-  margin:5px 0 0;
-  text-wrap:balance;
-  font-size:15px;
-  line-height:1.55;
-  font-weight:700;
-  color:var(--ink);
-  word-break:keep-all;
-}
-/* 1초 스캔 표식 — 지나가며 눈에 남는 한 곳에만 버터 형광펜을 칠합니다 */
-.hero__ask strong{
-  font-weight:700;
-  color:#39462B;
-  background:linear-gradient(transparent 32%,#F6DD9B 32%,#F6DD9B 96%,transparent 96%);
-  padding:0 4px;
-  border-radius:3px;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
-}
-/* 제목 속 핵심 구절 — 글자 아래쪽만 덮는 얇은 형광펜 */
-.mark-head{
-  color:var(--olive-deep);
-  background:linear-gradient(transparent 60%,#F6DD9B 60%,#F6DD9B 96%,transparent 96%);
-  padding:0 4px 2px;
-  border-radius:3px;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
+  text-wrap:pretty;
 }
 
-/* 문제 인지 — 짙은 올리브 밴드 */
-.scenes{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+/* ---------- 문제 인지 ---------- */
+.scenes{list-style:none;margin:0;padding:0}
 .scene{
   display:grid;
-  grid-template-columns:40px 1fr;
-  gap:10px;
-  align-items:center;
-  padding:5px 10px 6px;
-  border-radius:16px;
-  background:rgba(251,247,239,.08);
+  grid-template-columns:44px 1fr;
+  gap:16px;
+  align-items:start;
+  padding:22px 0;
 }
+.scene + .scene{border-top:1px solid var(--line-soft)}
+.scene:first-child{padding-top:4px}
+.scene:last-child{padding-bottom:2px}
 .scene__ic{
-  width:40px;height:40px;
-  border-radius:12px;
-  background:var(--butter);
+  width:44px;height:44px;
+  border-radius:14px;
+  background:var(--cream-2);
   display:grid;place-items:center;
 }
-.scene__ic svg{display:block;width:25px;height:25px}
+.scene__ic svg{display:block;width:23px;height:23px}
 .scenes__key{
-  font-size:16.5px;
-  line-height:1.3;
-  letter-spacing:0;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-0.015em;
   margin:0;
-  color:var(--cream);
+  color:var(--ink);
 }
 .scenes__desc{
-  margin:1px 0 0;
-  font-size:12px;
-  line-height:1.5;
-  color:#E9E3D3;
+  margin:7px 0 0;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--ink-2);
   word-break:keep-all;
 }
 .punch{
-  margin:10px 0 0;
-  font-size:clamp(16px,4.4vw,21px);
-  line-height:1.55;
-  letter-spacing:-.005em;
-  color:var(--cream);
+  margin:clamp(28px,6vw,40px) 0 0;
+  font-size:clamp(17px,4.4vw,21px);
+  font-weight:600;
+  line-height:1.6;
+  letter-spacing:-0.015em;
+  color:var(--ink);
   word-break:keep-all;
 }
-.punch strong{
-  font-weight:700;
-  color:#39462B;
-  background:var(--butter);
-  padding:1px 7px 2px;
-  border-radius:4px;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
-}
+.punch strong{font-weight:700;color:var(--olive-deep)}
 
-/* 해결책 — 앱 미리보기 + 두 카드 + 실적 */
-.duo{display:grid;gap:8px;margin:10px 0 0}
+/* ---------- 해결책 ---------- */
+.duo{display:grid;gap:16px;margin:clamp(26px,5.4vw,36px) 0 0}
 .card{
   background:var(--paper);
-  border:0;
-  border-radius:20px;
-  padding:10px 12px 11px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-card);
+  box-shadow:0 1px 2px rgba(35,33,42,.04),0 16px 34px -26px rgba(35,33,42,.28);
+  padding:clamp(20px,5vw,26px);
 }
+.card--block{padding:clamp(22px,5.4vw,30px)}
 .card__role{
-  display:inline-block;
+  display:block;
   margin:0;
-  padding:2px 9px 3px;
-  border-radius:999px;
-  background:var(--chip);
-  color:var(--olive-band);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:.02em;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:0;
+  color:var(--olive-deep);
   line-height:1.5;
 }
-.card--app .card__role{background:var(--butter);color:#4A3C15}
 .card h3{
   font-size:19px;
-  letter-spacing:-.01em;
-  margin:5px 0 0;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  margin:8px 0 0;
   color:var(--ink);
 }
-.card__desc{margin:2px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
-.card--class{display:flex;gap:10px;align-items:center;padding:10px 13px 11px}
+.card__desc{margin:10px 0 0;font-size:14px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+.card--class{display:flex;gap:16px;align-items:flex-start}
 .card--class .card__ic{
   flex:none;
-  width:42px;height:42px;
-  border-radius:13px;
-  background:var(--sage);
+  width:44px;height:44px;
+  border-radius:14px;
+  background:var(--cream-2);
   display:grid;place-items:center;
 }
-.card--class .card__ic svg{display:block;width:24px;height:24px}
-.card--class h3{margin:2px 0 0}
+.card--class .card__ic svg{display:block;width:23px;height:23px}
+.card--class h3{margin:6px 0 0}
+.card__meta{
+  width:100%;
+  margin:18px 0 0;
+  padding-top:14px;
+  border-top:1px solid var(--line-soft);
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+}
 
-/* 츄츄로그 앱 화면 축소판 */
-.appmock{margin-top:6px;border-radius:16px;background:#F3EDDE;padding:7px}
+/* 츄츄로그 앱 화면 축소판 — 실제 화면처럼 상단 바 + 쪽지 + 지도 */
+.appmock{
+  margin-top:18px;
+  border-radius:18px;
+  background:var(--cream-2);
+  border:1px solid var(--line-soft);
+  padding:12px 12px 14px;
+}
+.appmock__bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:2px 2px 11px;
+  margin-bottom:12px;
+  border-bottom:1px solid var(--line-soft);
+}
+.appmock__logo{
+  flex:none;
+  width:22px;height:22px;
+  border-radius:8px;
+  background:var(--paper);
+  display:grid;place-items:center;
+}
+.appmock__logo svg{display:block}
+.appmock__name{font-size:11.5px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
+.appmock__date{margin-left:auto;font-size:10.5px;font-weight:500;letter-spacing:.06em;color:var(--ink-2)}
 .bubble{
   position:relative;
   background:var(--paper);
-  border-radius:14px 14px 14px 4px;
-  padding:7px 9px 8px;
+  border-radius:14px 14px 14px 5px;
+  padding:14px 16px 15px;
 }
 .bubble__who{
-  display:inline-block;
-  padding:1px 7px 2px;
-  border-radius:999px;
-  background:var(--butter);
-  color:#4A3C15;
-  font-size:9.5px;
-  font-weight:700;
-  letter-spacing:.01em;
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--olive-deep);
 }
-.bubble__say{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
-.tagmap{margin-top:6px}
-.tagmap__label{display:block;font-size:9.5px;font-weight:700;letter-spacing:.07em;color:var(--olive-deep)}
-.tagmap ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:3px}
+.bubble__say{margin:8px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink);word-break:keep-all}
+.tagmap{margin-top:16px}
+.tagmap__label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink-2)}
+.tagmap ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
 .tag{
   display:inline-flex;
   align-items:center;
-  gap:4px;
-  padding:2.5px 7px 3.5px;
+  gap:6px;
+  padding:6px 11px 7px;
   border-radius:999px;
   background:var(--paper);
-  font-size:10px;
+  border:1px solid var(--line-soft);
+  font-size:12px;
   font-weight:500;
   color:var(--ink);
   line-height:1.3;
   white-space:nowrap;
 }
-.tag i{width:6px;height:6px;border-radius:50%;background:var(--olive);display:block}
-.tag.is-care{background:#FCF4E7;border:1px dashed #D8B486}
-.tag.is-care i{background:#C0803F}
+.tag i{width:5px;height:5px;border-radius:50%;background:var(--olive);display:block}
+.tag.is-care{border-style:dashed;border-color:#E3D5BE;background:#FCF7EC}
+.tag.is-care i{background:#B98F5C}
 
-.figures{display:flex;gap:8px;margin:8px 0 0}
-.figure{flex:1 1 0;min-width:0;background:var(--paper);border-radius:14px;padding:6px 10px 7px}
-.figure__num{
-  display:inline-block;
-  font-family:var(--font-display);
-  font-size:clamp(21px,5.8vw,28px);
-  line-height:1.12;
-  letter-spacing:-.02em;
-  color:#3A4729;
-  background:linear-gradient(transparent 74%,#F6DD9B 74%,#F6DD9B 98%,transparent 98%);
-}
-.figure__label{display:block;margin-top:1px;font-size:10px;line-height:1.4;color:var(--ink-2);word-break:keep-all}
-
-/* 행동 유도 — 버터 밴드 */
+/* ---------- 행동 유도 ---------- */
+.action .band__inner{padding-bottom:clamp(64px,12vw,96px)}
 .cta{
   width:100%;
   max-width:420px;
-  margin-top:11px;
+  margin-top:clamp(26px,5.4vw,34px);
   border:0;
   border-radius:999px;
   background:var(--olive-deep);
   color:#fff;
   font-family:var(--font-body);
-  font-size:16px;
-  font-weight:700;
-  letter-spacing:-.01em;
-  padding:17px 22px;
-  min-height:56px;
+  font-size:16.5px;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  line-height:1.4;
+  padding:17px 24px;
+  min-height:58px;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:9px;
+  gap:10px;
   cursor:pointer;
-  transition:background .18s ease,transform .18s ease;
+  box-shadow:0 16px 30px -18px rgba(79,95,58,.62);
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
 }
-.cta:hover{background:var(--olive-band)}
+.cta:hover{background:var(--olive-dark);box-shadow:0 20px 34px -18px rgba(79,95,58,.68)}
 .cta:active{transform:translateY(1px)}
 .cta svg{width:17px;height:17px;flex:none}
 .cta span{word-break:keep-all;text-wrap:balance}
 .cta[disabled]{opacity:.6;cursor:default}
-.fineprint{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:#6E5A28}
+.fineprint{
+  margin:16px 0 0;
+  font-size:12.5px;
+  line-height:1.7;
+  color:var(--ink-2);
+  max-width:420px;
+}
 .textlink{
   display:block;
-  margin-top:14px;
+  margin-top:20px;
   padding:6px 0;
   border:0;
   background:none;
-  font-size:12px;
+  font-size:13px;
   color:var(--ink-2);
   font-weight:500;
   text-decoration:underline;
-  text-decoration-color:rgba(126,145,96,.75);
+  text-decoration-color:rgba(94,91,102,.5);
   text-decoration-thickness:1px;
   text-underline-offset:4px;
   cursor:pointer;
@@ -446,35 +420,35 @@ a{color:inherit}
 .textlink:hover{color:var(--ink);text-decoration-color:var(--olive-deep)}
 
 /* ---------- 질문 ---------- */
-.quiz .band__inner{padding-top:18px;padding-bottom:56px}
-.quiztop{display:flex;align-items:center;gap:12px}
+.quiz .band__inner{padding-top:clamp(20px,4vw,30px);padding-bottom:clamp(56px,10vw,80px)}
+.quiztop{display:flex;align-items:center;gap:14px}
 .iconbtn{
   flex:none;
-  width:40px;height:40px;
-  border:0;
+  width:42px;height:42px;
+  border:1px solid var(--line);
   border-radius:14px;
   background:var(--paper);
   color:var(--ink);
   display:grid;place-items:center;
   cursor:pointer;
-  transition:background .16s ease;
+  transition:background .16s ease,border-color .16s ease;
 }
-.iconbtn:hover{background:var(--chip)}
+.iconbtn:hover{background:var(--cream-2);border-color:#E1D8C6}
 .iconbtn svg{width:16px;height:16px}
 .quiztop__meta{flex:1;min-width:0}
-.partline{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:11px;line-height:1.2;color:var(--ink-2);white-space:nowrap;overflow:hidden}
-.partline__num{flex:none;font-weight:700;letter-spacing:.02em;color:var(--olive-deep)}
+.partline{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:12px;line-height:1.3;color:var(--ink-2);white-space:nowrap;overflow:hidden}
+.partline__num{flex:none;font-weight:600;letter-spacing:.02em;color:var(--olive-deep)}
 .partline__name{font-weight:500;overflow:hidden;text-overflow:ellipsis}
-.partsteps{display:flex;gap:4px;flex:none}
-.partsteps span{width:14px;height:3px;border-radius:99px;background:#E4DAC6;transition:background .3s ease}
-.partsteps span.is-on{background:#C9BFA8}
+.partsteps{display:flex;gap:5px;flex:none}
+.partsteps span{width:14px;height:3px;border-radius:99px;background:#E7DFCD;transition:background .3s ease}
+.partsteps span.is-on{background:#D3C8B0}
 .partsteps span.is-now{background:var(--olive)}
-.progress{height:6px;border-radius:99px;background:var(--track)}
-.progress__fill{display:block;height:6px;border-radius:99px;width:10%;background:var(--olive);transition:width .45s cubic-bezier(.22,.61,.36,1)}
-.progress__label{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:50px;text-align:right}
+.progress{height:5px;border-radius:99px;background:var(--track);overflow:hidden}
+.progress__fill{display:block;height:5px;border-radius:99px;width:10%;background:var(--olive);transition:width .45s cubic-bezier(.22,.61,.36,1)}
+.progress__label{flex:none;font-size:13px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
 
 .qcard{
-  margin-top:clamp(26px,7vw,40px);
+  margin-top:clamp(34px,8vw,56px);
   min-height:420px;
   display:flex;
   flex-direction:column;
@@ -485,253 +459,254 @@ a{color:inherit}
 @keyframes qInNext{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
 @keyframes qInBack{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
 .qnum{
-  display:inline-block;
-  align-self:flex-start;
-  margin:0 0 14px;
-  padding:3px 9px 4px;
-  border-radius:9px;
-  background:var(--chip);
-  color:var(--olive-band);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.08em;
+  display:block;
+  margin:0 0 16px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--olive-deep);
 }
 .qtitle{
-  font-size:clamp(22px,5.8vw,28px);
-  line-height:1.44;
+  font-size:clamp(22px,5.6vw,27px);
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-0.02em;
   margin:0;
 }
-.qhint{margin:12px 0 0;font-size:13.5px;line-height:1.78;color:var(--ink-2);word-break:keep-all}
-.options{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.qhint{margin:14px 0 0;font-size:14px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.options{margin-top:clamp(26px,5.4vw,34px);display:flex;flex-direction:column;gap:12px}
 .option{
   display:flex;
   align-items:flex-start;
-  gap:12px;
+  gap:14px;
   width:100%;
-  min-height:56px;
-  padding:15px 16px;
+  min-height:58px;
+  padding:17px 18px;
   text-align:left;
   background:var(--paper);
-  border:0;
+  border:1px solid var(--line);
   border-radius:16px;
   font-family:inherit;
   font-size:15.5px;
-  line-height:1.6;
-  letter-spacing:-.01em;
+  font-weight:400;
+  line-height:1.65;
+  letter-spacing:-0.01em;
   color:var(--ink);
   cursor:pointer;
-  transition:background .16s ease,box-shadow .16s ease,color .16s ease;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
   word-break:keep-all;
 }
-.option:hover{box-shadow:inset 0 0 0 2px var(--chip)}
-.option:active{background:#FDF9F1}
+.option:hover{border-color:#DFD5C1;background:#FDFBF5}
 .option__mark{
   flex:none;
   width:22px;height:22px;
   margin-top:1px;
   border-radius:50%;
-  background:#F3EDE2;
+  background:var(--cream-2);
   color:var(--ink-2);
-  font-size:10.5px;
-  font-weight:700;
+  font-size:11px;
+  font-weight:600;
   display:grid;place-items:center;
   transition:background .16s ease,color .16s ease;
 }
-.option.is-selected{background:var(--olive-deep);color:#fff;box-shadow:none}
-.option.is-selected .option__mark{background:var(--butter);color:var(--olive-band);font-weight:700}
+.option.is-selected{
+  border-color:var(--olive-deep);
+  box-shadow:inset 0 0 0 1px var(--olive-deep);
+  background:#FBFCF7;
+}
+.option.is-selected .option__mark{background:var(--olive-deep);color:#fff}
 .qfoot{
   margin-top:auto;
-  padding-top:24px;
-  font-size:11.5px;
+  padding-top:28px;
+  font-size:12.5px;
   line-height:1.7;
   color:var(--ink-2);
   display:flex;
   align-items:flex-start;
-  gap:7px;
+  gap:8px;
 }
-.qfoot svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--olive)}
-.lede,.hero__lead,.hero__ask,.scenes__desc,.card__desc,.qtitle,.qhint,.truth__line,.rx__detail,.mission__desc,.next__body,.next__point-desc,.notice__desc{text-wrap:pretty}
+.qfoot svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--olive)}
+.lede,.hero__lead,.scenes__desc,.card__desc,.qtitle,.qhint,.truth__line,.rx__detail,.mission__desc,.next__body,.next__point-desc,.notice__desc{text-wrap:pretty}
 
 /* ---------- 리드 게이트 ---------- */
-.teaser{border-top:1px solid var(--line);padding-top:22px}
+.teaser{padding-top:8px}
 .teaser h2{
-  font-size:clamp(23px,6.2vw,30px);
-  line-height:1.36;
-  margin:12px 0 0;
+  font-size:clamp(23px,6vw,30px);
+  line-height:1.4;
+  margin:14px 0 0;
 }
 .teaser__type{
-  margin-top:20px;
-  padding:16px;
-  border-radius:20px;
-  background:var(--paper);
+  margin-top:clamp(24px,5vw,32px);
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-card);
+  background:var(--cream-2);
   display:flex;
   flex-direction:column;
   align-items:flex-start;
-  gap:9px;
+  gap:12px;
 }
 .teaser__name{
-  font-family:var(--font-display);
-  font-size:clamp(20px,5.4vw,25px);
-  letter-spacing:-.01em;
+  font-size:clamp(20px,5.2vw,24px);
+  font-weight:700;
+  letter-spacing:-0.02em;
   color:var(--ink);
   filter:blur(6px);
-  opacity:.7;
+  opacity:.65;
   user-select:none;
   pointer-events:none;
 }
 .teaser__lock{
   display:inline-flex;
   align-items:center;
-  gap:5px;
-  padding:3px 10px 4px;
-  border-radius:999px;
-  background:var(--chip);
-  color:var(--olive-band);
-  font-size:11.5px;
-  font-weight:700;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:500;
+  color:var(--ink-2);
 }
-.teaser__lock svg{width:12px;height:12px}
-.leadform{margin-top:30px}
-.leadform__head{font-size:21px;letter-spacing:-.01em;margin:0}
-.leadform__sub{margin:6px 0 24px;font-size:12.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
-.field{margin-bottom:18px}
-.field label{display:block;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.teaser__lock svg{width:13px;height:13px}
+.leadform{margin-top:clamp(34px,7vw,48px)}
+.leadform__head{font-size:21px;font-weight:700;letter-spacing:-0.02em;line-height:1.4;margin:0}
+.leadform__sub{margin:10px 0 30px;font-size:14px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+.field{margin-bottom:24px}
+.field label{display:block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--ink)}
 .field label .opt{font-weight:400;color:var(--ink-2)}
-.fieldhint{margin:-1px 0 6px;font-size:11.5px;color:var(--ink-2)}
+.fieldhint{margin:-2px 0 8px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .input,.select{
   width:100%;
-  height:52px;
-  border:1.5px solid transparent;
+  height:54px;
+  border:1px solid var(--line);
   border-radius:14px;
   background:var(--paper);
-  padding:0 14px;
+  padding:0 15px;
   font-family:inherit;
   font-size:16px;
   color:var(--ink);
-  transition:border-color .16s ease;
+  transition:border-color .16s ease,box-shadow .16s ease;
 }
-.input::placeholder{color:#9C9689}
-.input:focus,.select:focus{outline:none;border-color:var(--olive)}
+.input::placeholder{color:#9A9487}
+.input:focus,.select:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px rgba(138,156,108,.16)}
 .select{
   appearance:none;
   -webkit-appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23586839' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235E5B66' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
-  background-position:right 14px center;
-  padding-right:38px;
+  background-position:right 15px center;
+  padding-right:40px;
 }
 .input.is-invalid,.select.is-invalid{box-shadow:0 0 0 1.5px var(--danger) inset}
-.err{display:none;margin-top:7px;font-size:11.5px;font-weight:500;color:var(--danger)}
+.err{display:none;margin-top:8px;font-size:12.5px;font-weight:500;color:var(--danger)}
 .err.is-on{display:block}
-.consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0 4px;font-size:12.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
-.consent input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--olive)}
-.consent strong{font-weight:700;color:var(--ink)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:24px 0 6px;font-size:13px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.consent input{flex:none;width:18px;height:18px;margin:4px 0 0;accent-color:var(--olive)}
+.consent strong{font-weight:600;color:var(--ink)}
 
 /* ---------- 결과 ---------- */
-.result-hero .band__inner{padding-top:clamp(20px,5vw,32px);padding-bottom:clamp(22px,5.4vw,34px)}
+.result-hero .band__inner{padding-top:clamp(22px,5vw,36px);padding-bottom:clamp(12px,3vw,20px)}
 .typecover{
   position:relative;
   background:var(--paper);
-  border-radius:26px;
-  padding:16px 16px 18px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 2px 4px rgba(35,33,42,.04),0 30px 56px -40px rgba(35,33,42,.32);
+  padding:clamp(28px,7vw,38px) clamp(20px,5.4vw,30px) clamp(26px,6vw,34px);
   text-align:center;
   overflow:hidden;
 }
 .typecover__badge{
-  position:absolute;
-  left:13px;top:13px;
-  display:inline-flex;
-  align-items:center;
-  gap:3px;
-  padding:3px 9px 4px;
-  border-radius:999px;
-  background:var(--olive-deep);
-  color:var(--cream);
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:.14em;
-  line-height:1.2;
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.18em;
+  line-height:1.4;
+  color:var(--ink-2);
 }
-.typecover__badge b{font-family:var(--font-display);font-size:11px;letter-spacing:0}
+.typecover__badge b{font-weight:700;letter-spacing:.06em;color:var(--olive-deep)}
 .typecover__art{
-  width:146px;height:146px;
-  margin:2px auto 0;
+  width:150px;height:150px;
+  margin:12px auto 0;
 }
 .typecover__art svg{display:block;width:100%;height:100%}
-.typecover .eyebrow{margin-top:4px;color:var(--olive-deep)}
+.typecover .eyebrow{margin-top:10px;color:var(--olive-deep)}
 .result-hero h2{
-  margin:4px 0 0;
-  font-size:clamp(26px,7.4vw,38px);
-  line-height:1.24;
+  margin:12px 0 0;
+  font-size:clamp(26px,7vw,36px);
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:-0.025em;
   color:var(--ink);
   word-break:keep-all;
 }
-.result-hero__tag{margin:7px 0 0;font-size:13.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.result-hero__tag{margin:14px 0 0;font-size:14.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
 .pullquote{
-  margin:12px 0 0;
-  padding-top:11px;
-  border-top:1px dashed var(--line);
+  margin:22px 0 0;
+  padding-top:20px;
+  border-top:1px solid var(--line-soft);
   font-size:16px;
-  line-height:1.5;
+  font-weight:500;
+  line-height:1.65;
+  letter-spacing:-0.01em;
   color:var(--olive-deep);
   word-break:keep-all;
 }
-.result-hero__hint{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:var(--ink-2)}
+.result-hero__hint{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--ink-2)}
 
 /* 지표 */
-.metrics{margin-top:16px}
+.metrics{margin-top:22px}
 .bars{display:grid;gap:2px}
-.bar{padding:11px 0}
-.bar:first-child{padding-top:0}
+.bar{padding:18px 0}
+.bar:first-child{padding-top:4px}
+.bar + .bar{border-top:1px solid var(--line-soft)}
 .bar__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.bar__name{font-size:12.5px;font-weight:500;color:var(--ink-2)}
-.bar__value{font-family:var(--font-display);font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.bar__value span{font-family:var(--font-body);font-size:11px;margin-left:2px;color:var(--ink-2)}
-.bar__track{margin-top:8px;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
-.bar__fill{display:block;height:6px;border-radius:99px;width:0;background:var(--olive);transition:width .9s cubic-bezier(.22,.61,.36,1)}
-.bar:nth-child(2) .bar__fill{background:var(--mint)}
-.bar:nth-child(3) .bar__fill{background:var(--gold)}
-.bar:nth-child(4) .bar__fill{background:var(--pink)}
-.metrics__hint{margin:12px 0 0;font-size:11px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.bar__name{font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.bar__value{font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.bar__value span{font-size:12px;font-weight:500;margin-left:2px;color:var(--ink-2)}
+.bar__track{margin-top:10px;height:5px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar__fill{display:block;height:5px;border-radius:99px;width:0;background:var(--olive);transition:width .9s cubic-bezier(.22,.61,.36,1)}
+.metrics__hint{margin:18px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
 
 /* 오해 → 진짜 이유 */
 .myth__title{
-  margin:10px 0 0;
-  font-family:var(--font-display);
-  font-size:clamp(17px,4.4vw,21px);
-  line-height:1.55;
-  letter-spacing:-.01em;
+  margin:14px 0 0;
+  font-size:clamp(17px,4.4vw,20px);
+  font-weight:500;
+  line-height:1.65;
+  letter-spacing:-0.015em;
   color:var(--ink-2);
   text-decoration:line-through;
   text-decoration-thickness:1px;
-  text-decoration-color:rgba(46,42,58,.45);
+  text-decoration-color:rgba(35,33,42,.35);
   word-break:keep-all;
 }
 .truth__line{
-  margin:9px 0 0;
-  font-size:clamp(18px,4.8vw,23px);
-  line-height:1.52;
+  margin:14px 0 0;
+  font-size:clamp(18px,4.7vw,22px);
+  font-weight:600;
+  line-height:1.55;
+  letter-spacing:-0.02em;
   color:var(--ink);
   word-break:keep-all;
 }
 
-/* 처방전 — 짙은 올리브 밴드 */
+/* 한 상 */
 .rx__menu{
-  margin:5px 0 0;
-  font-size:clamp(19px,5vw,25px);
-  line-height:1.4;
-  color:var(--cream);
+  margin:14px 0 0;
+  font-size:clamp(19px,4.9vw,24px);
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:-0.02em;
+  color:var(--ink);
   word-break:keep-all;
 }
 .tray{
   display:grid;
   grid-template-columns:1.12fr .88fr;
-  gap:6px;
-  margin:14px 0 0;
-  padding:7px;
-  border-radius:22px;
-  background:#FFFDF8;
-  border:3px solid rgba(251,247,239,.45);
+  gap:8px;
+  margin:22px 0 0;
+  padding:9px;
+  border-radius:20px;
+  background:var(--cream-2);
+  border:1px solid var(--line-soft);
 }
 .tray--3{grid-template-columns:1.12fr .88fr;grid-template-rows:1fr 1fr}
 .tray--3 .tray__slot:first-child{grid-row:1 / span 2}
@@ -740,156 +715,149 @@ a{color:inherit}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:3px;
-  min-height:72px;
-  padding:8px 5px 7px;
+  gap:6px;
+  min-height:78px;
+  padding:12px 6px 10px;
   border-radius:14px;
-  background:#F5EFE0;
+  background:var(--paper);
+  border:1px solid var(--line-soft);
 }
 .tray__slot svg{display:block;width:40px;height:40px}
 .tray__name{
-  font-size:11px;
-  font-weight:700;
-  line-height:1.25;
+  font-size:11.5px;
+  font-weight:600;
+  line-height:1.3;
   color:var(--ink);
   text-align:center;
   word-break:keep-all;
 }
-.rx__detail{margin:12px 0 0;font-size:13.5px;line-height:1.7;color:var(--cream-2);word-break:keep-all}
-.rx__avoid{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(244,238,223,.26)}
-.rx__sub{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--butter)}
-.avoid{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.rx__detail{margin:20px 0 0;font-size:14.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.rx__avoid{margin-top:24px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.rx__sub{margin:0;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--ink-2)}
+.avoid{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .avoid span{
   white-space:nowrap;
-  padding:4px 11px 5px;
+  padding:6px 12px 7px;
   border-radius:999px;
-  background:rgba(251,247,239,.14);
-  border:1px solid rgba(251,247,239,.3);
-  font-size:12px;
-  color:var(--cream);
+  background:var(--cream-2);
+  border:1px solid var(--line-soft);
+  font-size:12.5px;
+  color:var(--ink);
 }
 
 /* 관찰 미션 */
-.missions{list-style:none;margin:16px 0 0;padding:0}
-.mission{display:flex;gap:11px;padding:13px 0;border-top:1px solid var(--line)}
-.mission:last-child{border-bottom:1px solid var(--line)}
+.missions{list-style:none;margin:20px 0 0;padding:0}
+.mission{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--line-soft)}
+.mission:last-child{border-bottom:1px solid var(--line-soft)}
 .mission__num{
   flex:none;
-  width:28px;height:28px;
-  margin-top:1px;
-  border-radius:50%;
-  background:var(--chip);
-  color:var(--olive-band);
-  font-family:var(--font-display);
-  font-size:14px;
-  display:grid;place-items:center;
+  width:20px;
+  margin-top:2px;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--olive-deep);
+  line-height:1.6;
 }
-.mission__title{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);word-break:keep-all}
-.mission__desc{margin:3px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.mission__title{margin:0;font-size:15px;font-weight:600;letter-spacing:-0.015em;line-height:1.55;color:var(--ink);word-break:keep-all}
+.mission__desc{margin:8px 0 0;font-size:14px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
 
-/* 다음 단계 — 살구 밴드 */
-.next .band__inner{padding-bottom:clamp(38px,9vw,58px)}
+/* 다음 단계 */
+.next .band__inner{padding-bottom:clamp(40px,9vw,64px)}
 .next__title{
-  font-size:clamp(22px,5.8vw,28px);
-  line-height:1.36;
-  letter-spacing:-.015em;
-  margin:10px 0 0;
+  font-size:clamp(22px,5.6vw,28px);
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:-0.02em;
+  margin:14px 0 0;
   color:var(--ink);
 }
-.next__body{margin:9px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
-.next__lead{margin:20px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--olive-deep)}
-.next__points{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.next__body{margin:14px 0 0;font-size:14.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.next .card--block{margin-top:clamp(26px,5.4vw,34px)}
+.next__lead{margin:0;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--ink-2)}
+.next__points{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
 .next__points li{
   position:relative;
-  padding:11px 14px 11px 54px;
-  border-radius:16px;
-  background:var(--paper);
+  padding:20px 0 20px 52px;
+  border-top:1px solid var(--line-soft);
 }
+.next__points li:first-child{border-top:0;padding-top:16px}
 .next__point-ic{
   position:absolute;
-  left:12px;top:12px;
-  width:32px;height:32px;
-  border-radius:10px;
-  background:var(--cream);
+  left:0;top:20px;
+  width:36px;height:36px;
+  border-radius:11px;
+  background:var(--cream-2);
   display:grid;place-items:center;
 }
+.next__points li:first-child .next__point-ic{top:16px}
 .next__point-ic svg{display:block}
-.next__point-title{display:block;font-family:var(--font-display);font-size:16px;letter-spacing:-.01em;color:var(--ink)}
-.next__point-meta{display:inline-block;margin-top:3px;padding:1px 7px 2px;border-radius:999px;background:var(--chip);font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--olive-band)}
-.next__point-desc{display:block;margin-top:4px;font-size:12px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.next__point-title{display:block;font-size:15px;font-weight:600;letter-spacing:-0.015em;color:var(--ink);line-height:1.5}
+.next__point-meta{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--olive-deep)}
+.next__point-desc{display:block;margin-top:8px;font-size:13.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
 .brandcta{
   display:flex;
   align-items:center;
-  gap:11px;
-  margin-top:20px;
-  padding:13px;
-  border-radius:18px;
-  background:var(--paper);
+  gap:14px;
+  margin-top:8px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
   text-decoration:none;
   color:var(--ink);
-  transition:transform .18s ease;
 }
-.brandcta:hover{transform:translateY(-1px)}
-.brandcta__mark{flex:none;width:36px;height:36px;border-radius:11px;background:var(--cream);display:grid;place-items:center;line-height:0}
+.brandcta__mark{flex:none;width:36px;height:36px;border-radius:11px;background:var(--cream-2);display:grid;place-items:center;line-height:0}
 .brandcta__mark svg{display:block}
 .brandcta__txt{flex:1;min-width:0}
-.brandcta__title{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
-.brandcta__sub{display:block;margin-top:1px;font-size:9.5px;letter-spacing:.12em;color:var(--ink-2)}
-.brandcta__arrow{
-  flex:none;
-  width:32px;height:32px;
-  border-radius:50%;
-  background:var(--olive-deep);
-  color:#fff;
-  font-size:14px;
-  line-height:1;
-  display:grid;place-items:center;
-}
+.brandcta__title{display:block;font-size:14.5px;font-weight:600;letter-spacing:-0.015em;line-height:1.5;word-break:keep-all}
+.brandcta__sub{display:block;margin-top:3px;font-size:11px;letter-spacing:.06em;color:var(--ink-2)}
+.brandcta__arrow{flex:none;font-size:15px;color:var(--olive-deep)}
 
 .notice{
   display:flex;
-  gap:9px;
+  gap:12px;
   align-items:flex-start;
-  margin-top:18px;
-  padding:11px 13px;
-  border-radius:15px;
-  background:#E3F2EA;
+  margin-top:24px;
+  padding:18px 20px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--cream-2);
 }
-.notice svg{width:14px;height:14px;flex:none;margin-top:3px;color:#3F8A69}
-.notice__title{margin:0;font-size:12px;font-weight:700;color:var(--ink)}
-.notice__desc{margin:2px 0 0;font-size:11px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
-.result-actions{margin-top:16px}
+.notice svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--olive-deep)}
+.notice__title{margin:0;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.5}
+.notice__desc{margin:5px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
+.result-actions{margin-top:24px}
 .ghostbtn{
-  border:0;
-  background:none;
-  padding:6px 0;
-  font-size:12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--paper);
+  padding:12px 20px;
+  font-family:inherit;
+  font-size:13.5px;
   font-weight:500;
+  line-height:1.4;
   color:var(--ink-2);
-  text-decoration:underline;
-  text-decoration-color:rgba(126,145,96,.75);
-  text-decoration-thickness:1px;
-  text-underline-offset:4px;
   cursor:pointer;
+  transition:border-color .16s ease,color .16s ease;
 }
-.ghostbtn:hover{color:var(--ink);text-decoration-color:var(--olive-deep)}
-.foot{margin-top:22px;font-size:10.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
-.foot strong{font-weight:700;color:var(--ink)}
-.foot__safety{display:block;margin-top:5px;color:var(--danger);font-weight:500}
+.ghostbtn:hover{color:var(--ink);border-color:#DFD5C1}
+.foot{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.foot strong{font-weight:600;color:var(--ink)}
+.foot__safety{display:block;margin-top:6px;color:#A8443C;font-weight:500}
 
 @media (min-width:560px){
-  .band__inner{padding-left:30px;padding-right:30px}
-  .duo{grid-template-columns:1.4fr 1fr;gap:11px}
-  .figures{gap:10px}
+  .band__inner{padding-left:32px;padding-right:32px}
+  .duo{grid-template-columns:1.32fr 1fr;gap:18px;align-items:stretch}
+  /* 두 카드 높이를 맞추고, 클래스 카드는 내용을 가운데에 둡니다 */
+  .card--class{flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
 }
 @media (min-width:900px){
-  :root{--measure:700px}
-  .band__inner{padding-top:56px;padding-bottom:56px}
-  .hero .band__inner{padding-top:0;padding-bottom:44px}
-  .quiz .band__inner{padding-top:26px}
-  .band__inner--tight{padding-top:40px;padding-bottom:40px}
-  .hero__lead,.lede{font-size:15px}
-  .hero__stage{max-width:440px;margin-left:0;margin-right:auto}
+  :root{--measure:720px}
+  .band__inner{padding-top:96px;padding-bottom:96px}
+  .hero .band__inner{padding-top:24px;padding-bottom:96px}
+  .quiz .band__inner{padding-top:30px}
+  .band__inner--tight{padding-top:64px;padding-bottom:64px}
+  .hero__lead,.lede{font-size:16px}
+  .hero__stage{max-width:430px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important}
@@ -903,7 +871,7 @@ a{color:inherit}
 <section class="screen is-active" id="screen-intro" aria-labelledby="intro-title">
 
   <!-- 표지 -->
-  <section class="band band--paper hero">
+  <section class="band hero">
     <div class="band__inner">
       <header class="masthead">
         <span class="brandmark">
@@ -914,8 +882,6 @@ a{color:inherit}
         </span>
         <span class="masthead__sub">chewchewlog</span>
       </header>
-
-      <p class="eyebrow">츄츄클래스 × 츄츄로그</p>
 
       <div class="hero__stage">
         <svg viewBox="0 0 340 212" role="img" aria-label="웃고 있는 츄츄 캐릭터 옆에 밥·구운 고기·채소·과일이 담긴 아이 식판이 놓여 있어요">
@@ -980,70 +946,71 @@ a{color:inherit}
         </svg>
       </div>
 
-      <div class="hero__chips">
-        <span class="pchip"><b>1분</b> 테스트</span>
-        <span class="pchip__arrow" aria-hidden="true">→</span>
-        <span class="pchip pchip--butter">오늘 밤 <b>맞춤 한 상</b> 처방전</span>
-      </div>
-
+      <p class="eyebrow hero__label">츄츄클래스 × 츄츄로그</p>
       <h1 class="display rise" id="intro-title" tabindex="-1">오늘도 밥상 앞에서<br /><span class="display__soft">실랑이하다 하루가 끝났나요?</span></h1>
-      <p class="hero__lead rise rise--2">잠든 아이 얼굴 보며 또 미안해지는 밤.</p>
-      <p class="hero__ask rise rise--2">그건 고집이 아니라, <strong>몸이 신호를 보내고 있는 거라면요?</strong></p>
+      <p class="hero__lead rise rise--2">잠든 아이 얼굴 보며 또 미안해지는 밤. 그건 고집이 아니라, 몸이 신호를 보내고 있는 거라면요.</p>
     </div>
   </section>
 
   <!-- 문제 인지 -->
-  <section class="band band--olive band--round-top band--round-bottom" id="story-problem">
+  <section class="band band--rule" id="story-problem">
     <div class="band__inner">
-      <p class="eyebrow">당연하게 해 온 것들이</p>
-      <h2 class="headline">오히려 아이 입맛을 닫게 만듭니다</h2>
+      <p class="eyebrow">지금의 밥상</p>
+      <h2 class="headline">당연하게 해 온 것들이<br />오히려 아이 입맛을 닫게 만듭니다</h2>
 
-      <ul class="scenes">
-        <li class="scene">
-          <span class="scene__ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="11" cy="6.5" rx="3.6" ry="4.4"/><path d="M11 10.9V21"/><path d="M17.5 15.5c1.8 0 3 1.4 3 3.2"/><path d="M20.5 15.5c-1.8 0-3 1.4-3 3.2"/></svg>
-          </span>
-          <div>
-            <p class="scenes__key">“한 숟가락만 더”</p>
-            <p class="scenes__desc">싫다는 얼굴에 한 숟가락 더. 밥상이 매일 전쟁이 됩니다.</p>
-          </div>
-        </li>
-        <li class="scene">
-          <span class="scene__ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4.4"/><path d="M7.5 6h.01M10.5 6h.01M8 9h2"/><path d="M3.5 15h13a6.5 6.5 0 0 1-13 0Z"/><path d="M17.5 13.5 21 17M21 13.5 17.5 17"/></svg>
-          </span>
-          <div>
-            <p class="scenes__key">“밥 다 먹어야 간식”</p>
-            <p class="scenes__desc">간식은 막고 밥만 재촉하면, 밥이 숙제가 됩니다.</p>
-          </div>
-        </li>
-        <li class="scene">
-          <span class="scene__ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="12" height="17" rx="2.4"/><path d="M9 3.5h4v2.6H9z"/><path d="M8.5 10h5M8.5 13.4h5M8.5 16.8h2.6"/><path d="M18 8.5c1.6 1 2.6 2.8 2.6 4.8"/></svg>
-          </span>
-          <div>
-            <p class="scenes__key">“옆집 아이 식단표”</p>
-            <p class="scenes__desc">잘 먹는 아이 식단도 우리 아이 몸엔 안 맞을 수 있어요.</p>
-          </div>
-        </li>
-      </ul>
+      <div class="card card--block">
+        <ul class="scenes">
+          <li class="scene">
+            <span class="scene__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="11" cy="6.5" rx="3.6" ry="4.4"/><path d="M11 10.9V21"/><path d="M17.5 15.5c1.8 0 3 1.4 3 3.2"/><path d="M20.5 15.5c-1.8 0-3 1.4-3 3.2"/></svg>
+            </span>
+            <div>
+              <p class="scenes__key">한 숟가락만 더</p>
+              <p class="scenes__desc">싫다는 얼굴에 한 숟가락 더. 밥상이 매일 전쟁이 됩니다.</p>
+            </div>
+          </li>
+          <li class="scene">
+            <span class="scene__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4.4"/><path d="M7.5 6h.01M10.5 6h.01M8 9h2"/><path d="M3.5 15h13a6.5 6.5 0 0 1-13 0Z"/><path d="M17.5 13.5 21 17M21 13.5 17.5 17"/></svg>
+            </span>
+            <div>
+              <p class="scenes__key">밥 다 먹어야 간식</p>
+              <p class="scenes__desc">간식은 막고 밥만 재촉하면, 밥이 숙제가 됩니다.</p>
+            </div>
+          </li>
+          <li class="scene">
+            <span class="scene__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="12" height="17" rx="2.4"/><path d="M9 3.5h4v2.6H9z"/><path d="M8.5 10h5M8.5 13.4h5M8.5 16.8h2.6"/><path d="M18 8.5c1.6 1 2.6 2.8 2.6 4.8"/></svg>
+            </span>
+            <div>
+              <p class="scenes__key">옆집 아이 식단표</p>
+              <p class="scenes__desc">잘 먹는 아이 식단도 우리 아이 몸엔 안 맞을 수 있어요.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
 
       <p class="punch">편식은 고쳐야 할 버릇이 아닙니다. <strong>몸의 1차 파수꾼입니다.</strong></p>
     </div>
   </section>
 
   <!-- 해결책 -->
-  <section class="band band--paper" id="story-solution">
+  <section class="band band--rule" id="story-solution">
     <div class="band__inner">
       <p class="eyebrow">그래서, 우리가 보는 것</p>
-      <h2 class="headline">100명의 아이면,<br /><span class="display__soft mark-head">100개의 몸</span></h2>
-      <p class="lede lede--tight">성인 <b>70명 이상</b>을 <b>10~30kg</b> 넘게 감량시킨 원리 그대로.</p>
+      <h2 class="headline">100명의 아이면,<br /><span class="display__soft">100개의 몸</span></h2>
+      <p class="lede lede--tight">굶기지 않고 성인 <b>70명 이상</b>을 <b>10~30kg</b> 넘게 감량시킨 원리 그대로.</p>
 
       <div class="duo">
         <article class="card card--app">
           <p class="card__role">패턴을 찾아주는 기록 앱</p>
           <h3>츄츄로그</h3>
           <div class="appmock" aria-label="츄츄로그 앱 화면 미리보기">
+            <div class="appmock__bar">
+              <span class="appmock__logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="15" height="15"><path d="M8 18 Q20 4 32 18 Z" fill="#fff"/><path d="M4 18 H36 Q34 34 20 34 Q6 34 4 18 Z" fill="#7e9160"/><rect x="14" y="33" width="12" height="4" rx="2" fill="#7e9160"/></svg></span>
+              <span class="appmock__name">츄츄로그</span>
+              <span class="appmock__date">오늘</span>
+            </div>
             <div class="bubble">
               <span class="bubble__who">오늘의 츄츄 쪽지</span>
               <p class="bubble__say">어제 브로콜리 뒤 트림 한 번. 오늘은 부드러운 채소로 가 볼까요?</p>
@@ -1063,31 +1030,21 @@ a{color:inherit}
 
         <article class="card card--class">
           <span class="card__ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.2"/><path d="M15.5 11.2l5.2-2.9v7.4l-5.2-2.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.2"/><path d="M15.5 11.2l5.2-2.9v7.4l-5.2-2.9z"/></svg>
           </span>
           <div>
             <p class="card__role">원리를 배우는 줌클래스</p>
             <h3>츄츄클래스</h3>
             <p class="card__desc">아이 몸의 신호를 읽는 법을 함께 익혀요.</p>
+            <p class="card__meta">1·2차 줌클래스</p>
           </div>
         </article>
-      </div>
-
-      <div class="figures">
-        <div class="figure">
-          <span class="figure__num">70명+</span>
-          <span class="figure__label">성인 감량 사례</span>
-        </div>
-        <div class="figure">
-          <span class="figure__num">10~30kg+</span>
-          <span class="figure__label">굶기·억지 운동 없이</span>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- 행동 유도 -->
-  <section class="band band--butter band--round-top" id="story-action">
+  <section class="band band--rule action" id="story-action">
     <div class="band__inner">
       <p class="eyebrow">이제, 우리 아이 차례</p>
       <h2 class="headline">먼저, 우리 아이가<br />어떤 유형인지 볼까요?</h2>
@@ -1097,7 +1054,7 @@ a{color:inherit}
         <span>1분 만에 우리 아이 식사 유형 찾기</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
-      <p class="fineprint">무료 · 약 1분 소요 · 의학적 진단이 아닌 관찰용 가이드입니다</p>
+      <p class="fineprint">무료 · 약 1분 · 의학적 진단이 아닌 관찰용 가이드입니다</p>
       <button class="textlink" id="btn-resume" type="button" hidden>지난번에 본 결과 다시 보기</button>
     </div>
   </section>
@@ -1105,7 +1062,7 @@ a{color:inherit}
 
 <!-- ============ 2. 질문 ============ -->
 <section class="screen" id="screen-quiz" aria-labelledby="q-title">
-  <div class="band band--paper quiz">
+  <div class="band quiz">
     <div class="band__inner">
       <div class="quiztop">
         <button class="iconbtn" id="btn-back" type="button" aria-label="이전 질문으로">
@@ -1142,7 +1099,7 @@ a{color:inherit}
 
 <!-- ============ 3. 리드 게이트 ============ -->
 <section class="screen" id="screen-gate" aria-labelledby="gate-title">
-  <div class="band band--paper">
+  <div class="band">
     <div class="band__inner">
       <div class="teaser">
         <p class="eyebrow">분석 완료</p>
@@ -1205,7 +1162,7 @@ a{color:inherit}
 <!-- ============ 4. 결과 ============ -->
 <section class="screen" id="screen-result" aria-labelledby="result-title">
 
-  <section class="band band--olive band--round-bottom result-hero">
+  <section class="band result-hero">
     <div class="band__inner">
       <article class="typecover">
         <span class="typecover__badge" aria-hidden="true">TYPE <b id="result-letter">A</b></span>
@@ -1221,40 +1178,43 @@ a{color:inherit}
 
   <div id="result-body"></div>
 
-  <section class="band band--apricot band--round-top next" id="result-next" aria-labelledby="next-title">
+  <section class="band band--rule next" id="result-next" aria-labelledby="next-title">
     <div class="band__inner">
       <p class="eyebrow">다음 단계</p>
       <h2 class="next__title" id="next-title">오늘 한 줄이면 충분해요</h2>
       <p class="next__body">미션 3가지를 츄츄로그에 하루 한 줄씩 남기면, 아이 몸의 신호가 눈에 보입니다.</p>
-      <p class="next__lead">츄츄로그는 이렇게 도와줘요</p>
-      <ul class="next__points">
-        <li>
-          <span class="next__point-ic" aria-hidden="true"><svg viewBox="0 0 40 40" width="21" height="21"><rect x="3" y="11" width="34" height="24" rx="6" fill="#7E9160"/><rect x="13" y="6" width="14" height="8" rx="3" fill="#7E9160"/><circle cx="20" cy="23" r="8" fill="#fff"/><circle cx="20" cy="23" r="4.5" fill="#7E9160"/><circle cx="31" cy="16" r="1.8" fill="#fff"/></svg></span>
-          <span class="next__point-title">식사 &amp; 몸 반응 기록</span>
-          <span class="next__point-meta">매일 1분</span>
-          <span class="next__point-desc">아침·저녁과 변·트림을 가볍게 남겨요.</span>
-        </li>
-        <li>
-          <span class="next__point-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="19" height="19"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0 Z" fill="#F3C24F"/></svg></span>
-          <span class="next__point-title">오늘의 츄츄 쪽지</span>
-          <span class="next__point-meta">AI가 짚어 주는 패턴</span>
-          <span class="next__point-desc">쌓인 기록에서 놓친 패턴을 짚어 줘요.</span>
-        </li>
-        <li>
-          <span class="next__point-ic" aria-hidden="true"><svg viewBox="0 0 40 40" width="20" height="20"><rect x="16" y="20" width="8" height="18" rx="3" fill="#9CC66B"/><circle cx="12" cy="18" r="9" fill="#3F9B5A"/><circle cx="28" cy="18" r="9" fill="#3F9B5A"/><circle cx="20" cy="11" r="10" fill="#4CAF68"/></svg></span>
-          <span class="next__point-title">우리 아이 츄츄지도</span>
-          <span class="next__point-meta">맞는 음식 지도</span>
-          <span class="next__point-desc">맞는 음식과 부담되는 음식이 한눈에.</span>
-        </li>
-      </ul>
-      <a class="brandcta" href="https://chewchewlog.com/" target="_blank" rel="noopener">
-        <span class="brandcta__mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="27" height="27"><path d="M8 18 Q20 4 32 18 Z" fill="#fff"/><path d="M4 18 H36 Q34 34 20 34 Q6 34 4 18 Z" fill="#7e9160"/><rect x="14" y="33" width="12" height="4" rx="2" fill="#7e9160"/></svg></span>
-        <span class="brandcta__txt">
-          <span class="brandcta__title">츄츄로그에서 기록 시작하기</span>
-          <span class="brandcta__sub">chewchewlog.com</span>
-        </span>
-        <span class="brandcta__arrow" aria-hidden="true">→</span>
-      </a>
+
+      <div class="card card--block">
+        <p class="next__lead">츄츄로그는 이렇게 도와줘요</p>
+        <ul class="next__points">
+          <li>
+            <span class="next__point-ic" aria-hidden="true"><svg viewBox="0 0 40 40" width="21" height="21"><rect x="3" y="11" width="34" height="24" rx="6" fill="#7E9160"/><rect x="13" y="6" width="14" height="8" rx="3" fill="#7E9160"/><circle cx="20" cy="23" r="8" fill="#fff"/><circle cx="20" cy="23" r="4.5" fill="#7E9160"/><circle cx="31" cy="16" r="1.8" fill="#fff"/></svg></span>
+            <span class="next__point-title">식사 &amp; 몸 반응 기록</span>
+            <span class="next__point-meta">매일 1분</span>
+            <span class="next__point-desc">아침·저녁과 변·트림을 가볍게 남겨요.</span>
+          </li>
+          <li>
+            <span class="next__point-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="19" height="19"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0 Z" fill="#C7A94E"/></svg></span>
+            <span class="next__point-title">오늘의 츄츄 쪽지</span>
+            <span class="next__point-meta">AI가 짚어 주는 패턴</span>
+            <span class="next__point-desc">쌓인 기록에서 놓친 패턴을 짚어 줘요.</span>
+          </li>
+          <li>
+            <span class="next__point-ic" aria-hidden="true"><svg viewBox="0 0 40 40" width="20" height="20"><rect x="16" y="20" width="8" height="18" rx="3" fill="#9CC66B"/><circle cx="12" cy="18" r="9" fill="#5E8F52"/><circle cx="28" cy="18" r="9" fill="#5E8F52"/><circle cx="20" cy="11" r="10" fill="#6DA05C"/></svg></span>
+            <span class="next__point-title">우리 아이 츄츄지도</span>
+            <span class="next__point-meta">맞는 음식 지도</span>
+            <span class="next__point-desc">맞는 음식과 부담되는 음식이 한눈에.</span>
+          </li>
+        </ul>
+        <a class="brandcta" href="https://chewchewlog.com/" target="_blank" rel="noopener">
+          <span class="brandcta__mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="27" height="27"><path d="M8 18 Q20 4 32 18 Z" fill="#fff"/><path d="M4 18 H36 Q34 34 20 34 Q6 34 4 18 Z" fill="#7e9160"/><rect x="14" y="33" width="12" height="4" rx="2" fill="#7e9160"/></svg></span>
+          <span class="brandcta__txt">
+            <span class="brandcta__title">츄츄로그에서 기록 시작하기</span>
+            <span class="brandcta__sub">chewchewlog.com</span>
+          </span>
+          <span class="brandcta__arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
 
       <div class="notice" id="result-notice">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
@@ -2023,18 +1983,18 @@ function flushPending() {
 }
 
 /* ============================================================
-   6. 결과 화면 — 6밴드
+   6. 결과 화면 — 크림 바탕 위 흰 카드
    ------------------------------------------------------------
-   밴드 1  유형 표지 (올리브)  캐릭터 일러스트 + 유형명 + 한 줄 + 인용
-   밴드 2  성향 지표 (크림)    네 축 + %
-   밴드 3  오해 → 진짜 이유 (세이지)
-   밴드 4  오늘의 한 상 (올리브) 식판 그림 + 메뉴 + 원리 + 피할 음식
-   밴드 5  관찰 미션 (크림)    세 줄
-   밴드 6  다음 단계 (살구)    츄츄로그 3기능 + 링크
+   카드 1  유형 표지      캐릭터 일러스트 + 유형명 + 한 줄 + 인용
+   카드 2  성향 지표      네 축 + %
+   카드 3  오해 → 진짜 이유
+   카드 4  오늘의 한 상   식판 그림 + 메뉴 + 원리 + 피할 음식
+   카드 5  관찰 미션      세 줄
+   카드 6  다음 단계      츄츄로그 3기능 + 링크
    ============================================================ */
 function renderMetrics(metrics) {
   const section = document.createElement("section");
-  section.className = "band band--paper band--rule";
+  section.className = "band";
   section.id = "metrics-block";
 
   let bars = "";
@@ -2053,9 +2013,11 @@ function renderMetrics(metrics) {
 
   section.innerHTML =
     '<div class="band__inner band__inner--tight">' +
-      '<p class="eyebrow">식사 성향 지표</p>' +
-      '<div class="metrics">' + bars + "</div>" +
-      '<p class="metrics__hint">10문항을 네 축으로 나눴어요. 높고 낮음은 좋고 나쁨이 아닙니다.</p>' +
+      '<div class="card card--block">' +
+        '<p class="eyebrow">식사 성향 지표</p>' +
+        '<div class="metrics">' + bars + "</div>" +
+        '<p class="metrics__hint">10문항을 네 축으로 나눴어요. 높고 낮음은 좋고 나쁨이 아닙니다.</p>' +
+      "</div>" +
     "</div>";
 
   return section;
@@ -2063,21 +2025,23 @@ function renderMetrics(metrics) {
 
 function renderInsight(t) {
   const section = document.createElement("section");
-  section.className = "band band--sage band--round-top";
+  section.className = "band";
   section.id = "insight-block";
   section.innerHTML =
     '<div class="band__inner band__inner--tight">' +
-      '<p class="eyebrow">흔한 오해</p>' +
-      '<p class="myth__title">“' + t.myth + '”</p>' +
-      '<p class="eyebrow eyebrow--gap">진짜 이유</p>' +
-      '<p class="truth__line">' + t.truth + "</p>" +
+      '<div class="card card--block">' +
+        '<p class="eyebrow">흔한 오해</p>' +
+        '<p class="myth__title">“' + t.myth + '”</p>' +
+        '<p class="eyebrow eyebrow--gap">진짜 이유</p>' +
+        '<p class="truth__line">' + t.truth + "</p>" +
+      "</div>" +
     "</div>";
   return section;
 }
 
 function renderPrescription(t) {
   const section = document.createElement("section");
-  section.className = "band band--olive band--round-bottom";
+  section.className = "band";
   section.id = "rx-block";
 
   const raw = t.prescription.menu.split("+").map(function (s) { return s.trim(); }).filter(Boolean);
@@ -2092,15 +2056,17 @@ function renderPrescription(t) {
 
   section.innerHTML =
     '<div class="band__inner">' +
-      '<p class="eyebrow">오늘 저녁, 이 한 상</p>' +
-      '<p class="rx__menu">' + t.prescription.menu + "</p>" +
-      '<div class="' + trayClass + '" role="img" aria-label="' + t.prescription.menu + ' 식판">' + slots + "</div>" +
-      '<p class="rx__detail">' + t.prescription.detail + "</p>" +
-      '<div class="rx__avoid">' +
-        '<p class="rx__sub">당분간 피할 음식</p>' +
-        '<p class="avoid">' + t.prescription.avoid.map(function (a) {
-          return "<span>" + a + "</span>";
-        }).join("") + "</p>" +
+      '<div class="card card--block">' +
+        '<p class="eyebrow">오늘 저녁, 이 한 상</p>' +
+        '<p class="rx__menu">' + t.prescription.menu + "</p>" +
+        '<div class="' + trayClass + '" role="img" aria-label="' + t.prescription.menu + ' 식판">' + slots + "</div>" +
+        '<p class="rx__detail">' + t.prescription.detail + "</p>" +
+        '<div class="rx__avoid">' +
+          '<p class="rx__sub">당분간 피할 음식</p>' +
+          '<p class="avoid">' + t.prescription.avoid.map(function (a) {
+            return "<span>" + a + "</span>";
+          }).join("") + "</p>" +
+        "</div>" +
       "</div>" +
     "</div>";
   return section;
@@ -2108,21 +2074,23 @@ function renderPrescription(t) {
 
 function renderMissions(t) {
   const section = document.createElement("section");
-  section.className = "band band--paper band--rule";
+  section.className = "band";
   section.id = "missions-block";
   section.innerHTML =
     '<div class="band__inner band__inner--tight">' +
-      '<p class="eyebrow">이번 주 관찰 미션</p>' +
-      '<h2 class="headline headline--sm">이번 주, 세 가지만 지켜 봐요</h2>' +
-      '<ul class="missions">' + t.missions.map(function (m, i) {
-        return '<li class="mission">' +
-          '<span class="mission__num" aria-hidden="true">' + (i + 1) + "</span>" +
-          "<div>" +
-            '<p class="mission__title">' + m.t + "</p>" +
-            '<p class="mission__desc">' + m.d + "</p>" +
-          "</div>" +
-        "</li>";
-      }).join("") + "</ul>" +
+      '<div class="card card--block">' +
+        '<p class="eyebrow">이번 주 관찰 미션</p>' +
+        '<h2 class="headline headline--sm">이번 주, 세 가지만 지켜 봐요</h2>' +
+        '<ul class="missions">' + t.missions.map(function (m, i) {
+          return '<li class="mission">' +
+            '<span class="mission__num" aria-hidden="true">' + (i + 1) + "</span>" +
+            "<div>" +
+              '<p class="mission__title">' + m.t + "</p>" +
+              '<p class="mission__desc">' + m.d + "</p>" +
+            "</div>" +
+          "</li>";
+        }).join("") + "</ul>" +
+      "</div>" +
     "</div>";
   return section;
 }
