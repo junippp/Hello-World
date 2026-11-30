@@ -98,7 +98,7 @@ a{color:inherit}
   margin:0 auto;
   padding:clamp(24px,6.4vw,48px) 20px;
 }
-.band__inner--tight{padding-top:clamp(24px,6vw,40px);padding-bottom:clamp(24px,6vw,40px)}
+.band__inner--tight{padding-top:clamp(20px,5vw,34px);padding-bottom:clamp(20px,5vw,34px)}
 
 /* ---------- 타이포 ---------- */
 .display,
@@ -151,41 +151,40 @@ a{color:inherit}
 .band--olive .lede{color:var(--cream-2)}
 
 /* ---------- 인트로 · 표지 ---------- */
-.hero .band__inner{padding-top:0;padding-bottom:clamp(22px,5.6vw,34px)}
+.hero .band__inner{padding-top:0;padding-bottom:clamp(16px,4.4vw,22px)}
 .masthead{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
-  padding:12px 0 11px;
+  gap:10px;
+  padding:8px 0;
   border-bottom:1px solid var(--line);
 }
-.brandmark{display:inline-flex;align-items:flex-end;gap:5px;min-width:0}
+.brandmark{display:inline-flex;align-items:center;gap:4px;min-width:0}
 .brandmark svg{display:block;flex:none}
 .brandmark__name{
-  margin-left:5px;
+  margin-left:4px;
   font-family:var(--font-display);
-  font-size:18px;
-  line-height:1.1;
+  font-size:15.5px;
+  line-height:1;
   color:var(--ink);
 }
 .masthead__sub{
   flex:none;
-  font-size:9px;
+  font-size:8.5px;
   letter-spacing:.16em;
   color:var(--ink-2);
   text-transform:uppercase;
 }
-.hero .eyebrow{margin-top:14px}
+.hero .eyebrow{margin-top:9px;font-size:10.5px}
 
-/* 큰 그림 — 츄츄 캐릭터 + 따뜻한 식판 */
+/* 그림 — 츄츄 캐릭터 + 식판, 높이 150px로 눌러 CTA를 첫 화면에 */
 .hero__stage{
   position:relative;
-  margin:8px auto 0;
-  max-width:400px;
-  padding:6px 4px 0;
-  border-radius:26px;
-  background:radial-gradient(120% 100% at 30% 0%,#F1F6E9 0%,#FBF7EF 58%,#F8EFDD 100%);
+  margin:6px auto 0;
+  max-width:350px;
+  border-radius:20px;
+  background:radial-gradient(120% 130% at 26% 8%,#F1F6E9 0%,#FBF7EF 62%,#F8EFDD 100%);
   overflow:hidden;
 }
 .hero__stage svg{display:block;width:100%;height:auto}
@@ -194,14 +193,14 @@ a{color:inherit}
   align-items:center;
   justify-content:center;
   flex-wrap:wrap;
-  gap:5px;
-  margin:8px 0 0;
+  gap:4px;
+  margin:6px 0 0;
 }
 .pchip{
   display:inline-flex;
   align-items:center;
   gap:3px;
-  padding:4px 10px 5px;
+  padding:3px 9px 4px;
   border-radius:999px;
   background:var(--paper);
   border:1px solid var(--line);
@@ -215,65 +214,58 @@ a{color:inherit}
 .pchip--butter{background:var(--butter);border-color:#EFD68F;color:#4A3C15}
 .pchip--butter b{color:#4A3C15}
 .pchip__arrow{font-size:11px;color:var(--olive-deep);font-weight:700}
-.hero h1{margin-top:14px}
+.hero h1{margin-top:9px}
+.hero h1.display{font-size:clamp(23px,6.4vw,33px);line-height:1.22}
 .display__soft{color:var(--olive-deep)}
-.hero__lead{
-  margin:10px 0 0;
-  font-size:13.5px;
-  line-height:1.6;
+.hero__sub{
+  margin:6px 0 0;
+  font-size:12.8px;
+  line-height:1.55;
   color:var(--ink-2);
   word-break:keep-all;
 }
-.hero__ask{
-  margin:6px 0 0;
-  text-wrap:balance;
-  font-size:15px;
-  line-height:1.55;
+.hero__sub strong{
   font-weight:700;
   color:var(--ink);
-  word-break:keep-all;
-}
-.hero__ask strong{
-  font-weight:700;
   background:linear-gradient(transparent 56%,var(--butter) 56%);
   padding:0 2px;
 }
 
-/* 문제 인지 — 짙은 올리브 밴드 */
-.scenes{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+/* 문제 인지 — 짙은 올리브 밴드, 3줄 초압축 스트립 */
+.scenes{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
 .scene{
   display:grid;
-  grid-template-columns:40px 1fr;
-  gap:10px;
+  grid-template-columns:28px 1fr;
+  gap:9px;
   align-items:center;
-  padding:8px 10px 9px;
-  border-radius:16px;
+  padding:5px 10px 6px;
+  border-radius:12px;
   background:rgba(251,247,239,.08);
 }
 .scene__ic{
-  width:40px;height:40px;
-  border-radius:12px;
+  width:28px;height:28px;
+  border-radius:9px;
   background:var(--butter);
   display:grid;place-items:center;
 }
-.scene__ic svg{display:block;width:25px;height:25px}
+.scene__ic svg{display:block;width:18px;height:18px}
 .scenes__key{
-  font-size:16.5px;
-  line-height:1.3;
+  font-size:14.5px;
+  line-height:1.25;
   letter-spacing:0;
   margin:0;
   color:var(--cream);
 }
 .scenes__desc{
-  margin:1px 0 0;
-  font-size:12px;
-  line-height:1.55;
+  margin:0;
+  font-size:11.5px;
+  line-height:1.4;
   color:#E9E3D3;
   word-break:keep-all;
 }
 .punch{
-  margin:14px 0 0;
-  font-size:clamp(16px,4.4vw,21px);
+  margin:11px 0 0;
+  font-size:clamp(16px,4.2vw,20px);
   line-height:1.55;
   letter-spacing:-.005em;
   color:var(--cream);
@@ -281,13 +273,27 @@ a{color:inherit}
 }
 .punch strong{font-weight:400;color:var(--butter)}
 
-/* 해결책 — 앱 미리보기 + 두 카드 + 실적 */
-.duo{display:grid;gap:9px;margin:14px 0 0}
+/* 해결책 — 앱 미리보기 + 츄츄클래스, 한 장으로 */
+.proof{display:flex;align-items:center;gap:8px;margin:9px 0 0}
+.proof__badge{
+  flex:none;
+  padding:2px 10px 3px;
+  border-radius:999px;
+  background:var(--butter);
+  color:#4A3C15;
+  font-family:var(--font-display);
+  font-size:16px;
+  line-height:1.35;
+  letter-spacing:-.01em;
+}
+.proof__text{margin:0;font-size:12px;line-height:1.42;color:var(--ink-2);word-break:keep-all}
+.proof__text b{font-weight:700;color:var(--olive-deep)}
+.duo{display:grid;gap:7px;margin:10px 0 0}
 .card{
   background:var(--paper);
   border:0;
-  border-radius:20px;
-  padding:12px 13px 13px;
+  border-radius:18px;
+  padding:10px 12px 11px;
 }
 .card__role{
   display:inline-block;
@@ -303,30 +309,30 @@ a{color:inherit}
 }
 .card--app .card__role{background:var(--butter);color:#4A3C15}
 .card h3{
-  font-size:19px;
+  font-size:17.5px;
   letter-spacing:-.01em;
-  margin:5px 0 0;
+  margin:3px 0 0;
   color:var(--ink);
 }
 .card__desc{margin:2px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
-.card--class{display:flex;gap:10px;align-items:center;padding:10px 13px 11px}
+.card--class{display:flex;gap:10px;align-items:center;padding:8px 12px 9px}
 .card--class .card__ic{
   flex:none;
-  width:42px;height:42px;
-  border-radius:13px;
+  width:34px;height:34px;
+  border-radius:11px;
   background:var(--sage);
   display:grid;place-items:center;
 }
-.card--class .card__ic svg{display:block;width:24px;height:24px}
-.card--class h3{margin:2px 0 0}
+.card--class .card__ic svg{display:block;width:20px;height:20px}
+.card--class h3{margin:1px 0 0}
 
 /* 츄츄로그 앱 화면 축소판 */
-.appmock{margin-top:8px;border-radius:16px;background:#F3EDDE;padding:8px}
+.appmock{margin-top:6px;border-radius:14px;background:#F3EDDE;padding:7px}
 .bubble{
   position:relative;
   background:var(--paper);
-  border-radius:14px 14px 14px 4px;
-  padding:7px 9px 8px;
+  border-radius:13px 13px 13px 4px;
+  padding:6px 9px 7px;
 }
 .bubble__who{
   display:inline-block;
@@ -339,7 +345,7 @@ a{color:inherit}
   letter-spacing:.01em;
 }
 .bubble__say{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
-.tagmap{margin-top:6px}
+.tagmap{margin-top:5px}
 .tagmap__label{display:block;font-size:9.5px;font-weight:700;letter-spacing:.07em;color:var(--olive-deep)}
 .tagmap ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:3px}
 .tag{
@@ -359,33 +365,21 @@ a{color:inherit}
 .tag.is-care{background:#FCF4E7;border:1px dashed #D8B486}
 .tag.is-care i{background:#C0803F}
 
-.figures{display:flex;gap:8px;margin:12px 0 0}
-.figure{flex:1 1 0;min-width:0;background:var(--paper);border-radius:14px;padding:7px 10px 8px}
-.figure__num{
-  display:block;
-  font-family:var(--font-display);
-  font-size:clamp(20px,5.4vw,26px);
-  line-height:1.12;
-  letter-spacing:-.02em;
-  color:var(--olive-deep);
-}
-.figure__label{display:block;margin-top:1px;font-size:10px;line-height:1.4;color:var(--ink-2);word-break:keep-all}
-
-/* 행동 유도 — 버터 밴드 */
+/* 행동 유도 — 첫 화면 안의 유일한 CTA */
 .cta{
   width:100%;
   max-width:420px;
-  margin-top:16px;
+  margin-top:12px;
   border:0;
   border-radius:999px;
   background:var(--olive-deep);
   color:#fff;
   font-family:var(--font-body);
-  font-size:16px;
+  font-size:15.5px;
   font-weight:700;
   letter-spacing:-.01em;
-  padding:17px 22px;
-  min-height:56px;
+  padding:15px 20px;
+  min-height:54px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -398,7 +392,7 @@ a{color:inherit}
 .cta svg{width:17px;height:17px;flex:none}
 .cta span{word-break:keep-all;text-wrap:balance}
 .cta[disabled]{opacity:.6;cursor:default}
-.fineprint{margin:11px 0 0;font-size:10.5px;line-height:1.6;color:#6E5A28}
+.fineprint{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#6E5A28}
 .textlink{
   display:block;
   margin-top:14px;
@@ -522,7 +516,7 @@ a{color:inherit}
   gap:7px;
 }
 .qfoot svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--olive)}
-.lede,.hero__lead,.hero__ask,.scenes__desc,.card__desc,.qtitle,.qhint,.truth__line,.rx__detail,.mission__desc,.next__body,.next__point-desc,.notice__desc{text-wrap:pretty}
+.lede,.hero__sub,.scenes__desc,.card__desc,.qtitle,.qhint,.truth__line,.rx__detail,.mission__desc,.next__body,.next__point-desc,.notice__desc{text-wrap:pretty}
 
 /* ---------- 리드 게이트 ---------- */
 .teaser{border-top:1px solid var(--line);padding-top:22px}
@@ -600,12 +594,12 @@ a{color:inherit}
 .consent strong{font-weight:700;color:var(--ink)}
 
 /* ---------- 결과 ---------- */
-.result-hero .band__inner{padding-top:clamp(20px,5vw,32px);padding-bottom:clamp(22px,5.4vw,34px)}
+.result-hero .band__inner{padding-top:clamp(16px,4vw,26px);padding-bottom:clamp(18px,4.6vw,28px)}
 .typecover{
   position:relative;
   background:var(--paper);
-  border-radius:26px;
-  padding:16px 16px 18px;
+  border-radius:24px;
+  padding:14px 16px 16px;
   text-align:center;
   overflow:hidden;
 }
@@ -626,8 +620,8 @@ a{color:inherit}
 }
 .typecover__badge b{font-family:var(--font-display);font-size:11px;letter-spacing:0}
 .typecover__art{
-  width:146px;height:146px;
-  margin:2px auto 0;
+  width:140px;height:140px;
+  margin:0 auto 0;
 }
 .typecover__art svg{display:block;width:100%;height:100%}
 .typecover .eyebrow{margin-top:4px;color:var(--olive-deep)}
@@ -638,7 +632,7 @@ a{color:inherit}
   color:var(--ink);
   word-break:keep-all;
 }
-.result-hero__tag{margin:7px 0 0;font-size:13.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.result-hero__tag{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
 .pullquote{
   margin:12px 0 0;
   padding-top:11px;
@@ -651,24 +645,24 @@ a{color:inherit}
 .result-hero__hint{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:var(--ink-2)}
 
 /* 지표 */
-.metrics{margin-top:16px}
+.metrics{margin-top:12px}
 .bars{display:grid;gap:2px}
-.bar{padding:11px 0}
+.bar{padding:9px 0}
 .bar:first-child{padding-top:0}
 .bar__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .bar__name{font-size:12.5px;font-weight:500;color:var(--ink-2)}
 .bar__value{font-family:var(--font-display);font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .bar__value span{font-family:var(--font-body);font-size:11px;margin-left:2px;color:var(--ink-2)}
-.bar__track{margin-top:8px;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar__track{margin-top:7px;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
 .bar__fill{display:block;height:6px;border-radius:99px;width:0;background:var(--olive);transition:width .9s cubic-bezier(.22,.61,.36,1)}
 .bar:nth-child(2) .bar__fill{background:var(--mint)}
 .bar:nth-child(3) .bar__fill{background:var(--gold)}
 .bar:nth-child(4) .bar__fill{background:var(--pink)}
-.metrics__hint{margin:12px 0 0;font-size:11px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.metrics__hint{margin:10px 0 0;font-size:11px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
 
 /* 오해 → 진짜 이유 */
 .myth__title{
-  margin:10px 0 0;
+  margin:8px 0 0;
   font-family:var(--font-display);
   font-size:clamp(17px,4.4vw,21px);
   line-height:1.55;
@@ -727,8 +721,8 @@ a{color:inherit}
   text-align:center;
   word-break:keep-all;
 }
-.rx__detail{margin:12px 0 0;font-size:13.5px;line-height:1.7;color:var(--cream-2);word-break:keep-all}
-.rx__avoid{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(244,238,223,.26)}
+.rx__detail{margin:10px 0 0;font-size:13.5px;line-height:1.7;color:var(--cream-2);word-break:keep-all}
+.rx__avoid{margin-top:13px;padding-top:12px;border-top:1px dashed rgba(244,238,223,.26)}
 .rx__sub{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--butter)}
 .avoid{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .avoid span{
@@ -742,8 +736,8 @@ a{color:inherit}
 }
 
 /* 관찰 미션 */
-.missions{list-style:none;margin:16px 0 0;padding:0}
-.mission{display:flex;gap:11px;padding:13px 0;border-top:1px solid var(--line)}
+.missions{list-style:none;margin:12px 0 0;padding:0}
+.mission{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
 .mission:last-child{border-bottom:1px solid var(--line)}
 .mission__num{
   flex:none;
@@ -851,17 +845,16 @@ a{color:inherit}
 
 @media (min-width:560px){
   .band__inner{padding-left:30px;padding-right:30px}
-  .duo{grid-template-columns:1.4fr 1fr;gap:11px}
-  .figures{gap:10px}
+  .duo{grid-template-columns:1.4fr 1fr;gap:9px}
 }
 @media (min-width:900px){
   :root{--measure:700px}
   .band__inner{padding-top:56px;padding-bottom:56px}
-  .hero .band__inner{padding-top:0;padding-bottom:44px}
+  .hero .band__inner{padding-top:0;padding-bottom:30px}
   .quiz .band__inner{padding-top:26px}
-  .band__inner--tight{padding-top:40px;padding-bottom:40px}
-  .hero__lead,.lede{font-size:15px}
-  .hero__stage{max-width:440px;margin-left:0;margin-right:auto}
+  .band__inner--tight{padding-top:34px;padding-bottom:34px}
+  .lede{font-size:15px}
+  .hero__stage{max-width:360px;margin-left:0;margin-right:auto}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important}
@@ -874,14 +867,14 @@ a{color:inherit}
 <!-- ============ 1. 인트로 ============ -->
 <section class="screen is-active" id="screen-intro" aria-labelledby="intro-title">
 
-  <!-- 표지 -->
+  <!-- 표지 — 첫 화면(390×844)에서 CTA까지 한 번에 -->
   <section class="band band--paper hero">
     <div class="band__inner">
       <header class="masthead">
         <span class="brandmark">
-          <svg viewBox="0 0 12 40" width="9" height="30" aria-hidden="true"><rect x="4" y="15" width="4" height="25" rx="2" fill="#C9C3D6"/><rect x="0" y="10" width="12" height="7" rx="3" fill="#C9C3D6"/><rect x="0" y="0" width="2.6" height="13" rx="1.3" fill="#C9C3D6"/><rect x="4.7" y="0" width="2.6" height="13" rx="1.3" fill="#C9C3D6"/><rect x="9.4" y="0" width="2.6" height="13" rx="1.3" fill="#C9C3D6"/></svg>
-          <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path d="M8 18 Q20 4 32 18 Z" fill="#fff"/><path d="M4 18 H36 Q34 34 20 34 Q6 34 4 18 Z" fill="#7e9160"/><rect x="14" y="33" width="12" height="4" rx="2" fill="#7e9160"/></svg>
-          <svg viewBox="0 0 12 40" width="9" height="30" aria-hidden="true"><ellipse cx="6" cy="8" rx="6" ry="8" fill="#C9C3D6"/><rect x="4" y="14" width="4" height="26" rx="2" fill="#C9C3D6"/></svg>
+          <svg viewBox="0 0 12 40" width="7" height="24" aria-hidden="true"><rect x="4" y="15" width="4" height="25" rx="2" fill="#C9C3D6"/><rect x="0" y="10" width="12" height="7" rx="3" fill="#C9C3D6"/><rect x="0" y="0" width="2.6" height="13" rx="1.3" fill="#C9C3D6"/><rect x="4.7" y="0" width="2.6" height="13" rx="1.3" fill="#C9C3D6"/><rect x="9.4" y="0" width="2.6" height="13" rx="1.3" fill="#C9C3D6"/></svg>
+          <svg viewBox="0 0 40 40" width="25" height="25" aria-hidden="true"><path d="M8 18 Q20 4 32 18 Z" fill="#fff"/><path d="M4 18 H36 Q34 34 20 34 Q6 34 4 18 Z" fill="#7e9160"/><rect x="14" y="33" width="12" height="4" rx="2" fill="#7e9160"/></svg>
+          <svg viewBox="0 0 12 40" width="7" height="24" aria-hidden="true"><ellipse cx="6" cy="8" rx="6" ry="8" fill="#C9C3D6"/><rect x="4" y="14" width="4" height="26" rx="2" fill="#C9C3D6"/></svg>
           <span class="brandmark__name">츄츄로그</span>
         </span>
         <span class="masthead__sub">chewchewlog</span>
@@ -890,14 +883,14 @@ a{color:inherit}
       <p class="eyebrow">츄츄클래스 × 츄츄로그</p>
 
       <div class="hero__stage">
-        <svg viewBox="0 0 340 212" role="img" aria-label="웃고 있는 츄츄 캐릭터 옆에 밥·구운 고기·채소·과일이 담긴 아이 식판이 놓여 있어요">
-          <ellipse cx="104" cy="196" rx="64" ry="9" fill="#E7DCC4" opacity=".55"/>
-          <ellipse cx="250" cy="199" rx="74" ry="8" fill="#E7DCC4" opacity=".5"/>
-          <circle cx="100" cy="110" r="60" fill="#D5E6D6" opacity=".7"/>
-          <path d="M 302 44 c 5 -7 15 -4 15 4 0 6 -8 10 -15 15 -7 -5 -15 -9 -15 -15 0 -8 10 -11 15 -4 Z" fill="#F4B6A2" opacity=".55"/>
+        <svg viewBox="0 0 350 150" role="img" aria-label="웃고 있는 츄츄 캐릭터 옆에 밥·구운 고기·채소·과일이 담긴 아이 식판이 놓여 있어요">
+          <ellipse cx="96" cy="132" rx="50" ry="6" fill="#E7DCC4" opacity=".55"/>
+          <ellipse cx="226" cy="139" rx="56" ry="5" fill="#E7DCC4" opacity=".5"/>
+          <circle cx="96" cy="88" r="47" fill="#D5E6D6" opacity=".7"/>
+          <path d="M312 36 c4 -6 13 -3 13 4 0 5 -6 8 -13 12 -7 -4 -13 -7 -13 -12 0 -7 9 -10 13 -4 Z" fill="#F4B6A2" opacity=".55"/>
 
           <!-- 츄츄 캐릭터 -->
-          <g transform="translate(100,116) scale(0.92)">
+          <g transform="translate(96,88) scale(0.72)">
             <path d="M0 -34 C25 -34 43 -13 43 14 C43 42 26 56 0 56 C-26 56 -43 42 -43 14 C-43 -13 -25 -34 0 -34 Z" fill="#FFFDF8" stroke="#E6DBC4" stroke-width="2.6"/>
             <path d="M-32 32 C-20 46 20 46 32 32 C26 49 12 56 0 56 C-12 56 -26 49 -32 32 Z" fill="#F7EFDD" opacity=".75"/>
             <path d="M0 -30 C-4 -42 -16 -50 -29 -50 C-26 -37 -15 -29 0 -28 Z" fill="#8FBF8A"/>
@@ -923,7 +916,7 @@ a{color:inherit}
           </g>
 
           <!-- 식판 -->
-          <g transform="translate(176,120) rotate(-4)">
+          <g transform="translate(180,86) rotate(-4) scale(0.62)">
             <rect x="0" y="0" width="142" height="78" rx="18" fill="#FFFDF8" stroke="#E4DAC6" stroke-width="3"/>
             <path d="M66 6 V72 M8 40 H134" stroke="#EFE7D6" stroke-width="3"/>
             <!-- 밥 -->
@@ -945,9 +938,9 @@ a{color:inherit}
           </g>
 
           <!-- 김이 모락 -->
-          <g fill="none" stroke="#D8CBB0" stroke-width="3" stroke-linecap="round" opacity=".9">
-            <path d="M206 104 c-6 -8 6 -12 0 -20"/>
-            <path d="M224 98 c-6 -8 6 -12 0 -20"/>
+          <g fill="none" stroke="#D8CBB0" stroke-width="2.6" stroke-linecap="round" opacity=".9">
+            <path d="M206 58 c-5 -8 5 -12 0 -20"/>
+            <path d="M222 52 c-5 -8 5 -12 0 -20"/>
           </g>
         </svg>
       </div>
@@ -958,13 +951,19 @@ a{color:inherit}
         <span class="pchip pchip--butter">오늘 밤 <b>맞춤 한 상</b> 처방전</span>
       </div>
 
-      <h1 class="display rise" id="intro-title" tabindex="-1">오늘도 밥상 앞에서<br /><span class="display__soft">실랑이하다 하루가 끝났나요?</span></h1>
-      <p class="hero__lead rise rise--2">잠든 아이 얼굴 보며 또 미안해지는 밤.</p>
-      <p class="hero__ask rise rise--2">그건 고집이 아니라, <strong>몸이 신호를 보내고 있는 거라면요?</strong></p>
+      <h1 class="display rise" id="intro-title" tabindex="-1">오늘도 밥상 실랑이로<br /><span class="display__soft">하루가 끝났나요?</span></h1>
+      <p class="hero__sub rise rise--2">그건 고집이 아니라, <strong>몸이 보내는 신호</strong>.</p>
+
+      <button class="cta" id="btn-start" type="button">
+        <span>1분 만에 우리 아이 식사 유형 찾기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="fineprint">무료 · 약 1분 · 의학적 진단이 아닌 관찰용 가이드</p>
+      <button class="textlink" id="btn-resume" type="button" hidden>지난번에 본 결과 다시 보기</button>
     </div>
   </section>
 
-  <!-- 문제 인지 -->
+  <!-- 문제 인지 — 3줄 초압축 스트립 -->
   <section class="band band--olive band--round-top band--round-bottom" id="story-problem">
     <div class="band__inner">
       <p class="eyebrow">당연하게 해 온 것들이</p>
@@ -973,29 +972,29 @@ a{color:inherit}
       <ul class="scenes">
         <li class="scene">
           <span class="scene__ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="11" cy="6.5" rx="3.6" ry="4.4"/><path d="M11 10.9V21"/><path d="M17.5 15.5c1.8 0 3 1.4 3 3.2"/><path d="M20.5 15.5c-1.8 0-3 1.4-3 3.2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="11" cy="6.5" rx="3.6" ry="4.4"/><path d="M11 10.9V21"/><path d="M17.5 15.5c1.8 0 3 1.4 3 3.2"/><path d="M20.5 15.5c-1.8 0-3 1.4-3 3.2"/></svg>
           </span>
           <div>
             <p class="scenes__key">“한 숟가락만 더”</p>
-            <p class="scenes__desc">싫다는 얼굴에 한 숟가락 더. 밥상이 매일 전쟁이 됩니다.</p>
+            <p class="scenes__desc">밥상이 매일 전쟁이 됩니다</p>
           </div>
         </li>
         <li class="scene">
           <span class="scene__ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4.4"/><path d="M7.5 6h.01M10.5 6h.01M8 9h2"/><path d="M3.5 15h13a6.5 6.5 0 0 1-13 0Z"/><path d="M17.5 13.5 21 17M21 13.5 17.5 17"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4.4"/><path d="M7.5 6h.01M10.5 6h.01M8 9h2"/><path d="M3.5 15h13a6.5 6.5 0 0 1-13 0Z"/><path d="M17.5 13.5 21 17M21 13.5 17.5 17"/></svg>
           </span>
           <div>
             <p class="scenes__key">“밥 다 먹어야 간식”</p>
-            <p class="scenes__desc">간식은 막고 밥만 재촉하면, 밥이 숙제가 됩니다.</p>
+            <p class="scenes__desc">밥이 숙제가 됩니다</p>
           </div>
         </li>
         <li class="scene">
           <span class="scene__ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="12" height="17" rx="2.4"/><path d="M9 3.5h4v2.6H9z"/><path d="M8.5 10h5M8.5 13.4h5M8.5 16.8h2.6"/><path d="M18 8.5c1.6 1 2.6 2.8 2.6 4.8"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4F5F3A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="12" height="17" rx="2.4"/><path d="M9 3.5h4v2.6H9z"/><path d="M8.5 10h5M8.5 13.4h5M8.5 16.8h2.6"/><path d="M18 8.5c1.6 1 2.6 2.8 2.6 4.8"/></svg>
           </span>
           <div>
             <p class="scenes__key">“옆집 아이 식단표”</p>
-            <p class="scenes__desc">잘 먹는 아이 식단도 우리 아이 몸엔 안 맞을 수 있어요.</p>
+            <p class="scenes__desc">우리 아이 몸엔 안 맞아요</p>
           </div>
         </li>
       </ul>
@@ -1004,12 +1003,16 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- 해결책 -->
+  <!-- 해결책 — 한 장으로 보는 츄츄로그 × 츄츄클래스 -->
   <section class="band band--paper" id="story-solution">
     <div class="band__inner">
       <p class="eyebrow">그래서, 우리가 보는 것</p>
-      <h2 class="headline">100명의 아이면,<br /><span class="display__soft">100개의 몸</span></h2>
-      <p class="lede lede--tight">성인 70명 이상을 10~30kg 넘게 감량시킨 원리 그대로.</p>
+      <h2 class="headline">100명의 아이면, <span class="display__soft">100개의 몸</span></h2>
+
+      <div class="proof">
+        <span class="proof__badge">70명+</span>
+        <p class="proof__text">성인 <b>10~30kg+</b> 감량 원리 그대로</p>
+      </div>
 
       <div class="duo">
         <article class="card card--app">
@@ -1044,36 +1047,10 @@ a{color:inherit}
           </div>
         </article>
       </div>
-
-      <div class="figures">
-        <div class="figure">
-          <span class="figure__num">70명+</span>
-          <span class="figure__label">성인 감량 사례</span>
-        </div>
-        <div class="figure">
-          <span class="figure__num">10~30kg+</span>
-          <span class="figure__label">굶기·억지 운동 없이</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 행동 유도 -->
-  <section class="band band--butter band--round-top" id="story-action">
-    <div class="band__inner">
-      <p class="eyebrow">이제, 우리 아이 차례</p>
-      <h2 class="headline">먼저, 우리 아이가<br />어떤 유형인지 볼까요?</h2>
-      <p class="lede lede--tight">10문항만 답하면 오늘 밤 한 상까지 정리해 드려요.</p>
-
-      <button class="cta" id="btn-start" type="button">
-        <span>1분 만에 우리 아이 식사 유형 찾기</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-      <p class="fineprint">무료 · 약 1분 소요 · 의학적 진단이 아닌 관찰용 가이드입니다</p>
-      <button class="textlink" id="btn-resume" type="button" hidden>지난번에 본 결과 다시 보기</button>
     </div>
   </section>
 </section>
+
 
 <!-- ============ 2. 질문 ============ -->
 <section class="screen" id="screen-quiz" aria-labelledby="q-title">

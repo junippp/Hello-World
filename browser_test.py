@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 14차 · 비주얼 우선 개편
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 15차 · 첫 화면 CTA · 1초 스캔 압축
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
-- 인트로: 번호 배지 0개, 풀블리드 밴드 4개(크림 → 짙은 올리브 → 크림 → 버터),
-  표지(큰 츄츄 캐릭터·식판 일러스트 + 프리뷰 칩 + 두 줄 헤드라인) → 문제 3장면(아이콘) + 전환 문장 →
-  츄츄로그 앱 미리보기 + 카드 2장 + 큰 숫자 2개 → 단일 CTA + 안내 1줄
-  · 인트로 세로 길이 1,500~1,800px(390px 기준), CTA가 두 번 스크롤 안에 도달
+- 인트로: 번호 배지 0개, 풀블리드 밴드 3개(크림 → 짙은 올리브 → 크림),
+  표지(로고 바·츄츄 캐릭터·식판 일러스트 150px·프리뷰 칩·두 줄 헤드라인·한 줄 서브) 안에 유일한 CTA,
+  그 아래 문제 3줄 스트립 + 전환 문장, 츄츄로그 앱 미리보기 + 츄츄클래스 카드
+  · 390×844 첫 화면 안에 CTA 버튼이 완전히 보임(CTA bottom ≤ 720px), 페이지 전체 CTA 1개
+  · 인트로 세로 길이 1,150~1,300px(390px 기준), 인트로 본문 420자 이하
 - 결과: 번호 라벨 0개, 6밴드(표지 → 지표 → 오해/이유 → 한 상 → 미션 → 다음 단계)
   · 유형별 고유 일러스트 5종, 식판 미리보기(칸 수 = 메뉴 재료 수, 이름·아이콘)
   · 지표 4개·퍼센트, 오해·진짜 이유, 한 상 + 피할 음식 4~5, 미션 3, 츄츄로그 기능 3포인트
   · E 유형의 소아과 안내만 하단 면책에 표시
 - 320 / 390 / 1280px 가로 스크롤 0, 문단 5줄 이하, 선택지 터치 44px 이상
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더, 저장·재방문 복원, 명암 대비(>=4.5:1)
-- 콘솔 오류 0건, 스크린샷(intro/result × 320·390·1280)
+- 콘솔 오류 0건, 스크린샷(intro/result × 320·390·1280 + 첫 화면 390)
 
 사용법:
   playwright 설치 + chromium 필요
@@ -44,9 +45,10 @@ ARCHETYPES = [
     ("E · 입 짧음", [3, 1, 3, 2, 1, 1, 4, 3, 4, 3], "입 짧은 소식·탐색형"),
 ]
 
-INTRO_MAX_CHARS = 600
-INTRO_HEIGHT_MIN = 1500
-INTRO_HEIGHT_MAX = 1800
+INTRO_MAX_CHARS = 420
+INTRO_HEIGHT_MIN = 1150
+INTRO_HEIGHT_MAX = 1300
+CTA_BOTTOM_MAX = 720          # 첫 화면(390×844) 안, 손 닿는 높이
 RESULT_MAX_CHARS = 900
 MAX_PARA_LINES = 5
 
@@ -221,7 +223,7 @@ def run():
         check(unique_arts == 5, "5유형 일러스트가 모두 다름 (%d/5 고유)" % unique_arts)
 
         # ---------- 2) 인트로 ----------
-        print("\n[2] 인트로 — 풀블리드 밴드 · 단일 CTA")
+        print("\n[2] 인트로 — 첫 화면 안 CTA · 초압축 스트립 · 페이지 CTA 1개")
         ctx = browser.new_context(viewport={"width": 390, "height": 844})
         page = ctx.new_page()
         errors = []
@@ -231,39 +233,40 @@ def run():
         page.wait_for_timeout(800)
 
         h1 = page.inner_text("#intro-title")
-        lead = page.inner_text(".hero__lead")
-        ask = page.inner_text(".hero__ask")
+        sub = page.inner_text(".hero__sub")
         bands = band_classes(page, "screen-intro")
         badges = page.eval_on_selector_all("#screen-intro .step__no", "els => els.length")
         scenes = page.eval_on_selector_all(".scenes li", "els => els.length")
         keys = page.eval_on_selector_all(".scenes__key", "els => els.map(e => e.textContent.trim())")
         punch = page.inner_text(".punch").strip()
-        figures = page.eval_on_selector_all(".figure__num", "els => els.map(e => e.textContent.trim())")
+        proof = page.inner_text(".proof__badge").strip()
+        proof_text = page.inner_text(".proof__text").strip()
         cards = page.eval_on_selector_all(".card", "els => els.length")
         roles = page.eval_on_selector_all(".card__role", "els => els.map(e => e.textContent.trim())")
         names = page.eval_on_selector_all(".card h3", "els => els.map(e => e.textContent.trim())")
         fine = page.inner_text(".fineprint")
-        note = page.inner_text(".hero__ask")
 
-        check("오늘도 밥상 앞에서" in h1 and "실랑이하다 하루가 끝났나요" in h1,
+        check("오늘도 밥상 실랑이로" in h1 and "하루가 끝났나요" in h1,
               "표지 헤드라인: %s" % h1.replace("\n", " "))
-        check("잠든 아이 얼굴 보며 또 미안해지는 밤" in lead, "공감 서브카피")
-        check("몸이 신호를 보내고 있는 거라면요" in ask, "공감 질문: %s" % ask.strip()[:30])
+        check(h1.count("\n") <= 1, "표지 헤드라인 2줄 이내 (실제 %d줄)" % (h1.count("\n") + 1))
+        check("고집이 아니라" in sub and "몸이 보내는 신호" in sub,
+              "표지 한 줄 서브: %s" % sub.strip())
         check(badges == 0, "인트로 번호 배지 0개 (실제 %d개)" % badges)
-        check(bands == ["band--paper", "band--olive band--round-top band--round-bottom", "band--paper", "band--butter band--round-top"],
+        check(bands == ["band--paper", "band--olive band--round-top band--round-bottom", "band--paper"],
               "밴드 교차 %s" % bands)
         check(scenes == 3, "문제 장면 %d개 (3개)" % scenes)
         check(len(keys) == 3 and "옆집 아이 식단표" in keys[-1], "문제 장면 제목 %s" % keys)
         check("편식은 고쳐야 할 버릇이 아닙니다" in punch and "1차 파수꾼" in punch,
               "전환 문장")
-        check(figures == ["70명+", "10~30kg+"], "큰 숫자 %s" % figures)
+        check(proof == "70명+" and "10~30kg" in proof_text and "감량 원리" in proof_text,
+              "실적 배지 '%s' + %s" % (proof, proof_text))
         check(cards == 2 and names == ["츄츄로그", "츄츄클래스"]
               and "원리를 배우는 줌클래스" in roles and "패턴을 찾아주는 기록 앱" in roles,
               "흰 카드 2장 %s / %s" % (names, roles))
         stage = page.eval_on_selector(".hero__stage svg",
                                       "e => { const b = e.getBoundingClientRect(); return [b.width, b.height]; }")
-        check(stage[0] >= 300 and stage[1] >= 160,
-              "표지 큰 일러스트 %.0fx%.0f (300x160 이상)" % (stage[0], stage[1]))
+        check(stage[0] >= 300 and 140 <= stage[1] <= 160,
+              "표지 일러스트 %.0fx%.0f (가로 300 이상 · 높이 140~160)" % (stage[0], stage[1]))
         chips = page.inner_text(".hero__chips")
         check("1분" in chips and "맞춤 한 상" in chips and "처방전" in chips,
               "프리뷰 칩: %s" % chips.replace("\n", " "))
@@ -278,19 +281,38 @@ def run():
         visible_ctas = page.eval_on_selector_all(
             "#screen-intro button", "els => els.filter(e => e.offsetParent !== null).length")
         check(visible_ctas == 1, "인트로 화면에 보이는 버튼 1개 (실제 %d개)" % visible_ctas)
+        n_cta = page.eval_on_selector_all("#screen-intro .cta", "els => els.length")
+        check(n_cta == 1, "페이지 전체 CTA 1개 (인트로 .cta 실제 %d개)" % n_cta)
+        cta_after_hero = page.evaluate("""() => {
+             const hero = document.querySelector('#screen-intro .hero');
+             return Array.from(document.querySelectorAll('#screen-intro .cta'))
+               .filter(el => !hero.contains(el)).length;
+           }""")
+        check(cta_after_hero == 0, "표지 밖(아래)에 두 번째 CTA 없음 (실제 %d개)" % cta_after_hero)
         cta_text = page.inner_text("#btn-start")
         check("1분 만에 우리 아이 식사 유형 찾기" in cta_text, "메인 CTA 문구: %s" % cta_text.strip())
+
+        cta_box = page.eval_on_selector(
+            "#btn-start",
+            "e => { const b = e.getBoundingClientRect(); return [b.top + window.scrollY, b.bottom + window.scrollY, b.width, b.height]; }")
+        check(cta_box[1] <= CTA_BOTTOM_MAX,
+              "390×844 첫 화면 안 CTA (top %.0f · bottom %.0f · %dpx 이내)"
+              % (cta_box[0], cta_box[1], CTA_BOTTOM_MAX))
+        check(cta_box[1] <= 844 and cta_box[0] >= 0,
+              "스크롤 없이 CTA 전체가 보임 (bottom %.0f ≤ 844)" % cta_box[1])
+        check(cta_box[3] >= 48 and cta_box[2] >= 280,
+              "CTA 터치 영역 %.0fx%.0f (높이 48px · 폭 280px 이상)" % (cta_box[2], cta_box[3]))
+
         intro_chars = len("".join(page.inner_text("#screen-intro").split()))
         check(intro_chars <= INTRO_MAX_CHARS, "인트로 텍스트 %d자 (%d자 이하)" % (intro_chars, INTRO_MAX_CHARS))
 
         order_ok = page.evaluate("""() => {
              const top = s => document.querySelector(s).getBoundingClientRect().top + window.scrollY;
-             return top('#intro-title') < top('#story-problem')
-                 && top('#story-problem') < top('#story-solution')
-                 && top('#story-solution') < top('#story-action')
-                 && top('#btn-start') > top('#story-action');
+             return top('#intro-title') < top('#btn-start')
+                 && top('#btn-start') < top('#story-problem')
+                 && top('#story-problem') < top('#story-solution');
            }""")
-        check(order_ok, "순서: 표지 → 문제 → 해결 → CTA")
+        check(order_ok, "순서: 표지 → CTA → 문제 → 해결")
         check(not errors, "인트로 콘솔 오류 0건 %s" % (errors or ""))
 
         page.click("#btn-start")
@@ -311,11 +333,14 @@ def run():
             if width == 390:
                 check(INTRO_HEIGHT_MIN <= intro_h <= INTRO_HEIGHT_MAX,
                       "390px 인트로 세로 길이 %.0fpx (%d~%dpx)" % (intro_h, INTRO_HEIGHT_MIN, INTRO_HEIGHT_MAX))
-                cta_top = page.evaluate(
-                    "() => { const el = document.querySelector('#btn-start'); return el.getBoundingClientRect().top + window.scrollY; }")
-                check(cta_top <= 1800, "CTA 위치 %.0fpx (두 번 스크롤 안)" % cta_top)
+                cta_box = page.eval_on_selector(
+                    "#btn-start",
+                    "e => { const b = e.getBoundingClientRect(); return [b.top + window.scrollY, b.bottom + window.scrollY]; }")
+                check(cta_box[1] <= CTA_BOTTOM_MAX,
+                      "390×844 · CTA top %.0f / bottom %.0f (%dpx 이내)"
+                      % (cta_box[0], cta_box[1], CTA_BOTTOM_MAX))
             intro_el_overflow = page.evaluate(
-                """() => Array.from(document.querySelectorAll('.hero__lead, .hero__ask, .scenes__desc, .figure__num, .card p, #btn-start'))
+                """() => Array.from(document.querySelectorAll('.hero__sub, .scenes__desc, .proof__text, .card p, #btn-start'))
                      .filter(el => el.scrollWidth > el.clientWidth + 1).length""")
             intro_lines = max_paragraph_lines(page, "#screen-intro p")
             check(intro_lines["worst"] <= MAX_PARA_LINES,
@@ -435,9 +460,9 @@ def run():
         page = ctx.new_page()
         page.goto(INDEX)
         page.wait_for_timeout(700)
-        intro_c = contrast(page, ["#intro-title", ".display__soft", ".eyebrow", ".hero__lead",
-                                  ".hero__ask", ".scenes__key", ".scenes__desc", ".punch",
-                                  ".figure__num", ".figure__label", ".card__role", ".card p",
+        intro_c = contrast(page, ["#intro-title", ".display__soft", ".eyebrow", ".hero__sub",
+                                  ".scenes__key", ".scenes__desc", ".punch",
+                                  ".proof__badge", ".proof__text", ".card__role", ".card p",
                                   ".card h3", "#btn-start", ".fineprint", ".brandmark__name",
                                   ".masthead__sub"])
         for sel, r in intro_c.items():
@@ -471,6 +496,15 @@ def run():
             page = ctx.new_page()
             page.goto(INDEX)
             page.wait_for_timeout(1200)
+            if width == 390:
+                fold = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+                fpage = fold.new_page()
+                fpage.goto(INDEX)
+                fpage.wait_for_timeout(1200)
+                fpath = os.path.join(SHOTS, "intro-fold-390.png")
+                fpage.screenshot(path=fpath)
+                print("  · 저장:", fpath)
+                fold.close()
             path = os.path.join(SHOTS, "intro-full-%d.png" % width)
             page.screenshot(path=path, full_page=True)
             print("  · 저장:", path)
