@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 11차 · 4단계 구조 재정비
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 12차 · 에디토리얼 톤 전면 개편
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
-- 인트로: 01 흥미 끌기 → 02 문제점 인지(카드 3개 + 전환 한 줄) → 03 해결책(코칭 원칙·검증 근거 +
-  츄츄클래스/츄츄로그 역할 카드) → 04 행동 유도(단일 CTA) 순서와 문구, 보이는 버튼 1개
-- 결과: 5블록(01 유형 진단+지표 → 02 오해/진짜 이유 → 03 처방전 → 04 미션 3개 → 05 다음 단계)
-  · 지표 4개·퍼센트, 진짜 이유 2문장 이내, 피할 음식 칩 4~5개, 미션 3개, 츄츄로그 기능 3포인트
+- 인트로: 번호 배지 0개, 풀블리드 밴드 4개(종이 → 짙은 숲 → 종이 → 따뜻한 모래),
+  표지(두 줄 헤드라인·공감 서브카피) → 문제 3장면 + 전환 문장 → 큰 숫자 2개 + 흰 카드 2장 →
+  단일 CTA + 안내 1줄, 화면에 보이는 버튼 1개
+- 결과: 번호 라벨 0개, 6밴드(표지 → 지표 → 오해/이유 → 한 상 → 미션 → 다음 단계)
+  · 지표 4개·퍼센트, 오해·진짜 이유, 한 상 + 피할 음식 4~5, 미션 3, 츄츄로그 기능 3포인트
   · E 유형의 소아과 안내만 하단 면책에 표시
-- 320 / 390 / 1280px 가로 스크롤 0, 문단 4줄 이하, 선택지 터치 44px 이상
-- 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더, 저장·재방문 복원, 명암 대비
+- 320 / 390 / 1280px 가로 스크롤 0, 문단 5줄 이하, 선택지 터치 44px 이상
+- 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더, 저장·재방문 복원, 명암 대비(>=4.5:1)
 - 콘솔 오류 0건, 스크린샷(intro/result × 320·390·1280)
 
 사용법:
@@ -41,9 +42,9 @@ ARCHETYPES = [
     ("E · 입 짧음", [3, 1, 3, 2, 1, 1, 4, 3, 4, 3], "입 짧은 소식·탐색형"),
 ]
 
-INTRO_MAX_CHARS = 620
+INTRO_MAX_CHARS = 760
 RESULT_MAX_CHARS = 900
-MAX_PARA_LINES = 4
+MAX_PARA_LINES = 5
 
 FAILS = []
 
@@ -80,12 +81,44 @@ def max_paragraph_lines(page, selector):
     }""", selector)
 
 
-def screen_height(page, sel):
-    return page.evaluate("(s) => document.querySelector(s).scrollHeight", sel)
-
-
 def sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
+
+
+def band_classes(page, screen):
+    return page.eval_on_selector_all(
+        "#%s .band" % screen,
+        "els => els.map(e => Array.from(e.classList).filter(c => c.indexOf('band--') === 0).join(' '))")
+
+
+def contrast(page, sels):
+    return page.evaluate(r"""(sels) => {
+        const rgb = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+        const lum = c => {
+            const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+            return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+        };
+        const ratio = (a, b) => {
+            const l1 = lum(a), l2 = lum(b);
+            const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+            return Math.round(((hi + 0.05) / (lo + 0.05)) * 10) / 10;
+        };
+        const bg = el => {
+            let n = el;
+            while (n) {
+                const c = getComputedStyle(n).backgroundColor;
+                if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c;
+                n = n.parentElement;
+            }
+            return "rgb(250, 247, 242)";
+        };
+        const out = {};
+        sels.forEach(s => {
+            const el = document.querySelector(s);
+            out[s] = el ? ratio(getComputedStyle(el).color, bg(el)) : 0;
+        });
+        return out;
+    }""", sels)
 
 
 def run():
@@ -93,8 +126,8 @@ def run():
         browser = p.chromium.launch()
         print("Chromium:", browser.version)
 
-        # ---------- 1) 5개 유형 판정 + 결과 5블록 ----------
-        print("\n[1] 5개 유형 판정 · 결과 5블록")
+        # ---------- 1) 5개 유형 판정 + 결과 밴드 ----------
+        print("\n[1] 5개 유형 판정 · 결과 6밴드")
         for label, picks, expect in ARCHETYPES:
             ctx = browser.new_context(viewport={"width": 390, "height": 844})
             page = ctx.new_page()
@@ -111,13 +144,12 @@ def run():
             tagline = page.inner_text("#result-tagline").strip()
             closing = page.inner_text("#result-closing").strip()
             blocks = page.eval_on_selector_all("#result-body > *", "els => els.map(e => e.id)")
-            labels = page.eval_on_selector_all(
-                "#screen-result .block__label", "els => els.map(e => e.textContent.trim())")
+            badges = page.eval_on_selector_all("#screen-result .step__no, #screen-result .block__label",
+                                               "els => els.length")
+            bands = band_classes(page, "screen-result")
             bars = page.eval_on_selector_all("#metrics-block .bar", "els => els.length")
             values = page.eval_on_selector_all("#metrics-block .bar__value", "els => els.map(e => e.textContent.trim())")
             hint = page.inner_text("#metrics-block .metrics__hint").strip()
-            myth_tag = page.inner_text("#insight-block .myth__tag").strip()
-            truth_tag = page.inner_text("#insight-block .truth__tag").strip()
             myth = page.inner_text("#insight-block .myth__title").strip()
             truth = page.inner_text("#insight-block .truth__line").strip()
             menu = page.inner_text("#rx-block .rx__menu").strip()
@@ -133,20 +165,19 @@ def run():
             result_chars = len("".join(page.inner_text("#screen-result").split()))
 
             check(title == expect, "%s → '%s' (기대 '%s')" % (label, title, expect))
-            check(bool(tagline) and bool(closing), "%s · 한 줄 정의 + 한 줄 결론" % label)
+            check(bool(tagline) and bool(closing), "%s · 한 줄 정의 + 인용 한마디" % label)
             check(blocks == ["metrics-block", "insight-block", "rx-block", "missions-block"],
                   "%s · 결과 본문 블록 순서 %s" % (label, blocks))
-            check(labels == ["02오해와 진짜 이유", "03오늘 저녁 식탁 처방전", "04이번 주 관찰 미션"],
-                  "%s · 블록 라벨 %s" % (label, labels))
+            check(badges == 0, "%s · 결과 번호 배지/라벨 0개 (실제 %d개)" % (label, badges))
+            check(bands == ["band--dark", "band--paper band--rule", "band--paper", "band--dark", "band--paper band--rule", "band--soft"],
+                  "%s · 결과 밴드 %s" % (label, bands))
             check(bars == 4 and len(values) == 4 and all(v.endswith("%") for v in values),
                   "%s · 성향 지표 4개 %s" % (label, values))
             check("좋고 나쁨이 아닙니다" in hint, "%s · 지표 안내 문장" % label)
-            check("흔한 오해" in myth_tag and "진짜 이유" in truth_tag,
-                  "%s · 오해/진짜 이유 대조 태그" % label)
             check(bool(myth) and len(sentences(truth)) <= 2,
-                  "%s · 진짜 이유 %d문장 (2문장 이내)" % (label, len(sentences(truth))))
-            check(bool(menu) and bool(detail), "%s · 추천 한 상 '%s' + 원리 1문장" % (label, menu[:18]))
-            check(4 <= len(avoid) <= 5, "%s · 피할 음식 칩 %d개 (4~5개)" % (label, len(avoid)))
+                  "%s · 오해 1줄 → 진짜 이유 %d문장 (2문장 이내)" % (label, len(sentences(truth))))
+            check(bool(menu) and bool(detail), "%s · 오늘의 한 상 '%s' + 원리 1문장" % (label, menu[:18]))
+            check(4 <= len(avoid) <= 5, "%s · 피할 음식 %d개 (4~5개)" % (label, len(avoid)))
             check(missions == 3 and mission_desc == 3, "%s · 관찰 미션 3개(설명 포함)" % label)
             check(points == 3, "%s · 다음 단계 츄츄로그 기능 3포인트" % label)
             check(link == "https://chewchewlog.com/", "%s · 츄츄로그 링크" % label)
@@ -161,42 +192,47 @@ def run():
             check(not console_errors, "%s · 콘솔 오류 0건 %s" % (label, console_errors or ""))
             ctx.close()
 
-        # ---------- 2) 인트로 4단계 ----------
-        print("\n[2] 인트로 4단계 흐름 · 단일 CTA")
+        # ---------- 2) 인트로 ----------
+        print("\n[2] 인트로 — 풀블리드 밴드 · 단일 CTA")
         ctx = browser.new_context(viewport={"width": 390, "height": 844})
         page = ctx.new_page()
         errors = []
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(INDEX)
-        page.wait_for_timeout(700)
+        page.wait_for_timeout(800)
 
         h1 = page.inner_text("#intro-title")
+        lead = page.inner_text(".hero__lead")
         ask = page.inner_text(".hero__ask")
-        sub = page.inner_text(".hero__sub")
-        steps = page.eval_on_selector_all("#screen-intro .step__no", "els => els.map(e => e.textContent.trim())")
-        points = page.eval_on_selector_all(".points li", "els => els.length")
-        keys = page.eval_on_selector_all(".points__key", "els => els.map(e => e.textContent.trim())")
-        conclusion = page.inner_text(".conclusion").strip()
-        stats = page.eval_on_selector_all(".stat__num", "els => els.map(e => e.textContent.trim())")
-        minis = page.eval_on_selector_all(".mini", "els => els.length")
-        roles = page.eval_on_selector_all(".mini__role", "els => els.map(e => e.textContent.trim())")
-        meta = page.inner_text(".ending__meta")
-        note = page.inner_text(".intro__note")
+        bands = band_classes(page, "screen-intro")
+        badges = page.eval_on_selector_all("#screen-intro .step__no", "els => els.length")
+        scenes = page.eval_on_selector_all(".scenes li", "els => els.length")
+        keys = page.eval_on_selector_all(".scenes__key", "els => els.map(e => e.textContent.trim())")
+        punch = page.inner_text(".punch").strip()
+        figures = page.eval_on_selector_all(".figure__num", "els => els.map(e => e.textContent.trim())")
+        cards = page.eval_on_selector_all(".card", "els => els.length")
+        roles = page.eval_on_selector_all(".card__role", "els => els.map(e => e.textContent.trim())")
+        names = page.eval_on_selector_all(".card h3", "els => els.map(e => e.textContent.trim())")
+        fine = page.inner_text(".fineprint")
+        note = page.inner_text(".hero__ask")
 
-        check("100개의 몸" in h1, "훅 제목: %s" % h1.replace("\n", " "))
-        check("실랑이" in ask, "리드인: %s" % ask.strip())
-        check("아이마다 다른 몸" in sub, "한 줄 서브카피: %s" % sub.strip())
-        check(steps == ["01", "02", "03", "04"], "단계 배지 %s" % steps)
-        check(points == 3, "02 문제 카드 %d개 (3개)" % points)
-        check(len(keys) == 3 and "식단표" in keys[-1], "02 카드 제목 %s" % keys)
-        check("편식은 고칠 버릇이 아니라" in conclusion and "1차 파수꾼" in conclusion,
-              "02 전환 한 줄")
-        check(stats == ["70명+", "10~30kg+"], "03 검증 근거 %s" % stats)
-        check(minis == 2 and "배우기" in roles and "기록하기" in roles,
-              "03 츄츄클래스·츄츄로그 카드 역할 %s" % roles)
-        check("1분" in meta and "10문항" in meta and "무료" in meta, "04 CTA 안내: %s" % meta.strip())
-        check("의학적 진단이 아닙니다" in note, "04 면책 1줄: %s" % note.strip())
+        check("오늘도 밥상 앞에서" in h1 and "실랑이하다 하루가 끝났나요" in h1,
+              "표지 헤드라인: %s" % h1.replace("\n", " "))
+        check("잠든 아이 얼굴 보며 또 미안해지는 밤" in lead, "공감 서브카피")
+        check("몸이 신호를 보내고 있는 거라면요" in ask, "공감 질문: %s" % ask.strip()[:30])
+        check(badges == 0, "인트로 번호 배지 0개 (실제 %d개)" % badges)
+        check(bands == ["band--paper", "band--dark", "band--paper", "band--warm"],
+              "밴드 교차 %s" % bands)
+        check(scenes == 3, "문제 장면 %d개 (3개)" % scenes)
+        check(len(keys) == 3 and "옆집 아이 식단표" in keys[-1], "문제 장면 제목 %s" % keys)
+        check("편식은 고쳐야 할 버릇이 아닙니다" in punch and "1차 파수꾼" in punch,
+              "전환 문장")
+        check(figures == ["70명+", "10~30kg+"], "큰 숫자 %s" % figures)
+        check(cards == 2 and names == ["츄츄클래스", "츄츄로그"]
+              and "원리를 배우는 줌클래스" in roles and "패턴을 찾아주는 기록 앱" in roles,
+              "흰 카드 2장 %s / %s" % (names, roles))
+        check("무료" in fine and "약 1분" in fine and "관찰용" in fine, "CTA 안내 1줄: %s" % fine.strip())
         visible_ctas = page.eval_on_selector_all(
             "#screen-intro button", "els => els.filter(e => e.offsetParent !== null).length")
         check(visible_ctas == 1, "인트로 화면에 보이는 버튼 1개 (실제 %d개)" % visible_ctas)
@@ -212,7 +248,7 @@ def run():
                  && top('#story-solution') < top('#story-action')
                  && top('#btn-start') > top('#story-action');
            }""")
-        check(order_ok, "순서: 01 흥미 → 02 문제 → 03 해결 → 04 CTA")
+        check(order_ok, "순서: 표지 → 문제 → 해결 → CTA")
         check(not errors, "인트로 콘솔 오류 0건 %s" % (errors or ""))
 
         page.click("#btn-start")
@@ -229,7 +265,7 @@ def run():
             intro_overflow = page.evaluate(
                 "() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
             intro_el_overflow = page.evaluate(
-                """() => Array.from(document.querySelectorAll('.hero__sub, .points__desc, .mini__desc, .stat, #btn-start'))
+                """() => Array.from(document.querySelectorAll('.hero__lead, .hero__ask, .scenes__desc, .figure__num, .card p, #btn-start'))
                      .filter(el => el.scrollWidth > el.clientWidth + 1).length""")
             intro_lines = max_paragraph_lines(page, "#screen-intro p")
             check(intro_lines["worst"] <= MAX_PARA_LINES,
@@ -256,7 +292,7 @@ def run():
             result_overflow = page.evaluate(
                 "() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
             result_el_overflow = page.evaluate(
-                """() => Array.from(document.querySelectorAll('.result-hero, .metrics, .insight, .rx, #missions-block, #result-next'))
+                """() => Array.from(document.querySelectorAll('.result-hero, .metrics, .rx__menu, #missions-block, #result-next'))
                      .filter(el => el.scrollWidth > el.clientWidth + 1).length""")
             check(intro_overflow <= 0 and quiz_overflow <= 0 and result_overflow <= 0,
                   "%dpx · 가로 스크롤 없음 (인트로 %d / 질문 %d / 결과 %d)"
@@ -294,8 +330,8 @@ def run():
         selected = page.eval_on_selector_all("#options .option.is-selected", "els => els.length")
         check(back_num == "Q10" and selected == 1, "게이트에서 돌아오면 Q10·이전 선택 유지")
 
-        # ---------- 5) 블록 순서 · 지표 바 ----------
-        print("\n[5] 결과 블록 순서 · 지표 바")
+        # ---------- 5) 밴드 순서 · 지표 바 ----------
+        print("\n[5] 결과 밴드 순서 · 지표 바")
         page.click("#options .option")
         page.wait_for_timeout(300)
         page.wait_for_selector("#screen-gate.is-active")
@@ -309,7 +345,7 @@ def run():
                return w > 0 && w <= p + 1; })""")
         check(widths_ok, "지표 바가 0%에서 실제 값까지 채워짐")
         order_ok = page.evaluate("""() => {
-             const top = s => document.querySelector(s).getBoundingClientRect().top;
+             const top = s => document.querySelector(s).getBoundingClientRect().top + window.scrollY;
              return top('.result-hero') < top('#metrics-block')
                  && top('#metrics-block') < top('#insight-block')
                  && top('#insight-block') < top('#rx-block')
@@ -317,7 +353,7 @@ def run():
                  && top('#missions-block') < top('#result-next')
                  && top('#result-next') < top('#result-notice');
            }""")
-        check(order_ok, "순서: 유형·지표 → 오해 → 처방전 → 미션 → 다음 단계 → 알림 안내")
+        check(order_ok, "순서: 유형 표지 → 지표 → 오해 → 한 상 → 미션 → 다음 단계 → 알림 안내")
         ctx.close()
 
         # ---------- 6) 저장 · 재방문 복원 ----------
@@ -345,43 +381,14 @@ def run():
 
         # ---------- 7) 명암 대비 ----------
         print("\n[7] 포인트 명암 대비 (4.5:1 이상)")
-
-        def contrast(page, sels):
-            return page.evaluate(r"""(sels) => {
-                const rgb = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
-                const lum = c => {
-                    const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
-                    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
-                };
-                const ratio = (a, b) => {
-                    const l1 = lum(a), l2 = lum(b);
-                    const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
-                    return Math.round(((hi + 0.05) / (lo + 0.05)) * 10) / 10;
-                };
-                const bg = el => {
-                    let n = el;
-                    while (n) {
-                        const c = getComputedStyle(n).backgroundColor;
-                        if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c;
-                        n = n.parentElement;
-                    }
-                    return "rgb(250, 246, 238)";
-                };
-                const out = {};
-                sels.forEach(s => {
-                    const el = document.querySelector(s);
-                    out[s] = el ? ratio(getComputedStyle(el).color, bg(el)) : 0;
-                });
-                return out;
-            }""", sels)
-
         ctx = browser.new_context(viewport={"width": 390, "height": 844})
         page = ctx.new_page()
         page.goto(INDEX)
         page.wait_for_timeout(700)
-        intro_c = contrast(page, ["#intro-title", ".hero__ask", ".hero__sub", "#btn-start",
-                                  ".points__desc", ".conclusion p", ".stat__num", ".mini__name",
-                                  ".solution__lead"])
+        intro_c = contrast(page, ["#intro-title", ".display__soft", ".eyebrow", ".hero__lead",
+                                  ".hero__ask", ".scenes__key", ".scenes__desc", ".punch",
+                                  ".figure__num", ".figure__label", ".card__role", ".card p",
+                                  ".card h3", "#btn-start", ".fineprint"])
         for sel, r in intro_c.items():
             check(r >= 4.5, "인트로 대비 %s = %.1f:1" % (sel, r))
         page.click("#btn-start")
@@ -393,8 +400,13 @@ def run():
         page.click("#btn-preview")
         page.wait_for_selector("#screen-result.is-active")
         page.wait_for_timeout(900)
-        result_c = contrast(page, [".verdict__text", ".myth__title", ".truth__line", ".rx__menu",
-                                   ".rx__detail", ".mission__title", ".next__point-desc", "#result-next .brandcta__title"])
+        result_c = contrast(page, ["#result-title", ".result-hero__tag", ".pullquote",
+                                   ".bar__name", ".bar__value", ".metrics__hint",
+                                   ".myth__title", ".truth__line", ".eyebrow--gap",
+                                   ".rx__menu", ".rx__detail", ".rx__sub", ".avoid",
+                                   ".mission__num", ".mission__title", ".mission__desc",
+                                   ".next__point-desc", "#result-next .brandcta__title",
+                                   ".notice__desc", ".foot"])
         for sel, r in result_c.items():
             check(r >= 4.5, "결과 대비 %s = %.1f:1" % (sel, r))
         ctx.close()
@@ -406,7 +418,7 @@ def run():
             ctx = browser.new_context(viewport={"width": width, "height": 900}, device_scale_factor=2)
             page = ctx.new_page()
             page.goto(INDEX)
-            page.wait_for_timeout(1000)
+            page.wait_for_timeout(1200)
             path = os.path.join(SHOTS, "intro-full-%d.png" % width)
             page.screenshot(path=path, full_page=True)
             print("  · 저장:", path)
@@ -426,8 +438,8 @@ def run():
             ctx.close()
 
         # 유형별 결과 캡처(A·E) — 비교용
-        for label, picks, key in (("A", [0, 3, 0, 1, 0, 1, 3, 0, 0, 0], "A"),
-                                  ("E", [3, 1, 3, 2, 1, 1, 4, 3, 4, 3], "E")):
+        for key, picks in (("A", [0, 3, 0, 1, 0, 1, 3, 0, 0, 0]),
+                           ("E", [3, 1, 3, 2, 1, 1, 4, 3, 4, 3])):
             ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
             page = ctx.new_page()
             page.goto(INDEX)
