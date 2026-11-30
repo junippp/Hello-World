@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 12차 · 에디토리얼 톤 전면 개편
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 13차 · 츄츄로그 디자인 시스템
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
-- 인트로: 번호 배지 0개, 풀블리드 밴드 4개(종이 → 짙은 숲 → 종이 → 따뜻한 모래),
+- 인트로: 번호 배지 0개, 풀블리드 밴드 4개(크림 → 짙은 올리브 → 크림 → 버터),
   표지(두 줄 헤드라인·공감 서브카피) → 문제 3장면 + 전환 문장 → 큰 숫자 2개 + 흰 카드 2장 →
   단일 CTA + 안내 1줄, 화면에 보이는 버튼 1개
 - 결과: 번호 라벨 0개, 6밴드(표지 → 지표 → 오해/이유 → 한 상 → 미션 → 다음 단계)
@@ -93,9 +93,11 @@ def band_classes(page, screen):
 
 def contrast(page, sels):
     return page.evaluate(r"""(sels) => {
-        const rgb = c => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+        const num = c => (c.match(/[\d.]+/g) || []).map(Number);
+        const parse = c => { const v = num(c); return { r: v[0] || 0, g: v[1] || 0, b: v[2] || 0, a: v.length > 3 ? v[3] : 1 }; };
+        const blend = (fg, bg) => ({ r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) });
         const lum = c => {
-            const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+            const v = [c.r, c.g, c.b].map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
             return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
         };
         const ratio = (a, b) => {
@@ -103,19 +105,22 @@ def contrast(page, sels):
             const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
             return Math.round(((hi + 0.05) / (lo + 0.05)) * 10) / 10;
         };
+        // 반투명 배경은 부모 배경과 합성해서 실제 보이는 색을 구해요.
         const bg = el => {
-            let n = el;
+            let n = el, stack = [];
             while (n) {
-                const c = getComputedStyle(n).backgroundColor;
-                if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c;
+                const p = parse(getComputedStyle(n).backgroundColor);
+                if (p.a > 0) { stack.push(p); if (p.a >= 1) break; }
                 n = n.parentElement;
             }
-            return "rgb(250, 247, 242)";
+            let base = { r: 251, g: 247, b: 239 };
+            for (let i = stack.length - 1; i >= 0; i--) base = blend(stack[i], base);
+            return base;
         };
         const out = {};
         sels.forEach(s => {
             const el = document.querySelector(s);
-            out[s] = el ? ratio(getComputedStyle(el).color, bg(el)) : 0;
+            out[s] = el ? ratio(parse(getComputedStyle(el).color), bg(el)) : 0;
         });
         return out;
     }""", sels)
@@ -169,7 +174,7 @@ def run():
             check(blocks == ["metrics-block", "insight-block", "rx-block", "missions-block"],
                   "%s · 결과 본문 블록 순서 %s" % (label, blocks))
             check(badges == 0, "%s · 결과 번호 배지/라벨 0개 (실제 %d개)" % (label, badges))
-            check(bands == ["band--dark", "band--paper band--rule", "band--paper", "band--dark", "band--paper band--rule", "band--soft"],
+            check(bands == ["band--olive band--round-bottom", "band--paper band--rule", "band--sage band--round-top", "band--olive band--round-bottom", "band--paper band--rule", "band--apricot band--round-top"],
                   "%s · 결과 밴드 %s" % (label, bands))
             check(bars == 4 and len(values) == 4 and all(v.endswith("%") for v in values),
                   "%s · 성향 지표 4개 %s" % (label, values))
@@ -222,7 +227,7 @@ def run():
         check("잠든 아이 얼굴 보며 또 미안해지는 밤" in lead, "공감 서브카피")
         check("몸이 신호를 보내고 있는 거라면요" in ask, "공감 질문: %s" % ask.strip()[:30])
         check(badges == 0, "인트로 번호 배지 0개 (실제 %d개)" % badges)
-        check(bands == ["band--paper", "band--dark", "band--paper", "band--warm"],
+        check(bands == ["band--paper", "band--olive band--round-top band--round-bottom", "band--paper", "band--butter band--round-top"],
               "밴드 교차 %s" % bands)
         check(scenes == 3, "문제 장면 %d개 (3개)" % scenes)
         check(len(keys) == 3 and "옆집 아이 식단표" in keys[-1], "문제 장면 제목 %s" % keys)
@@ -388,7 +393,8 @@ def run():
         intro_c = contrast(page, ["#intro-title", ".display__soft", ".eyebrow", ".hero__lead",
                                   ".hero__ask", ".scenes__key", ".scenes__desc", ".punch",
                                   ".figure__num", ".figure__label", ".card__role", ".card p",
-                                  ".card h3", "#btn-start", ".fineprint"])
+                                  ".card h3", "#btn-start", ".fineprint", ".brandmark__name",
+                                  ".masthead__sub"])
         for sel, r in intro_c.items():
             check(r >= 4.5, "인트로 대비 %s = %.1f:1" % (sel, r))
         page.click("#btn-start")
@@ -403,9 +409,10 @@ def run():
         result_c = contrast(page, ["#result-title", ".result-hero__tag", ".pullquote",
                                    ".bar__name", ".bar__value", ".metrics__hint",
                                    ".myth__title", ".truth__line", ".eyebrow--gap",
-                                   ".rx__menu", ".rx__detail", ".rx__sub", ".avoid",
+                                   ".rx__menu", ".rx__detail", ".rx__sub", ".avoid span",
                                    ".mission__num", ".mission__title", ".mission__desc",
-                                   ".next__point-desc", "#result-next .brandcta__title",
+                                   ".next__point-title", ".next__point-meta", ".next__point-desc",
+                                   "#result-next .brandcta__title", ".brandcta__sub",
                                    ".notice__desc", ".foot"])
         for sel, r in result_c.items():
             check(r >= 4.5, "결과 대비 %s = %.1f:1" % (sel, r))
