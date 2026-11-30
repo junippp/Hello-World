@@ -62,6 +62,9 @@ body{
   background:var(--cream);
   line-height:1.72;
   letter-spacing:-0.008em;
+  /* 어절 중간에서 끊기지 않게 — 모든 글자에 기본 적용 */
+  word-break:keep-all;
+  overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
   min-height:100vh;
   overflow-x:hidden;
@@ -128,15 +131,6 @@ a{color:inherit}
 .eyebrow + .headline,
 .eyebrow + .display,
 .eyebrow + .next__title{margin-top:14px}
-/* 구역 라벨 앞의 짧은 선 — 편집 디자인식으로 위계를 잡습니다 */
-.band--rule .band__inner > .eyebrow{display:flex;align-items:center;gap:10px}
-.band--rule .band__inner > .eyebrow::before{
-  content:"";
-  flex:none;
-  width:18px;height:1px;
-  background:currentColor;
-  opacity:.45;
-}
 .eyebrow{
   margin:0;
   font-size:11.5px;
@@ -244,6 +238,8 @@ a{color:inherit}
   color:var(--ink-2);
   word-break:keep-all;
 }
+/* 섹션 제목과 카드 사이 호흡 — 붙어 보이지 않게 */
+.headline + .card--block{margin-top:clamp(18px,4.4vw,24px)}
 .punch{
   margin:clamp(28px,6vw,40px) 0 0;
   font-size:clamp(17px,4.4vw,21px);
@@ -262,7 +258,7 @@ a{color:inherit}
   border:1px solid var(--line);
   border-radius:var(--radius-card);
   box-shadow:0 1px 2px rgba(35,33,42,.04),0 16px 34px -26px rgba(35,33,42,.28);
-  padding:clamp(20px,5vw,26px);
+  padding:clamp(22px,5.2vw,26px);
 }
 .card--block{padding:clamp(22px,5.4vw,30px)}
 .card__role{
@@ -526,7 +522,15 @@ a{color:inherit}
   gap:8px;
 }
 .qfoot svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--olive)}
-.lede,.hero__lead,.scenes__desc,.card__desc,.qtitle,.qhint,.truth__line,.rx__detail,.mission__desc,.next__body,.next__point-desc,.notice__desc{text-wrap:pretty}
+/* ---------- 줄바꿈 정돈 ----------
+   · 짧은 문장은 줄 길이를 고르게 나눠, 마지막 줄이 한두 단어로 떨어지지 않게 — text-wrap:balance
+   · 긴 문단은 마지막 줄만 다듬고 — text-wrap:pretty
+   · 어절은 어떤 폭에서도 쪼개지지 않게 — body 의 word-break:keep-all + overflow-wrap:break-word
+   · 모바일에서만 의미 단위로 줄을 바꾸는 br.only-m (560px 이상에서는 감춰 자연 흐름) */
+.hero__lead,.scenes__desc,.lede,.punch,.bubble__say,.metrics__hint,.truth__line,.rx__detail,.notice__desc,.next__body,.result-hero__tag,.fineprint{text-wrap:balance}
+.card__desc,.qtitle,.qhint,.mission__desc,.next__point-desc,.foot{text-wrap:pretty}
+br.only-m{display:none}
+@media (max-width:559px){br.only-m{display:inline}}
 
 /* ---------- 리드 게이트 ---------- */
 .teaser{padding-top:8px}
@@ -798,7 +802,7 @@ a{color:inherit}
 .brandcta{
   display:flex;
   align-items:center;
-  gap:14px;
+  gap:16px;
   margin-top:8px;
   padding-top:20px;
   border-top:1px solid var(--line);
@@ -822,6 +826,7 @@ a{color:inherit}
   border-radius:16px;
   background:var(--cream-2);
 }
+.notice > div{flex:1;min-width:0}
 .notice svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--olive-deep)}
 .notice__title{margin:0;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.5}
 .notice__desc{margin:5px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
@@ -948,7 +953,7 @@ a{color:inherit}
 
       <p class="eyebrow hero__label">츄츄클래스 × 츄츄로그</p>
       <h1 class="display rise" id="intro-title" tabindex="-1">오늘도 밥상 앞에서<br /><span class="display__soft">실랑이하다 하루가 끝났나요?</span></h1>
-      <p class="hero__lead rise rise--2">잠든 아이 얼굴 보며 또 미안해지는 밤. 그건 고집이 아니라, 몸이 신호를 보내고 있는 거라면요.</p>
+      <p class="hero__lead rise rise--2">잠든 아이 얼굴 보며 또 미안해지는 밤.<br class="only-m" /> 그건 고집이 아니라,<br class="only-m" /> 몸이 신호를 보내고 있는 거라면요.</p>
     </div>
   </section>
 
@@ -984,13 +989,13 @@ a{color:inherit}
             </span>
             <div>
               <p class="scenes__key">옆집 아이 식단표</p>
-              <p class="scenes__desc">잘 먹는 아이 식단도 우리 아이 몸엔 안 맞을 수 있어요.</p>
+              <p class="scenes__desc">잘 먹는 아이 식단도<br class="only-m" /> 우리&nbsp;아이 몸엔 안 맞아요.</p>
             </div>
           </li>
         </ul>
       </div>
 
-      <p class="punch">편식은 고쳐야 할 버릇이 아닙니다. <strong>몸의 1차 파수꾼입니다.</strong></p>
+      <p class="punch">편식은 고쳐야 할 버릇이 아닙니다.<br class="only-m" /> <strong>몸의 1차 파수꾼입니다.</strong></p>
     </div>
   </section>
 
@@ -1421,6 +1426,12 @@ const QUESTIONS = [
    2. 결과 유형 (츄츄클래스 1·2차의 개념과 비유 반영)
    ------------------------------------------------------------
    art: 유형 표지 일러스트 키 (compass · cloud · tray · jar · lens)
+
+   문구를 고칠 때 — 줄바꿈이 흐트러지지 않게 두 가지를 지킵니다.
+   · <br class='only-m' />  : 559px 이하에서만 줄을 바꿉니다(넓은 화면은 자연 흐름).
+   · 띄어쓰기 일부는 줄바꿈 없는 공백 U+00A0 입니다("자기 몸의", "소화 부담을" 등).
+     한 덩어리로 붙어 있어야 하는 말이라 일부러 일반 공백 대신 넣었습니다.
+     (화면에는 똑같이 띄어 쓴 것으로 보입니다.)
    ============================================================ */
 const TYPES = {
   A: {
@@ -1431,11 +1442,11 @@ const TYPES = {
     art: "compass",
     bg: "#D5E6D6",
     closing: "고집은 지울 것이 아니라, 읽어야 할 신호입니다.",
-    myth: "편식은 고쳐야 할 버릇이라고 생각합니다",
+    myth: "편식은 고쳐야 할 버릇입니다",
     truth: "싫다고 거절하는 혀는, 몸의 경비가 살아 있다는 뜻입니다. 까다로운 혀가 맞는 음식을 더 정확히 골라냅니다.",
     prescription: {
       menu: "밥 + 구운 소고기 + 김 + 블루베리",
-      detail: "단백질은 한 가지만. 무엇이 맞고 무엇이 부담인지 구분되게요.",
+      detail: "단백질은 한 가지만.<br class='only-m' /> 무엇이 맞고 무엇이 부담인지 구분되게요.",
       avoid: ["돼지갈비·떡갈비", "동그랑땡", "어묵·햄", "불고기 양념", "액상과당 음료"]
     },
     missions: [
@@ -1448,15 +1459,15 @@ const TYPES = {
     key: "B",
     name: "착한 순둥이형",
     alias: "입맛 보호 주의형",
-    tagline: "칭찬받고 싶어, 안 맞는 것도 꾹 참는 아이",
+    tagline: "칭찬받고 싶어, 안 맞는 것도 꾹 참는 아이",
     art: "cloud",
     bg: "#F9E3CF",
-    closing: "잘 먹는 아이도, 자기 몸의 말을 배워야 합니다.",
+    closing: "잘 먹는 아이도, 자기 몸의 말을 배워야 합니다.",
     myth: "잘 먹으면 문제가 없다고 안심합니다",
-    truth: "잘 먹는 혀는 나중에 내 입맛을 잃기 쉽습니다. 배가 불러도 어른 기대를 먼저 보느라 한 입을 더 먹습니다.",
+    truth: "잘 먹는 혀는 나중에 내 입맛을 잃기 쉽습니다. 배가 불러도 어른 기대를 먼저 보느라 한 입을 더 먹습니다.",
     prescription: {
       menu: "밥 + 소금구이 고기 + 김 + 사과 두 쪽",
-      detail: "차릴 것은 어른이, 얼마나 먹을지는 아이가 정하게요.",
+      detail: "차릴 것은 어른이, 얼마나 먹을지는 아이가 정하게요.",
       avoid: ["불고기·갈비찜", "떡갈비·동그랑땡", "초밥 소스 밥", "야쿠르트·음료", "햄·소시지"]
     },
     missions: [
@@ -1474,7 +1485,7 @@ const TYPES = {
     bg: "#E7EDDA",
     closing: "따로 담긴 한 상은, 아이 몸의 지도입니다.",
     myth: "비벼 먹기 거부는 고집이나 편식입니다",
-    truth: "섞이면 어느 재료가 부담이었는지 알 수 없습니다. 따로 먹는 건 소화 부담을 줄이는 몸의 선택입니다.",
+    truth: "섞이면 어느 재료가 부담이었는지 알 수 없습니다. 따로 먹는 건 소화 부담을 줄이는 몸의 선택입니다.",
     prescription: {
       menu: "밥 + 맑은 무국 + 구운 생선 + 나물 한 가지",
       detail: "재료마다 따로 담아 주세요. 굽고 삶고 데친 음식이 편합니다.",
@@ -1494,17 +1505,17 @@ const TYPES = {
     art: "jar",
     bg: "#FAE6AD",
     closing: "금지 대신 순서를 바꾸면, 입맛은 제자리를 찾습니다.",
-    myth: "간식은 참아야 하고, 밥을 다 먹어야 간식입니다",
-    truth: "‘밥 다 먹으면 간식’은 밥을 의무로 만듭니다. 하루 종일 조금씩 먹으면 배고픔이 찍히지 않아요.",
+    myth: "간식은 참고, 밥 다 먹어야 간식입니다",
+    truth: "‘밥 다 먹으면 간식’은 밥을 의무로 만듭니다. 하루 종일 조금씩 먹으면 배고픔이 찍히지 않아요.",
     prescription: {
       menu: "밥 + 구운 고기 + 김 + 디저트 그릇의 과일",
-      detail: "단백질은 접시 가운데 크게, 밥은 한 스쿱만. 간식도 그릇에 담아 주세요.",
+      detail: "단백질은 접시 가운데 크게, 밥은 한 스쿱만. 간식도 그릇에 담아 주세요.",
       avoid: ["야쿠르트·뽀로로 음료", "액상과당 주스", "과자 다량 보관", "떡갈비·어묵", "고구마맛탕·초콜릿"]
     },
     missions: [
-      { t: "과자 창고는 한곳에 1~2개만", d: "가장 좋아하는 것만 한두 개 두세요." },
+      { t: "과자 창고는 한곳에 1~2개만", d: "가장 좋아하는 것만 한두 개 두세요." },
       { t: "배고픔을 찍는 시간 만들기", d: "식사 2시간 전부터 간식을 비우고 물만 주세요." },
-      { t: "군것질 앞에서 표정 관리", d: "막으면 몰래 먹습니다. 집에 두는 양을 줄이세요." }
+      { t: "군것질 앞에서 표정 관리", d: "막으면 몰래 먹습니다. 집에 두는 양을 줄이세요." }
     ]
   },
   E: {
@@ -1514,17 +1525,17 @@ const TYPES = {
     tagline: "몇 숟가락에서 멈추는, 먹는 일이 아직 먼 아이",
     art: "lens",
     bg: "#DDE9DA",
-    closing: "기다려 주는 시간이, 아이의 배고픔을 되찾아 줍니다.",
-    myth: "한 입이라도 더 먹여야 큰다고 생각합니다",
-    truth: "억지로 먹이면 ‘내 배고픔보다 엄마 불안이 먼저’라는 걸 배웁니다. 마른 아이도 배가 고프면 잘 먹습니다.",
+    closing: "기다려 주는 시간이, 아이의 배고픔을 되찾아 줍니다.",
+    myth: "한 입이라도 더 먹여야 큰다고 생각합니다",
+    truth: "억지로 먹이면 ‘내 배고픔보다 엄마 불안이 먼저’라는 걸 배웁니다. 마른 아이도 배가 고프면 잘 먹습니다.",
     prescription: {
       menu: "밥 반 공기 + 김 + 계란 — 딱 세 가지",
-      detail: "반찬이 많으면 고르다 지쳐요. 세 가지면 충분하고, 숟가락은 아이 손에.",
+      detail: "반찬이 많으면 고르다 지쳐요. 세 가지면 충분하고, 숟가락은 아이 손에.",
       avoid: ["비빔밥·볶음밥·잡채", "소스 많은 덮밥", "식사 직전 우유·주스", "과자·빵으로 끼니 대체", "영상 틀고 떠먹이기"]
     },
     missions: [
       { t: "‘밥 달라’ 할 때까지 기다리기", d: "식사 2~3시간 전부터 간식을 비워 두세요." },
-      { t: "한 입 더 권하지 않기", d: "‘한 입만 더’ 대신 ‘그만 먹을래?’ 하고 물어봐요." },
+      { t: "한 입 더 권하지 않기", d: "‘한 입만 더’ 대신 ‘그만 먹을래?’ 하고 물어봐요." },
       { t: "키·몸무게 한 달에 한 번", d: "3개월 넘게 늘지 않으면 소아과에서 상담받으세요." }
     ],
     safety: "키·몸무게가 3개월 안 늘면 소아과 상담을 권해요."
@@ -2128,10 +2139,10 @@ function renderResult(isPreview) {
   const noticeDesc = $("#notice-desc");
   if (isPreview) {
     noticeTitle.textContent = "지금은 미리보기로 보고 있어요";
-    noticeDesc.textContent = "알림 신청은 다시 테스트한 뒤 연락처를 남겨 주세요.";
+    noticeDesc.innerHTML = "알림 신청은 다시 테스트한 뒤<br class='only-m' /> 연락처를 남겨 주세요.";
   } else {
     noticeTitle.textContent = "알림 신청이 완료되었어요";
-    noticeDesc.textContent = "클래스·전자책 소식을 가장 먼저 보내 드려요.";
+    noticeDesc.innerHTML = "클래스·전자책 소식을 가장 먼저 보내 드려요.";
   }
 
   state.preview = !!isPreview;

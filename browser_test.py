@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 17차 · 전단지 요소 제거 + 차분한 브랜드 톤
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 18차 · 줄바꿈·정렬 정돈 (17차 차분한 톤 유지)
 - 5개 아키타입(A~E)이 각각 기대 유형으로 판정되는지
 - 인트로: 하나의 크림 바탕 + 흰 카드 + 헤어라인 (풀블리드 색 밴드 0, 형광펜 0, 스탯 박스 0)
   · 표지(로고 바 + 츄츄 캐릭터·식판 일러스트 + 두 줄 헤드라인 + 담백한 서브 1줄) →
@@ -11,7 +11,7 @@ chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 17차
   · 유형별 고유 일러스트 5종, 식판 미리보기(칸 수 = 메뉴 재료 수, 이름·아이콘)
   · 지표 4개·퍼센트, 오해·진짜 이유, 한 상 + 피할 음식 4~5, 미션 3, 츄츄로그 기능 3포인트
   · E 유형의 소아과 안내만 하단 면책에 표시
-- 320 / 390 / 1280px 가로 스크롤 0, 문단 5줄 이하, 선택지 터치 44px 이상
+- 320 / 390 / 1280px 가로 스크롤 0, 문단 5줄 이하, 외톨이 줄 0(마지막 줄 ≥ 앞줄 평균 32%), 선택지 터치 44px 이상
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바 렌더, 저장·재방문 복원, 명암 대비(>=4.5:1)
 - 콘솔 오류 0건, 스크린샷(intro/result × 320·390·1280)
 
@@ -50,6 +50,7 @@ INTRO_HEIGHT_MIN = 2250
 INTRO_HEIGHT_MAX = 2650
 RESULT_MAX_CHARS = 900
 MAX_PARA_LINES = 5
+ORPHAN_RATIO = 0.32   # 마지막 줄이 앞 줄 평균의 32% 미만이면 외톨이 줄로 본다
 
 FAILS = []
 
@@ -70,6 +71,43 @@ def answer_all(page, picks):
         assert len(opts) == 5, "Q%d 선택지 %d개" % (i + 1, len(opts))
         opts[pick].click()
         page.wait_for_timeout(300)
+
+
+def orphan_lines(page, selector):
+    """문단마다 마지막 줄이 앞 줄들에 비해 지나치게 짧은 곳(외톨이 줄)을 찾는다."""
+    return page.evaluate("""(sel) => {
+        let worst = { ratio: 9, text: "" };
+        document.querySelectorAll(sel).forEach(el => {
+            if (el.offsetParent === null) return;
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const rects = Array.from(range.getClientRects()).filter(r => r.width > 0 && r.height > 0);
+            const tops = [];
+            rects.forEach(r => { if (!tops.some(t => Math.abs(t - r.top) <= 2)) tops.push(r.top); });
+            if (tops.length < 2) return;
+            const counts = tops.map(() => 0);
+            const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            let tn;
+            while ((tn = tw.nextNode())) {
+                const s = tn.nodeValue;
+                for (let i = 0; i < s.length; i++) {
+                    if (!s[i].trim()) continue;
+                    const rr = document.createRange();
+                    rr.setStart(tn, i); rr.setEnd(tn, i + 1);
+                    const box = rr.getClientRects()[0];
+                    if (!box) continue;
+                    let best = 0, bd = 1e9;
+                    tops.forEach((t, k) => { const d = Math.abs(box.top - t); if (d < bd) { bd = d; best = k; } });
+                    counts[best]++;
+                }
+            }
+            const head = counts.slice(0, -1);
+            const avg = head.reduce((a, b) => a + b, 0) / Math.max(head.length, 1);
+            const ratio = counts[counts.length - 1] / Math.max(avg, 1);
+            if (ratio < worst.ratio) worst = { ratio: ratio, text: el.textContent.trim().slice(0, 34) };
+        });
+        return worst;
+    }""", selector)
 
 
 def max_paragraph_lines(page, selector):
@@ -377,6 +415,10 @@ def run():
             check(intro_lines["worst"] <= MAX_PARA_LINES,
                   "%dpx · 인트로 문단 최대 %d줄 (%d줄 이하) %s"
                   % (width, intro_lines["worst"], MAX_PARA_LINES, intro_lines["text"]))
+            intro_orphan = orphan_lines(page, "#screen-intro p, #screen-intro .cta span")
+            check(intro_orphan["ratio"] >= ORPHAN_RATIO,
+                  "%dpx · 인트로 외톨이 줄 없음 (가장 짧은 마지막 줄 %.0f%%) %s"
+                  % (width, intro_orphan["ratio"] * 100, intro_orphan["text"]))
             page.click("#btn-start")
             page.wait_for_selector("#screen-quiz.is-active")
             quiz_overflow = page.evaluate(
@@ -410,6 +452,10 @@ def run():
             check(result_lines["worst"] <= MAX_PARA_LINES,
                   "%dpx · 결과 문단 최대 %d줄 (%d줄 이하) %s"
                   % (width, result_lines["worst"], MAX_PARA_LINES, result_lines["text"]))
+            result_orphan = orphan_lines(page, "#result-body p, #screen-result .next__body, #result-notice p")
+            check(result_orphan["ratio"] >= ORPHAN_RATIO,
+                  "%dpx · 결과 외톨이 줄 없음 (가장 짧은 마지막 줄 %.0f%%) %s"
+                  % (width, result_orphan["ratio"] * 100, result_orphan["text"]))
             check(opt_overflow == 0, "%dpx · 선택지 텍스트 넘침 %d개" % (width, opt_overflow))
             check(min_h >= 44, "%dpx · 선택지 최소 높이 %.1fpx (터치 44px 이상)" % (width, min_h))
             ctx.close()
