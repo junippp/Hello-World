@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 20차 · 브랜드 비주얼 복원
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 21차 · 3초 스캔 시선 앵커
 - 6개 아키타입이 각각 기대 유형으로 판정되는지, 게이트·리드 제출·결과 복원까지
-- 인트로: 세이지 표지 + 표지 일러스트 + 에세이 + 인용 + 01 네 방향 카드 + 02 미리보기 카드 + CTA 1개
-  · 일러스트 도형 수, 축 심볼 4개, 미리보기 4칸·막대, 가짜 앱 목업·원색 배지·형광펜 0개
-  · 큰 제목 300 무게, 본문 16.5px/1.9
-- 결과: 유형 표지(라벨·이름·한 줄·그림·기록자) → 01 지금의 식탁 → 02 네 가지 지표
-  → 03 오늘의 한 상 → 04 이번 주에 지켜볼 세 가지 → 마무리 인용 → 기록 이어가기 → 콜로폰
-  · 유형별 컬러 심볼 5종, 지표 4개(라운드 트랙), 4칸 식판(3~4품 + 빈 칸), 피할 것 4~5, 관찰 3개
+- 인트로: 세이지 표지 + 표지 일러스트 + 도입 한 문단 + 핵심 3블록(굵은 한 줄 + 부연) + 세이지 인용 블록
+  + 01 네 방향 카드 + 02 미리보기 카드 + CTA 1개
+  · 시선 사다리: 제목 > 인용 > 섹션 제목 > 핵심 한 줄 > 부연의 크기·굵기 낙차, 300 무게 0
+- 결과: 유형 표지(라벨·이름·한 줄·그림·기록자) → 01 지금의 식탁(흔한 생각 → 진짜 이유 한 줄)
+  → 02 네 가지 지표(가장 높은 방향 한 줄) → 03 오늘의 한 상 → 04 이번 주에 지켜볼 세 가지
 - 320 / 390 / 1280px 가로 스크롤 0, 문단 8줄 이하, 외톨이 줄 0, 선택지 터치 44px 이상
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바, localStorage 복원, 명암 대비(>=4.5:1)
 - 콘솔 오류 0건, 스크린샷(intro/result × 320·390·1280)
@@ -218,6 +217,40 @@ def run():
             check(titles == ["지금의 식탁", "네 가지 지표", "오늘의 한 상", "이번 주에 지켜볼 세 가지"],
                   "%s · 장 제목 %s" % (label, titles))
 
+            # 01 지금의 식탁 — 흔한 생각 → 진짜 이유 한 줄(굵게) → 부연
+            myth = page.inner_text(".myth")
+            core = page.inner_text(".reason__core").strip()
+            faces = page.evaluate("""() => ({
+                coreW: getComputedStyle(document.querySelector('.reason__core')).fontWeight,
+                coreS: parseFloat(getComputedStyle(document.querySelector('.reason__core')).fontSize),
+                dW: getComputedStyle(document.querySelector('.reason__d')).fontWeight,
+                dArr: Array.from(document.querySelectorAll('.reason__d')).map(e => e.textContent.trim()),
+                bg: getComputedStyle(document.querySelector('.reason')).backgroundColor,
+                label: document.querySelector('.reason__label').textContent.trim()
+            })""")
+            check("흔한 생각" in myth and "진짜 이유" in faces["label"],
+                  "%s · 01 흔한 생각 → 진짜 이유 순서" % label)
+            check(bool(core) and len(core) < 50, "%s · 진짜 이유 한 줄 '%s'" % (label, core[:26]))
+            check(faces["coreW"] == "700" and faces["dW"] == "400",
+                  "%s · 진짜 이유 굵기 %s / 부연 %s" % (label, faces["coreW"], faces["dW"]))
+            check(faces["coreS"] >= 17, "%s · 진짜 이유 크기 %.1fpx" % (label, faces["coreS"]))
+            check(faces["bg"] == "rgb(239, 242, 231)", "%s · 진짜 이유 포인트 면 %s" % (label, faces["bg"]))
+            check(len(faces["dArr"]) >= 1 and all(len(d) <= 130 for d in faces["dArr"]),
+                  "%s · 진짜 이유 부연 %d문단" % (label, len(faces["dArr"])))
+
+            top_core = page.inner_text(".section__core").strip()
+            check(top_core.startswith("가장 높은 방향은") and top_core.endswith("입니다."),
+                  "%s · 지표 핵심 한 줄 '%s'" % (label, top_core))
+            check(page.evaluate("() => getComputedStyle(document.querySelector('.section__core')).fontWeight") == "700",
+                  "%s · 지표 핵심 한 줄 700" % label)
+            pr = page.evaluate("""() => ({
+                core: document.querySelector('.principle__core').textContent.trim(),
+                w: getComputedStyle(document.querySelector('.principle__core')).fontWeight,
+                d: getComputedStyle(document.querySelector('.principle')).fontWeight
+            })""")
+            check(pr["core"].endswith(".") and pr["w"] == "700" and pr["d"] == "400",
+                  "%s · 한 상 원리 '%s' (굵게/부연 %s/%s)" % (label, pr["core"], pr["w"], pr["d"]))
+
             metric_names = page.eval_on_selector_all(
                 ".metric__name", "els => els.map(e => e.textContent.trim())")
             metric_values = page.eval_on_selector_all(
@@ -282,16 +315,58 @@ def run():
               "표지 제목 '%s'" % page.inner_text("#intro-title").replace("\n", " "))
         lede = page.inner_text(".cover .lede")
         check("아이의 몸이 무엇을 말하는지" in lede, "표지 리드 '%s'" % lede[:30])
-        pull = page.inner_text(".pull")
+        pull = page.inner_text(".pull__q")
         check("백 명의 아이가 있다면" in pull and "백 개의 몸" in pull, "인용 문장 '%s'" % pull[:24])
+        check(page.inner_text(".pull__label").strip() == "이 글의 전제", "인용 라벨 '%s'" % page.inner_text(".pull__label").strip())
         check(page.inner_text("#s1-title").strip() == "이렇게 살펴봅니다", "01 제목")
         check(page.inner_text("#s2-title").strip() == "손에 남는 것", "02 제목")
 
         axes = page.eval_on_selector_all(".axis dt", "els => els.map(e => e.textContent.trim())")
         check(axes == ["입맛의 민감도", "소화와 분리", "간식과 단맛", "식탁의 주도권"],
               "관찰의 네 방향 %s" % axes)
-        n_prose = page.eval_on_selector_all(".prose p", "els => els.length")
-        check(n_prose >= 4, "에세이 %d문단" % n_prose)
+
+        # 시선 계층: 도입 한 문단 + 굵은 핵심 3줄 + 각각의 부연
+        points = page.eval_on_selector_all(
+            ".points li", "els => els.map(e => ({\n"
+            "    t: e.querySelector('.points__t').textContent.trim(),\n"
+            "    d: e.querySelector('.points__d').textContent.trim(),\n"
+            "    n: e.querySelector('.points__n').textContent.trim(),\n"
+            "    tw: getComputedStyle(e.querySelector('.points__t')).fontWeight,\n"
+            "    ts: parseFloat(getComputedStyle(e.querySelector('.points__t')).fontSize),\n"
+            "    dw: getComputedStyle(e.querySelector('.points__d')).fontWeight,\n"
+            "    ds: parseFloat(getComputedStyle(e.querySelector('.points__d')).fontSize)\n"
+            "}))")
+        check(len(points) == 3, "핵심 포인트 %d개 (3개)" % len(points))
+        check([p["n"] for p in points] == ["01", "02", "03"],
+              "핵심 포인트 번호 %s" % [p["n"] for p in points])
+        check(all(p["tw"] == "700" and p["dw"] == "400" for p in points),
+              "핵심 한 줄 700 / 부연 400")
+        check(all(p["ts"] - p["ds"] >= 3 for p in points),
+              "핵심↔부연 크기 낙차 %.1fpx" % (points[0]["ts"] - points[0]["ds"]))
+        check(all(8 <= len(p["t"]) <= 30 for p in points),
+              "핵심 한 줄 길이 %s (8~30자)" % [len(p["t"]) for p in points])
+        check(all(len(p["d"]) >= 20 for p in points), "부연 설명 %s자" % [len(p["d"]) for p in points])
+
+        ladder = page.evaluate("""() => {
+            const g = s => document.querySelector(s);
+            const f = el => ({ w: getComputedStyle(el).fontWeight, s: parseFloat(getComputedStyle(el).fontSize) });
+            return {
+                title: f(g('#intro-title')), pull: f(g('.pull__q')),
+                section: f(g('.section__title')), points: f(g('.points__t')),
+                detail: f(g('.points__d')), body: f(g('body'))
+            };
+        }""")
+        check(ladder["title"]["w"] == "700" and ladder["title"]["s"] >= 33,
+              "표지 제목 700 · %.0fpx" % ladder["title"]["s"])
+        check(ladder["pull"]["w"] == "700" and ladder["pull"]["s"] >= 24,
+              "인용 700 · %.0fpx" % ladder["pull"]["s"])
+        check(ladder["section"]["w"] == "700" and ladder["section"]["s"] >= 21,
+              "섹션 제목 700 · %.0fpx" % ladder["section"]["s"])
+        sizes = [ladder[k]["s"] for k in ("title", "pull", "section", "points", "detail")]
+        check(all(a > b for a, b in zip(sizes, sizes[1:])),
+              "시선 사다리 크기 %s (위에서 아래로 줄어듦)" % [round(v, 1) for v in sizes])
+        weights = [ladder[k]["w"] for k in ("title", "pull", "section", "points", "detail")]
+        check(weights == ["700", "700", "700", "700", "400"], "시선 사다리 굵기 %s" % weights)
 
         cta = page.eval_on_selector_all(
             "button:visible, a.btn:visible", "els => els.map(e => e.textContent.trim())")
@@ -358,7 +433,7 @@ def run():
                 coverBg: cover.backgroundColor,
                 paper: cs('body').color,
                 bodySize: parseFloat(cs('body').fontSize),
-                bodyRatio: ratio(cs('.prose p')),
+                bodyRatio: ratio(cs('.points__d')),
                 headWeight: cs('.display').fontWeight,
                 headRatio: ratio(cs('.display')),
                 headTrack: parseFloat(cs('.display').letterSpacing) / parseFloat(cs('.display').fontSize),
@@ -367,21 +442,21 @@ def run():
                 kickerTrack: cs('.kicker').letterSpacing,
                 font: cs('body').fontFamily,
                 keepAll: cs('body').wordBreak,
-                wrap: cs('.pull').textWrap || cs('.pull').textWrapStyle,
-                wrapBody: cs('.prose p').textWrap || cs('.prose p').textWrapStyle
+                wrap: cs('.pull__q').textWrap || cs('.pull__q').textWrapStyle,
+                wrapBody: cs('.points__d').textWrap || cs('.points__d').textWrapStyle
             };
         }""")
         check(tone["bodyBg"] == "rgb(251, 250, 244)", "종이 바탕 #FBFAF4 (%s)" % tone["bodyBg"])
         check(tone["coverBg"] == "rgb(232, 235, 223)", "세이지 표지 #E8EBDF (%s)" % tone["coverBg"])
-        check(tone["headWeight"] == "300", "큰 제목 300 무게 (%s)" % tone["headWeight"])
-        check(tone["headSize"] >= 30, "큰 제목 크기 %.0fpx (30px 이상)" % tone["headSize"])
-        check(1.36 <= tone["headRatio"] <= 1.48, "제목 줄간격 %.2f (1.36~1.48)" % tone["headRatio"])
-        check(-0.045 <= tone["headTrack"] <= -0.02, "제목 자간 %.3fem" % tone["headTrack"])
+        check(tone["headWeight"] == "700", "큰 제목 700 무게 (%s)" % tone["headWeight"])
+        check(tone["headSize"] >= 32, "큰 제목 크기 %.0fpx (32px 이상)" % tone["headSize"])
+        check(1.24 <= tone["headRatio"] <= 1.38, "제목 줄간격 %.2f (1.24~1.38)" % tone["headRatio"])
+        check(-0.05 <= tone["headTrack"] <= -0.03, "제목 자간 %.3fem" % tone["headTrack"])
         check(16.0 <= tone["bodySize"] <= 17.5, "본문 크기 %.1fpx" % tone["bodySize"])
         check(1.85 <= tone["bodyRatio"] <= 2.0, "본문 줄간격 %.2f (1.85 이상)" % tone["bodyRatio"])
         check(tone["keepAll"] == "keep-all", "어절 보존 word-break:%s" % tone["keepAll"])
         check("Noto Sans KR" in tone["font"] and "Jua" not in tone["font"], "글꼴 Noto Sans KR")
-        check(int(tone["sectionWeight"]) <= 600, "섹션 제목 굵기 %s (600 이하)" % tone["sectionWeight"])
+        check(tone["sectionWeight"] == "700", "섹션 제목 굵기 %s (700)" % tone["sectionWeight"])
         check("balance" in (tone["wrap"] or ""), "제목·인용 text-wrap:%s" % tone["wrap"])
         check("pretty" in (tone["wrapBody"] or ""), "본문 text-wrap:%s" % tone["wrapBody"])
         check(not errors, "인트로 콘솔 오류 0건 %s" % (errors or ""))
@@ -405,7 +480,7 @@ def run():
             check(intro_lines["worst"] <= MAX_PARA_LINES,
                   "%dpx · 인트로 문단 최대 %d줄 (%d줄 이하) %s"
                   % (width, intro_lines["worst"], MAX_PARA_LINES, intro_lines["text"]))
-            intro_orphan = orphan_lines(page, "#screen-intro p, #screen-intro .pull")
+            intro_orphan = orphan_lines(page, "#screen-intro p, #screen-intro .pull__q")
             check(intro_orphan["ratio"] >= ORPHAN_RATIO,
                   "%dpx · 인트로 외톨이 줄 없음 (가장 짧은 마지막 줄 %.0f%%) %s"
                   % (width, intro_orphan["ratio"] * 100, intro_orphan["text"]))
@@ -563,7 +638,8 @@ def run():
         page.goto(INDEX)
         page.wait_for_timeout(700)
         intro_c = contrast(page, ["#intro-title", ".cover .lede", ".kicker", ".issue", ".wordmark",
-                                  ".prose p", ".pull", ".section__num", ".section__title",
+                                  ".essay__lede", ".points__n", ".points__t", ".points__d",
+                                  ".pull__label", ".pull__q", ".section__num", ".section__title",
                                   ".axis dt", ".axis dd", ".preview__label", ".preview__note",
                                   ".preview__cap", ".action__title", "#btn-start",
                                   ".footnote", ".colophon", "a.inline"])
@@ -579,10 +655,11 @@ def run():
         page.wait_for_selector("#screen-result.is-active")
         page.wait_for_timeout(1500)
         result_c = contrast(page, ["#result-title", "#result-line", "#result-owner", ".myth",
-                                   ".section__num", ".section__title", ".metric__name",
-                                   ".metric__value", ".metric__unit", ".metrics__hint", ".tray__slot",
-                                   ".tray__name", ".principle", ".avoid", ".avoid__label",
-                                   ".obs__n", ".obs__t", ".obs__d",
+                                   ".myth__label", ".reason__label", ".reason__core", ".reason__d",
+                                   ".section__num", ".section__title", ".section__core",
+                                   ".metric__name", ".metric__value", ".metric__unit", ".metrics__hint",
+                                   ".tray__slot", ".tray__name", ".principle", ".principle__core",
+                                   ".avoid", ".avoid__label", ".obs__n", ".obs__t", ".obs__d",
                                    ".quote", "#result-notice", ".colophon", ".nextblock a"])
         for sel, r in result_c.items():
             check(r >= 4.5, "결과 대비 %s = %.1f:1" % (sel, r))
