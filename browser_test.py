@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 21차 · 3초 스캔 시선 앵커
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 22차 · 츄츄로그 톤앤매너
 - 6개 아키타입이 각각 기대 유형으로 판정되는지, 게이트·리드 제출·결과 복원까지
 - 인트로: 세이지 표지 + 표지 일러스트 + 도입 한 문단 + 핵심 3블록(굵은 한 줄 + 부연) + 세이지 인용 블록
   + 01 네 방향 카드 + 02 미리보기 카드 + CTA 1개
   · 시선 사다리: 제목 > 인용 > 섹션 제목 > 핵심 한 줄 > 부연의 크기·굵기 낙차, 300 무게 0
 - 결과: 유형 표지(라벨·이름·한 줄·그림·기록자) → 01 지금의 식탁(흔한 생각 → 진짜 이유 한 줄)
   → 02 네 가지 지표(가장 높은 방향 한 줄) → 03 오늘의 한 상 → 04 이번 주에 지켜볼 세 가지
+- 츄츄 톤: 크림 바탕 #FBF7EF · 세이지크림 표지 #EBF0E5 · 카드 #FFFDF9/18px 라운드
+  · 올리브 알약 CTA · 버터 틴트 '진짜 이유' 면 · 로고는 Jua + 포크·밥그릇 심볼
 - 320 / 390 / 1280px 가로 스크롤 0, 문단 8줄 이하, 외톨이 줄 0, 선택지 터치 44px 이상
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바, localStorage 복원, 명암 대비(>=4.5:1)
 - 콘솔 오류 0건, 스크린샷(intro/result × 320·390·1280)
@@ -234,7 +236,7 @@ def run():
             check(faces["coreW"] == "700" and faces["dW"] == "400",
                   "%s · 진짜 이유 굵기 %s / 부연 %s" % (label, faces["coreW"], faces["dW"]))
             check(faces["coreS"] >= 17, "%s · 진짜 이유 크기 %.1fpx" % (label, faces["coreS"]))
-            check(faces["bg"] == "rgb(239, 242, 231)", "%s · 진짜 이유 포인트 면 %s" % (label, faces["bg"]))
+            check(faces["bg"] == "rgb(253, 245, 220)", "%s · 진짜 이유 버터 틴트 면 %s" % (label, faces["bg"]))
             check(len(faces["dArr"]) >= 1 and all(len(d) <= 130 for d in faces["dArr"]),
                   "%s · 진짜 이유 부연 %d문단" % (label, len(faces["dArr"])))
 
@@ -387,6 +389,7 @@ def run():
             icons: document.querySelectorAll('.scene__ic, .next__point-ic').length,
             imgs: document.querySelectorAll('img').length,
             pills: Array.from(document.querySelectorAll('button, a')).filter(el => {
+                if (el.offsetParent === null) return false;
                 const r = getComputedStyle(el).borderRadius;
                 return r && parseFloat(r) >= 40 && el.className && el.className.indexOf('textlink') < 0;
             }).length,
@@ -418,11 +421,46 @@ def run():
               "표지 일러스트 크기 %d×%dpx" % (visual["heroW"], visual["heroH"]))
         check(visual["heroFills"] >= 12, "표지 일러스트 채색 %d면" % visual["heroFills"])
         check(visual["axes"] == 4, "네 방향 심볼 %d개" % visual["axes"])
-        check(visual["axisBg"] == "rgb(255, 253, 247)", "축 카드 서피스 %s" % visual["axisBg"])
+        check(visual["axisBg"] == "rgb(255, 253, 249)", "축 카드 서피스 %s" % visual["axisBg"])
         check(visual["preview"] and visual["prevCells"] == 4 and visual["prevBars"] == 3,
               "미리보기 카드 4칸·막대 3줄")
-        check(junk["pills"] == 0 and float(junk["radius"].replace("px", "")) <= 4,
-              "알약 버튼 없음 (모서리 %s)" % junk["radius"])
+        check(junk["pills"] == 1 and float(junk["radius"].replace("px", "")) >= 40,
+              "올리브 알약 CTA 1개 (모서리 %s)" % junk["radius"])
+        cta_style = page.evaluate("""() => {
+            const cs = getComputedStyle(document.querySelector('#btn-start'));
+            return { bg: cs.backgroundColor, color: cs.color, h: Math.round(document.querySelector('#btn-start').getBoundingClientRect().height) };
+        }""")
+        check(cta_style["bg"] == "rgb(79, 95, 58)", "CTA 올리브 #4F5F3A (%s)" % cta_style["bg"])
+        check(cta_style["h"] >= 56, "CTA 높이 %dpx" % cta_style["h"])
+
+        brand = page.evaluate("""() => ({
+            name: document.querySelector('.wordmark__name').textContent.trim(),
+            font: getComputedStyle(document.querySelector('.wordmark__name')).fontFamily,
+            jua: document.fonts.check('19px Jua'),
+            sub: document.querySelector('.wordmark__sub').textContent.trim(),
+            mark: !!document.querySelector('.wordmark svg'),
+            radius: {
+                axis: getComputedStyle(document.querySelector('.axis')).borderRadius,
+                preview: getComputedStyle(document.querySelector('.preview')).borderRadius,
+                pull: getComputedStyle(document.querySelector('.pull')).borderRadius,
+                shadow: getComputedStyle(document.querySelector('.axis')).boxShadow
+            }
+        })""")
+        check(brand["name"] == "츄츄로그" and "Jua" in brand["font"] and brand["jua"],
+              "워드마크 Jua '%s' (%s · 로드 %s)" % (brand["name"], brand["font"].split(",")[0], brand["jua"]))
+        check(brand["sub"] == "츄츄클래스" and brand["mark"], "워드마크에 츄츄클래스 · 포크·밥그릇 심볼")
+        check(brand["radius"]["axis"] == "18px" and brand["radius"]["preview"] == "20px"
+              and brand["radius"]["pull"] == "20px" and brand["radius"]["shadow"] != "none",
+              "카드 라운드 %s / %s / %s · 그림자 있음"
+              % (brand["radius"]["axis"], brand["radius"]["preview"], brand["radius"]["pull"]))
+
+        fonts = page.evaluate("""() => ({
+            body: getComputedStyle(document.querySelector('.essay__lede')).fontFamily,
+            head: getComputedStyle(document.querySelector('.display')).fontFamily
+        })""")
+        check("Noto Sans KR" in fonts["body"] and "Jua" not in fonts["body"]
+              and "Noto Sans KR" in fonts["head"] and "Jua" not in fonts["head"],
+              "본문·헤드라인은 Noto Sans KR (Jua 는 로고에만)")
 
         tone = page.evaluate("""() => {
             const cs = s => getComputedStyle(document.querySelector(s));
@@ -446,8 +484,8 @@ def run():
                 wrapBody: cs('.points__d').textWrap || cs('.points__d').textWrapStyle
             };
         }""")
-        check(tone["bodyBg"] == "rgb(251, 250, 244)", "종이 바탕 #FBFAF4 (%s)" % tone["bodyBg"])
-        check(tone["coverBg"] == "rgb(232, 235, 223)", "세이지 표지 #E8EBDF (%s)" % tone["coverBg"])
+        check(tone["bodyBg"] == "rgb(251, 247, 239)", "크림 바탕 #FBF7EF (%s)" % tone["bodyBg"])
+        check(tone["coverBg"] == "rgb(235, 240, 229)", "세이지크림 표지 #EBF0E5 (%s)" % tone["coverBg"])
         check(tone["headWeight"] == "700", "큰 제목 700 무게 (%s)" % tone["headWeight"])
         check(tone["headSize"] >= 32, "큰 제목 크기 %.0fpx (32px 이상)" % tone["headSize"])
         check(1.24 <= tone["headRatio"] <= 1.38, "제목 줄간격 %.2f (1.24~1.38)" % tone["headRatio"])
