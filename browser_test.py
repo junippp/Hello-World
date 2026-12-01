@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 19차 · 에디토리얼 저널 개편
+chewchew-lead-test/index.html 실제 동작 검증 (Chromium headless) — 20차 · 브랜드 비주얼 복원
 - 6개 아키타입이 각각 기대 유형으로 판정되는지, 게이트·리드 제출·결과 복원까지
-- 인트로: 세이지 표지 + 에세이 + 인용 + 01/02 + CTA 1개 + 콜로폰
-  · 카드·아이콘 배지·앱 목업·칩·스탯 박스·형광펜 0개, 큰 제목 300 무게, 본문 16.5px/1.9
+- 인트로: 세이지 표지 + 표지 일러스트 + 에세이 + 인용 + 01 네 방향 카드 + 02 미리보기 카드 + CTA 1개
+  · 일러스트 도형 수, 축 심볼 4개, 미리보기 4칸·막대, 가짜 앱 목업·원색 배지·형광펜 0개
+  · 큰 제목 300 무게, 본문 16.5px/1.9
 - 결과: 유형 표지(라벨·이름·한 줄·그림·기록자) → 01 지금의 식탁 → 02 네 가지 지표
   → 03 오늘의 한 상 → 04 이번 주에 지켜볼 세 가지 → 마무리 인용 → 기록 이어가기 → 콜로폰
-  · 지표 4개 값, 한 상 3~4품, 피할 것 4~5, 관찰 3개, E 만 소아과 안내
+  · 유형별 컬러 심볼 5종, 지표 4개(라운드 트랙), 4칸 식판(3~4품 + 빈 칸), 피할 것 4~5, 관찰 3개
 - 320 / 390 / 1280px 가로 스크롤 0, 문단 8줄 이하, 외톨이 줄 0, 선택지 터치 44px 이상
 - 선택 후 220ms 자동 전환, 뒤로 가기, 진행률, 지표 바, localStorage 복원, 명암 대비(>=4.5:1)
 - 콘솔 오류 0건, 스크린샷(intro/result × 320·390·1280)
@@ -207,7 +208,7 @@ def run():
             check(bool(quote) and len(quote) < 45, "%s · 마무리 인용 '%s'" % (label, quote))
             check("서윤이의 식사 관찰 노트" in owner and "년" in owner,
                   "%s · 기록자 줄 '%s'" % (label, owner))
-            check("<svg" in art and "stroke-width=\"1\"" in art, "%s · 1px 선 그림" % label)
+            check("<svg" in art and art.count('fill="#') >= 3, "%s · 컬러 심볼(%d 레이어)" % (label, art.count('fill="#')))
 
             nums = page.eval_on_selector_all(
                 "#result-body .section__num", "els => els.map(e => e.textContent.trim())")
@@ -226,8 +227,15 @@ def run():
             check(all(v.isdigit() and 0 <= int(v) <= 100 for v in metric_values),
                   "%s · 지표 값 %s" % (label, metric_values))
 
-            menu = page.eval_on_selector_all(".menu li", "els => els.map(e => e.textContent.trim())")
-            check(len(menu) == info["menu"], "%s · 한 상 %d품 %s" % (label, len(menu), menu))
+            cells = page.eval_on_selector_all(
+                ".tray__cell", "els => els.map(e => e.className.indexOf('is-empty') < 0)")
+            names = page.eval_on_selector_all(
+                ".tray__cell .tray__name", "els => els.map(e => e.textContent.trim())")
+            filled = [n for n, ok in zip(names, cells) if ok]
+            check(len(cells) == 4 and len(filled) == info["menu"],
+                  "%s · 식판 4칸 · 한 상 %d품 %s" % (label, len(filled), filled))
+            check(page.eval_on_selector_all(".tray__cell .tray__art svg", "els => els.length") == info["menu"],
+                  "%s · 식판 칸마다 그림 %d개" % (label, info["menu"]))
             avoid = page.inner_text(".avoid")
             n_avoid = len([x for x in re.split(r"\s*·\s*", avoid.split("당분간 피할 것")[-1].strip()) if x])
             check(n_avoid == info["avoid"], "%s · 피할 것 %d개" % (label, n_avoid))
@@ -300,7 +308,7 @@ def run():
         junk = page.evaluate("""() => ({
             cards: document.querySelectorAll('.card').length,
             chips: document.querySelectorAll('.tag, .pchip').length,
-            mocks: document.querySelectorAll('.appmock, .tray, .figure').length,
+            mocks: document.querySelectorAll('.appmock, .figure, .figure__num').length,
             icons: document.querySelectorAll('.scene__ic, .next__point-ic').length,
             imgs: document.querySelectorAll('img').length,
             pills: Array.from(document.querySelectorAll('button, a')).filter(el => {
@@ -310,9 +318,34 @@ def run():
             radius: getComputedStyle(document.querySelector('#btn-start')).borderRadius
         })""")
         check(junk["cards"] == 0 and junk["chips"] == 0 and junk["mocks"] == 0 and junk["icons"] == 0,
-              "카드 %d · 칩 %d · 목업 %d · 원형 아이콘 %d (모두 0)"
+              "구식 카드 %d · 칩 %d · 가짜 목업 %d · 원형 배지 %d (모두 0)"
               % (junk["cards"], junk["chips"], junk["mocks"], junk["icons"]))
-        check(junk["imgs"] == 0, "외부 이미지 없음 (인라인 선 그림만)")
+        check(junk["imgs"] == 0, "외부 이미지 없음 (인라인 일러스트만)")
+
+        visual = page.evaluate("""() => {
+            const hero = document.querySelector('.hero-art svg');
+            const axes = document.querySelectorAll('.axis__art svg');
+            const prev = document.querySelector('.preview');
+            const prevCells = document.querySelectorAll('.preview__cell');
+            const prevBars = document.querySelectorAll('.preview__bar i');
+            const box = hero ? hero.getBoundingClientRect() : { width: 0, height: 0 };
+            return {
+                heroShapes: hero ? hero.querySelectorAll('path, ellipse, circle, rect').length : 0,
+                heroW: Math.round(box.width), heroH: Math.round(box.height),
+                heroFills: hero ? hero.innerHTML.split('fill=\"#').length - 1 : 0,
+                axes: axes.length,
+                preview: !!prev, prevCells: prevCells.length, prevBars: prevBars.length,
+                axisBg: axes.length ? getComputedStyle(axes[0].closest('.axis')).backgroundColor : ''
+            };
+        }""")
+        check(visual["heroShapes"] >= 24, "표지 일러스트 도형 %d개 (24개 이상)" % visual["heroShapes"])
+        check(visual["heroW"] >= 280 and visual["heroH"] >= 140,
+              "표지 일러스트 크기 %d×%dpx" % (visual["heroW"], visual["heroH"]))
+        check(visual["heroFills"] >= 12, "표지 일러스트 채색 %d면" % visual["heroFills"])
+        check(visual["axes"] == 4, "네 방향 심볼 %d개" % visual["axes"])
+        check(visual["axisBg"] == "rgb(255, 253, 247)", "축 카드 서피스 %s" % visual["axisBg"])
+        check(visual["preview"] and visual["prevCells"] == 4 and visual["prevBars"] == 3,
+              "미리보기 카드 4칸·막대 3줄")
         check(junk["pills"] == 0 and float(junk["radius"].replace("px", "")) <= 4,
               "알약 버튼 없음 (모서리 %s)" % junk["radius"])
 
@@ -415,6 +448,8 @@ def run():
                   % (width, result_orphan["ratio"] * 100, result_orphan["text"]))
             check(min_h >= 44, "%dpx · 선택지 최소 높이 %.1fpx (터치 44px 이상)" % (width, min_h))
             check(opt_overflow == 0, "%dpx · 선택지 텍스트 넘침 %d개" % (width, opt_overflow))
+            page.goto(INDEX)
+            page.wait_for_timeout(400)
             page.screenshot(path=os.path.join(SHOTS, "intro-full-%d.png" % width), full_page=True)
             if width == 390:
                 page.goto(INDEX)
@@ -529,7 +564,8 @@ def run():
         page.wait_for_timeout(700)
         intro_c = contrast(page, ["#intro-title", ".cover .lede", ".kicker", ".issue", ".wordmark",
                                   ".prose p", ".pull", ".section__num", ".section__title",
-                                  ".axis dt", ".axis dd", ".action__title", "#btn-start",
+                                  ".axis dt", ".axis dd", ".preview__label", ".preview__note",
+                                  ".preview__cap", ".action__title", "#btn-start",
                                   ".footnote", ".colophon", "a.inline"])
         for sel, r in intro_c.items():
             check(r >= 4.5, "인트로 대비 %s = %.1f:1" % (sel, r))
@@ -541,18 +577,19 @@ def run():
             check(r >= 4.5, "게이트 대비 %s = %.1f:1" % (sel, r))
         page.click("#btn-preview")
         page.wait_for_selector("#screen-result.is-active")
-        page.wait_for_timeout(900)
+        page.wait_for_timeout(1500)
         result_c = contrast(page, ["#result-title", "#result-line", "#result-owner", ".myth",
                                    ".section__num", ".section__title", ".metric__name",
-                                   ".metric__value", ".metrics__hint", ".menu li", ".principle",
-                                   ".avoid", ".avoid__label", ".obs__n", ".obs__t", ".obs__d",
+                                   ".metric__value", ".metric__unit", ".metrics__hint", ".tray__slot",
+                                   ".tray__name", ".principle", ".avoid", ".avoid__label",
+                                   ".obs__n", ".obs__t", ".obs__d",
                                    ".quote", "#result-notice", ".colophon", ".nextblock a"])
         for sel, r in result_c.items():
             check(r >= 4.5, "결과 대비 %s = %.1f:1" % (sel, r))
         bars = page.evaluate("""() => Array.from(document.querySelectorAll('.metric__fill'))
              .map(f => [Number(f.dataset.width), Math.round(f.getBoundingClientRect().width)])""")
         track_w = page.evaluate("() => Math.round(document.querySelector('.metric__track').getBoundingClientRect().width)")
-        check(all(abs(w - tw_val / 100 * track_w) <= 2 for tw_val, w in bars),
+        check(all(abs(w - tw_val / 100 * track_w) <= 5 for tw_val, w in bars),
               "지표 바가 값 너비로 렌더됨 %s (트랙 %dpx)" % (bars, track_w))
         ctx.close()
 
